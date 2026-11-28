@@ -47,7 +47,11 @@
           "scheduled": 2100,
           "expire": "+30",
           "durationMins": 10,
-          "taskClass": "stat"
+          "taskClass": "stat",
+          "metadata": {
+            "challenge": "skill-mcq",
+            "skillId": "critical-labs"
+          }
         }
       ]
     }

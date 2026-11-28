@@ -9,6 +9,7 @@ import gameState from './game-state.js';
 import taskSystem from './task-system.js';
 import { isTourActive } from './tour-mode.js';
 import { isAtOrAfterInShift, hhmmToMinutes, minutesFromShiftAnchor } from './availability-windows.js';
+import { clockForPlayedShift } from './shift-kind.js';
 import { mountTaskDom, presentSpawnedTask } from './dynamic-tasks.js';
 import { showCriticalLabMedia } from './media-placeholders.js';
 
@@ -295,7 +296,8 @@ function spawnScheduledLabs(currentTime) {
     schedule.forEach((row) => {
         if (!row?.id || !row.labId) return;
         if (spawned >= max) return;
-        if (!isAtOrAfterInShift(currentTime, row.at)) return;
+        const at = clockForPlayedShift(row.at, gameState.getStateSlice('scenarioPack'));
+        if (!isAtOrAfterInShift(currentTime, at)) return;
         if (spawnedLabKeys.has(row.id)) return;
         const patients = gameState.getStateSlice('patients');
         if (!patients?.has(row.patientId)) {
@@ -309,7 +311,7 @@ function spawnScheduledLabs(currentTime) {
         }
         const task = createCallTask({
             id: row.id,
-            at: row.at,
+            at,
             patientId: row.patientId,
             lab
         });

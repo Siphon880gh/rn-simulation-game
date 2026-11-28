@@ -33,7 +33,8 @@ assert(base.scene === null || base.scene === undefined || typeof base.scene === 
 const merged = mergeIncidentPack(base, incident);
 assert(merged.events.some((e) => e.id === 'keep-me'), 'keeps base events');
 assert(merged.events.some((e) => e.id === 'chaos-power-glitch-2045'), 'adds chaos events');
-assert(merged.dynamicTemplates.some((t) => t.id === 'telemetry-alarm'), 'adds chaos templates');
+assert(merged.dynamicTemplates.some((t) => t.id === 'oxygen-desat'), 'adds chaos templates');
+assert(merged.dynamicTemplates.some((t) => t.metadata?.skillId === 'oxygen-therapy'), 'desat interruption is the oxygen quiz');
 assert(merged.dynamicTemplates.filter((t) => t.id === 'call-light').length === 1, 'no dup templates');
 
 const pack = JSON.parse(readFileSync(join(root, 'game/events/scenarios/night-shift-default.json'), 'utf8'));

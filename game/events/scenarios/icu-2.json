@@ -54,7 +54,11 @@
           "scheduled": 1930,
           "expire": "+30",
           "durationMins": 15,
-          "taskClass": "stat"
+          "taskClass": "stat",
+          "metadata": {
+            "challenge": "skill-mcq",
+            "skillId": "critical-labs"
+          }
         }
       ]
     },
@@ -72,7 +76,11 @@
           "scheduled": 2000,
           "expire": "+30",
           "durationMins": 15,
-          "taskClass": "stat"
+          "taskClass": "stat",
+          "metadata": {
+            "challenge": "skill-mcq",
+            "skillId": "respiratory-failure-airway-icu"
+          }
         }
       ]
     }

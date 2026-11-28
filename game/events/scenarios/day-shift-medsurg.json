@@ -28,19 +28,23 @@
       "bed-prep": null
     }
   },
-  "incidentPackUrl": "events/incidents/chaos-night-medsurg.json",
+  "incidentPackUrl": "events/incidents/chaos-day-medsurg.json",
   "orderInjections": {
     "0700": [],
     "0800": [
       {
-        "id": "order-day-aisha-abx",
+        "id": "order-day-maria-abx",
         "type": "med",
-        "name": "Antibiotics (new day order)",
-        "patientId": "aisha",
+        "name": "Ceftriaxone IVPB (new day order)",
+        "patientId": "maria",
         "scheduled": 800,
         "expire": "+60",
-        "durationMins": 10,
-        "taskClass": "routine"
+        "durationMins": 15,
+        "taskClass": "routine",
+        "metadata": {
+          "challenge": "ivpb",
+          "route": "ivpb"
+        }
       }
     ],
     "default": []
@@ -74,7 +78,7 @@
           "id": "evt-day-glucose",
           "type": "assessment",
           "name": "Hypoglycemia treatment / recheck",
-          "patientId": "robert",
+          "patientId": "aisha",
           "scheduled": 1030,
           "expire": "+30",
           "durationMins": 15,

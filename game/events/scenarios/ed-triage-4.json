@@ -37,6 +37,10 @@
           "type": "assessment",
           "name": "Desaturation in triage — move to resuscitation",
           "patientId": "kimiko",
+          "metadata": {
+            "challenge": "skill-mcq",
+            "skillId": "oxygen-therapy"
+          },
           "scheduled": 2030,
           "expire": "+20",
           "durationMins": 10,

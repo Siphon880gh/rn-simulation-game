@@ -95,7 +95,7 @@ rngame/
 │   │   ├── game-over-test.js          # secret ?game-over= presets (gated by testGameOver)
 │   │   ├── test-mode.js               # flask Test control (gated by testIncidents)
 │   │   ├── scenario-pack.js           # E4.M1 JSON scenario pack loader
-│   │   ├── shift-kind.js              # day|night kind + HHMM remap when landing flips pack
+│   │   ├── shift-kind.js              # day|night kind; pack HHMM remap; night-authored charts follow the played shift
 │   │   ├── event-drip.js              # E4.M2 events + deterioration; defer/skip admit-held targets
 │   │   ├── challenges/                # E5 perform mini-games (see challenges/README.md)
 │   │   │   ├── challenge-gate.js      # pause + modal routing
@@ -153,7 +153,7 @@ Line counts are approximate totals to help decide whether to load a whole file.
 ## High-level code flow
 
 1. **Boot** — Landing unit tiles open census, then the pack dice (`landing-pack-dice.js`); Start or the 2s countdown sets `?scenario=`. `app.js` constructs `GameApplication` and runs `initialize()` on DOM ready. A game URL with no `scenario` redirects to the landing page. Skill library and Six-patient night skip the dice.
-2. **Scenario pack** — `ScenarioPackModule.init()` loads JSON (`?scenario=` or default), optionally merges `incidentPackUrl` / default chaos pack, stores `scenarioPack`, applies landing `?shift=` via `shift-kind.js`, paints pack title/objectives (shell `#shell-disclaimers` stays collapsed default copy). `scene-backdrop` applies unit theme.
+2. **Scenario pack** — `ScenarioPackModule.init()` loads JSON (`?scenario=` or default), merges an explicit `incidentPackUrl`. The med-surg chaos default applies only when the pack omits that field and the department is med-surg or unset; explicit `null` and other units do not inherit it. Stores `scenarioPack`, applies landing `?shift=` via `shift-kind.js`. Patient HTML stays night-authored; `patientChartOffsetMins` moves those times onto the shift being played. Paints pack title/objectives (shell `#shell-disclaimers` stays collapsed default copy). `scene-backdrop` applies unit theme.
 3. **Patients** — `PatientsModule.init()` loads census from pack `patients[]` (fallback: all configs). With `?census=minus1|openAdmit`, holds last pack patient (`admitHold`) and boots N−1. Parses `[data-task-type]`, registers into state/DOM.
 4. **Subscriptions** — `currentTime` → `taskSystem.processTasks()`; also patients refresh DOM status classes.
 5. **Start** — URL params (or pack `shiftStart`) → `INITIALIZE_GAME` → pack log line → `admission.init` (schedules open-to-admit HHMM) → `GameTimerModule.start(...)`.

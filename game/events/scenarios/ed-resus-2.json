@@ -35,6 +35,10 @@
           "type": "assessment",
           "name": "Airway preparation — worsening respiratory failure",
           "patientId": "yvette",
+          "metadata": {
+            "challenge": "skill-mcq",
+            "skillId": "respiratory-failure-airway"
+          },
           "scheduled": 2015,
           "expire": "+20",
           "durationMins": 15,

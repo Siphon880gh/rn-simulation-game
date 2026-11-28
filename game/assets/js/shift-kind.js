@@ -68,6 +68,18 @@ export function shiftOffsetMins(fromKind, toKind) {
     return from === 'night' ? SHIFT_FLIP_OFFSET_MINS : -SHIFT_FLIP_OFFSET_MINS;
 }
 
+/**
+ * Patient charts are authored on the night clock.
+ * Move them onto the shift being played, including when the scenario file
+ * itself was already written as a day pack (pack events stay on their own clock).
+ */
+export function patientChartOffsetMins(pack) {
+    const requested = pack?.requestedShiftKind === 'day' || pack?.requestedShiftKind === 'night'
+        ? pack.requestedShiftKind
+        : resolvePackShiftKind(pack);
+    return shiftOffsetMins('night', requested);
+}
+
 function padHhmm(n) {
     return String(n).padStart(4, '0');
 }
@@ -110,6 +122,27 @@ export function convertHhmmValue(value, offsetMins) {
     return Number(addMinutesToHhmm(n, offsetMins));
 }
 
+const PATIENT_CLOCK_ATTRS = [
+    'data-iv-empty-at',
+    'data-iv-next-ptt',
+    'data-iv-started',
+    'data-iv-ran-at'
+];
+
+function shiftClockAttrs(el, offsetMins) {
+    PATIENT_CLOCK_ATTRS.forEach((attr) => {
+        const raw = el.getAttribute(attr);
+        if (raw && /^\d{3,4}$/.test(raw)) {
+            el.setAttribute(attr, String(convertHhmmValue(raw, offsetMins)));
+        }
+    });
+}
+
+/** Night-authored config HHMM (critical labs, titration) onto the shift being played. */
+export function clockForPlayedShift(hhmm, pack) {
+    return convertHhmmValue(hhmm, patientChartOffsetMins(pack));
+}
+
 /** Remap absolute data-scheduled / data-expire attrs and matching visible HHMM labels. */
 export function convertPatientHtmlTimes(html, offsetMins) {
     if (!html || !offsetMins) return html;
@@ -118,7 +151,8 @@ export function convertPatientHtmlTimes(html, offsetMins) {
     if (typeof DOMParser !== 'undefined') {
         const doc = new DOMParser().parseFromString(raw, 'text/html');
         const root = doc.body;
-        root.querySelectorAll('[data-scheduled], [data-expire]').forEach((el) => {
+        root.querySelectorAll('[data-scheduled], [data-expire], [data-iv-empty-at], [data-iv-next-ptt], [data-iv-started], [data-iv-ran-at]').forEach((el) => {
+            shiftClockAttrs(el, offsetMins);
             const sched = el.getAttribute('data-scheduled');
             if (sched && /^\d{3,4}$/.test(sched)) {
                 const next = convertHhmmValue(sched, offsetMins);
@@ -145,6 +179,10 @@ export function convertPatientHtmlTimes(html, offsetMins) {
     out = out.replace(/\b(data-expire)="(\d{3,4})"/gi, (_, attr, exp) => (
         `${attr}="${convertHhmmValue(exp, offsetMins)}"`
     ));
+    out = out.replace(
+        /\b(data-iv-empty-at|data-iv-next-ptt|data-iv-started|data-iv-ran-at)="(\d{3,4})"/gi,
+        (_, attr, hhmm) => `${attr}="${convertHhmmValue(hhmm, offsetMins)}"`
+    );
     out = out.replace(/>(\d{3,4})<\/span>/g, (full, t) => {
         const mapped = schedMap.get(padHhmm(Number(t))) || schedMap.get(String(Number(t)));
         return mapped ? `>${mapped}</span>` : full;
@@ -247,8 +285,10 @@ const ShiftKindModule = {
     shiftOffsetMins,
     convertHhmmValue,
     convertPatientHtmlTimes,
+    clockForPlayedShift,
     convertScenarioPackTimes,
-    applyRequestedShiftToPack
+    applyRequestedShiftToPack,
+    patientChartOffsetMins
 };
 
 export default ShiftKindModule;

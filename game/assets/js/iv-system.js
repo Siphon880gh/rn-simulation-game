@@ -6,6 +6,7 @@ import { GameConfig } from './game-config.js';
 import gameState from './game-state.js';
 import taskSystem from './task-system.js';
 import { isAtOrAfterInShift, minutesFromShiftAnchor, hhmmToMinutes } from './availability-windows.js';
+import { clockForPlayedShift } from './shift-kind.js';
 import { mountTaskDom } from './dynamic-tasks.js';
 import { classifyPtt } from './iv-challenge.js';
 
@@ -258,7 +259,8 @@ function processHeparinPtt(currentTime) {
 function processTitrationIncidents(currentTime) {
     const incidents = cfg().titrationIncidents || [];
     incidents.forEach((inc) => {
-        if (!inc?.id || !isAtOrAfterInShift(currentTime, inc.at)) return;
+        const at = clockForPlayedShift(inc.at, gameState.getStateSlice('scenarioPack'));
+        if (!inc?.id || !isAtOrAfterInShift(currentTime, at)) return;
         const key = `iv-titration-${inc.id}`;
         if (spawnedKeys.has(key)) return;
         const line = findDripLine(inc.patientId, inc.drug);
@@ -278,7 +280,7 @@ function processTitrationIncidents(currentTime) {
             id: key,
             patientId: inc.patientId,
             name: `Titrate ${drugLabel(inc.drug)} (${targetLabel})`,
-            scheduled: inc.at,
+            scheduled: at,
             expire: '+45',
             challenge: 'iv-titration',
             drug: inc.drug,

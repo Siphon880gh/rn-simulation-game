@@ -51,6 +51,8 @@ export function normalizePack(raw, sourceUrl) {
         spawnPlan: raw.spawnPlan && typeof raw.spawnPlan === 'object' ? raw.spawnPlan : null,
         scene: raw.scene && typeof raw.scene === 'object' ? raw.scene : null,
         incidentPackUrl: typeof raw.incidentPackUrl === 'string' ? raw.incidentPackUrl : null,
+        /** True when the file set incidentPackUrl, including explicit null (do not inherit). */
+        incidentPackUrlSpecified: Object.prototype.hasOwnProperty.call(raw, 'incidentPackUrl'),
         skipIncidentPack: raw.skipIncidentPack === true || raw.id === 'how-to-play',
         shiftStart: Number.isFinite(Number(raw.shiftStart)) ? Number(raw.shiftStart) : null,
         shiftDurationHours: Number.isFinite(Number(raw.shiftDurationHours))
@@ -92,6 +94,22 @@ export function mergeIncidentPack(pack, incidentRaw) {
     };
 }
 
+/**
+ * Med-surg night chaos is the fallback only for med-surg (or legacy packs with
+ * no department). ED, ICU, tele, subacute, and LTAC keep their own file or none.
+ * An explicit null incidentPackUrl does not inherit the fallback.
+ */
+export function resolveIncidentPackUrl(pack) {
+    if (!pack || pack.skipIncidentPack) return null;
+    if (typeof pack.incidentPackUrl === 'string' && pack.incidentPackUrl.trim()) {
+        return pack.incidentPackUrl;
+    }
+    if (pack.incidentPackUrlSpecified) return null;
+    const dept = String(pack.department || pack.scene?.theme || '').toLowerCase();
+    if (dept && dept !== 'medsurg') return null;
+    return GameConfig.scenario?.defaultIncidentPackUrl || null;
+}
+
 export async function loadIncidentPack(url) {
     if (!url) return null;
     const response = await fetch(url);
@@ -108,11 +126,7 @@ export async function loadScenarioPack(url = DEFAULT_PACK_URL) {
     }
     let pack = normalizePack(await response.json(), url);
 
-    const incidentUrl = pack.skipIncidentPack
-        ? null
-        : (pack.incidentPackUrl
-            || GameConfig.scenario?.defaultIncidentPackUrl
-            || null);
+    const incidentUrl = resolveIncidentPackUrl(pack);
     if (incidentUrl) {
         try {
             const incident = await loadIncidentPack(incidentUrl);

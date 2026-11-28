@@ -33,7 +33,11 @@
       "name": "Desaturation — oxygen / reposition",
       "durationMins": 12,
       "expire": "+25",
-      "patientScope": "random"
+      "patientScope": "random",
+      "metadata": {
+        "challenge": "skill-mcq",
+        "skillId": "oxygen-therapy"
+      }
     }
   ],
   "events": [
