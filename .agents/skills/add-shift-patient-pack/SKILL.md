@@ -48,7 +48,7 @@ Track in `progress.json` with `"mode": "skill-driven"` and `"skillId": "<id>"`.
 If **not** in skill-driven mode and the user has **not** already stated both answers, ask clearly (one short message):
 
 1. **Shift:** day or night?
-2. **Unit:** ICU, Med-Surg, or Telemetry?
+2. **Unit:** ICU, Med-Surg, Telemetry, Emergency, or Subacute?
 
 Optional follow-ups (only if still ambiguous):
 
@@ -65,6 +65,8 @@ Defaults when user says “use defaults”:
 | Tele | 4 | `tele-4.json` | new `day-shift-tele-4.json` (or extend if present) |
 | Med-Surg | 5 | `medsurg-5.json` / `night-shift-default.json` | `day-shift-medsurg.json` |
 | ICU | 2 | `icu-2.json` | new `day-shift-icu-2.json` (or extend if present) |
+| Emergency | 4 | `ed-4.json` | new day file only if a day-authored ED pack is requested |
+| Subacute | 5 | `subacute-5.json` | new day file only if a day-authored subacute pack is requested |
 
 Night default start: `1900`. Day default start: `0700` (`shiftStart` + URL `shift-starts` when needed).
 
@@ -103,7 +105,7 @@ Stop the loop when M5 passes or status is blocked on a user question.
 
 ### M0 — Interview
 
-Lock `shift` ∈ {day, night} and `unit` ∈ {icu, medsurg, tele}. Confirm pack id / filename with user if replacing a shipped pack.
+Lock `shift` ∈ {day, night} and `unit` ∈ {icu, medsurg, tele, ed, subacute}. Confirm pack id / filename with user if replacing a shipped pack.
 
 ### M1 — Pack plan (condition awareness)
 
@@ -151,6 +153,7 @@ Schema details: [reference.md](reference.md).
 ### M4 — Wire entry
 
 - Primary unit tile: update `index.html` `data-href` / census hint if this pack replaces the unit default.
+- If the pack is a selectable unit-assignment pack, append it to `game/events/scenarios/unit-pack-catalog.json` (`id`, `title`, `url`, `department`, `role` `unit-assignment`, `selectable` true, `census`, optional `blurb`). Keep `title` identical to the scenario JSON `title`.
 - Day/night demo links: `game/index.html` and/or `README.md` preset table when useful.
 - Do **not** silently overwrite the other shift’s pack.
 

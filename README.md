@@ -28,7 +28,7 @@ Serve the repo root over HTTP — ES modules need a static server, not `file://`
 ```bash
 # from repo root
 python3 -m http.server 8765
-# open http://localhost:8765/  → choose Tele / Med-Surg / ICU
+# open http://localhost:8765/  → choose Tele / Med-Surg / ICU / Emergency / Subacute
 # (opening /game/ without ?scenario= redirects back to the picker)
 
 # Optional: PHP for /placeholders/image.php|video.php (titled SVG placeholders)
@@ -46,6 +46,8 @@ Placeholder art inventory: [`PLACEHOLDER_ASSETS.md`](PLACEHOLDER_ASSETS.md).
 | Telemetry | 4 patients | `http://localhost:8765/` → **Start Tele** |
 | Med-Surg | 5 patients | `http://localhost:8765/` → **Start Med-Surg** |
 | ICU | 2 patients (higher acuity) | `http://localhost:8765/` → **Start ICU** |
+| Emergency | 4 patients | `http://localhost:8765/` → **Start Emergency** |
+| Subacute | 5 patients | `http://localhost:8765/` → **Start Subacute** |
 
 After picking a unit, choose: **Full load**, **No admission** (N−1, no admit), **Admission — start of shift**, or **Admission — middle of shift**. Admit options start at N−1 and bring the held patient with an admission checklist. Query: omit `census`, or `census=minus1` / `admitStart` / `admitMiddle`.
 

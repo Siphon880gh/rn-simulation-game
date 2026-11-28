@@ -34,7 +34,7 @@ Multi-patient census (6 packs), declarative tasks + 3-slot execution with FIFO w
 | Content | Patient HTML under `game/events/patients/` with `data-*` task attrs |
 | Entry | `game/index.html` → `assets/js/app.js` (module) + `docs.js` (classic script) |
 
-**Constraints:** vanilla / light stack; no React unless approved. See `.agents/state.json` → `decisions.main_constraints`.
+**Constraints:** vanilla shell today; new libraries are allowed when they fit. See `.agents/state.json` → `decisions.main_constraints`.
 
 ---
 
@@ -131,8 +131,10 @@ rngame/
 │   ├── assets/media/                  # final stills/clips (dept-*.webp when replaced)
 │   └── events/
 │       ├── scenarios/*.json           # night + day packs + how-to-play.json (census, scene, incidentPackUrl)
+│       ├── scenarios/unit-pack-catalog.json # selectable unit tiles for the landing dice
 │       ├── incidents/*.json           # E7.M2 chaos templates + events (merged into pack)
 │       └── patients/*.html            # six census packs (+ optional *-past-hx.json)
+├── assets/js/landing-pack-dice.js     # unit census → pauseable pack dice, then 2s countdown
 ├── assets/js/landing-census.js        # root picker census −1 / open-to-admit + day|night shift
 ├── assets/js/landing-skill.js         # skill library: start shift pack OR Test skill (?skill=&skillMode=test)
 ├── assets/js/landing-media.js         # root picker department tile placeholders
@@ -150,14 +152,14 @@ Line counts are approximate totals to help decide whether to load a whole file.
 
 ## High-level code flow
 
-1. **Boot** — `app.js` constructs `GameApplication`, runs `initialize()` on DOM ready.
+1. **Boot** — Landing unit tiles open census, then the pack dice (`landing-pack-dice.js`); Start or the 2s countdown sets `?scenario=`. `app.js` constructs `GameApplication` and runs `initialize()` on DOM ready. A game URL with no `scenario` redirects to the landing page. Skill library and Six-patient night skip the dice.
 2. **Scenario pack** — `ScenarioPackModule.init()` loads JSON (`?scenario=` or default), optionally merges `incidentPackUrl` / default chaos pack, stores `scenarioPack`, applies landing `?shift=` via `shift-kind.js`, paints pack title/objectives (shell `#shell-disclaimers` stays collapsed default copy). `scene-backdrop` applies unit theme.
 3. **Patients** — `PatientsModule.init()` loads census from pack `patients[]` (fallback: all configs). With `?census=minus1|openAdmit`, holds last pack patient (`admitHold`) and boots N−1. Parses `[data-task-type]`, registers into state/DOM.
 4. **Subscriptions** — `currentTime` → `taskSystem.processTasks()`; also patients refresh DOM status classes.
 5. **Start** — URL params (or pack `shiftStart`) → `INITIALIZE_GAME` → pack log line → `admission.init` (schedules open-to-admit HHMM) → `GameTimerModule.start(...)`.
 6. **Tick** — timer interval (scaled by speed factor) updates `#clock`, `UPDATE_TIME`, reveals scheduled tasks at 15-min poll marks (CSS + `data-status="active"`). `event-drip` fires pack events (patient-bound injects defer while target is open-admit held; `minus1` held targets are dropped); `doctor-orders` spawns a per-hour check (5 min; complete injects pack + carryover + ≤1 sudden procedure); `admission-system` may spawn held patient + checklist; overdue work bumps `clinicalStatus` / `acuityScore` and may open Code Blue via `codeBlueHook` subscribe.
 7. **Interact** — contextMenu Perform → `challenge-gate` (pause `challenge`; med quiz / IVPB hang sequence / bed-prep gather / admission quizzes / safety; bed-prep + admission steps must win to `completeTask`) → pass → slot (most types) or complete (bed-prep / admission). Find-nurse + admitting call/callback follow critical-lab-style recall.
-8. **End** — timer seconds exhausted → `GAME_OVER` → finalize score → short **Won/Lost** performance meter (Off pace / Getting by / Steady charge / Sharp shift; average-or-below = lost) with score + too-late / cheated counts → optional **Show debrief** (by-patient notes + challenge fails + ethics framing) + dimmed shell.
+8. **End** — timer seconds exhausted → `GAME_OVER` → finalize score → short **Won/Lost** performance meter (Off pace / Getting by / Steady charge / Sharp shift; average-or-below = lost) with score + too-late / cheated counts → **Play again** reloads the same URL, **New shift** returns to the landing page, optional **Show debrief** (by-patient notes + challenge fails + ethics framing) + dimmed shell.
 9. **How to play** — blue launch button or Documentation → How to play. `how-to-play.js` saves the live shift, swaps in `events/scenarios/how-to-play.json` (Sam Ellis / `tour-sam.html`), and steps a draggable popover (undo icon + “Reset position” after a drag). `tour-mode.js` makes scoring, drip, and shift-end no-ops while the tour is active. Skip or finish restores the saved shift. Opening that scenario directly has nothing to restore.
 
 ### Snippet — entry pipeline (near top / middle of `app.js`)

@@ -9,10 +9,12 @@ Read from [SKILL.md](SKILL.md) only when authoring packs.
 | `game/events/scenarios/tele-4.json` | tele | night-style (default 1900) | 4 |
 | `game/events/scenarios/medsurg-5.json` | medsurg | night-style | 5 |
 | `game/events/scenarios/icu-2.json` | icu | night-style | 2 |
+| `game/events/scenarios/ed-4.json` | ed | night-style | 4 |
+| `game/events/scenarios/subacute-5.json` | subacute | night-style | 5 |
 | `game/events/scenarios/night-shift-default.json` | medsurg (+ ICU acuity) | night | 6 (includes Lyle) |
 | `game/events/scenarios/day-shift-medsurg.json` | medsurg | day (`shiftStart: 700`) | 6 |
 
-Landing tiles (`index.html`) point at tele-4 / medsurg-5 / icu-2.
+Landing tiles (`index.html`) open a pack dice for medsurg-5 / tele-4 / icu-2 / ed-4 / subacute-5 via `unit-pack-catalog.json`. Skill packs and the six-patient night stay off that list.
 
 ## Unit census defaults
 
@@ -21,6 +23,8 @@ Landing tiles (`index.html`) point at tele-4 / medsurg-5 / icu-2.
 | Telemetry | `tele` | `tele` | 4 | Rhythm alarms; cardiac-leaning diagnoses |
 | Med-Surg | `medsurg` | `medsurg` | 5 | Floor meds + assessments; last id often admit-hold |
 | ICU | `icu` | `icu` | 2 | Use `patientOverrides` acuity; denser emergencies |
+| Emergency | `ed` | `ed` | 4 | Pod assignment; last id is the arrival held for lighter census modes. Delegation label is ED tech |
+| Subacute | `subacute` | `subacute` | 5 | Skilled / rehab. Last id is the skilled admission. Floor CNAs |
 
 ## Shift timing
 

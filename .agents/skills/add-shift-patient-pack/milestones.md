@@ -10,7 +10,7 @@ Use with [SKILL.md](SKILL.md). Persist run state in `progress.json` beside this 
 | **M1** | Pack plan | Census table: id → diagnosis → condition→tasks → reuse/new |
 | **M2** | Patient content | Each census id has HTML (+ optional past-hx) and `patients.js` entry; times match shift |
 | **M3** | Scenario pack | Pack JSON valid; `patients[]` / events / injections consistent; theme + department set |
-| **M4** | Wire entry | Landing and/or demo URL updated **only if** this pack is meant to be reachable |
+| **M4** | Wire entry | Landing and/or demo URL updated **only if** this pack is meant to be reachable. Selectable unit-assignment packs also get a `unit-pack-catalog.json` row |
 | **M5** | Verify | AUTO checks pass; report condition highlights |
 
 ## Per-patient M2 checklist
