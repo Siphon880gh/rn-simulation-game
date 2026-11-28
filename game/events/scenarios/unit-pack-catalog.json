@@ -37,9 +37,65 @@
       "blurb": "Pod assignment — triage windows, time-critical treatment, and turnover.",
       "url": "events/scenarios/ed-4.json",
       "department": "ed",
+      "area": "pod",
       "role": "unit-assignment",
       "selectable": true,
       "census": 4
+    },
+    {
+      "id": "ed-triage-4",
+      "title": "Emergency — Triage, 4 arrivals",
+      "blurb": "Sort the door. Send chest pain and trouble breathing back first.",
+      "url": "events/scenarios/ed-triage-4.json",
+      "department": "ed",
+      "area": "triage",
+      "role": "unit-assignment",
+      "selectable": true,
+      "census": 4
+    },
+    {
+      "id": "ed-resus-2",
+      "title": "Emergency — Resuscitation, 2 patients",
+      "blurb": "Trauma bay — airway, bleeding, and shock.",
+      "url": "events/scenarios/ed-resus-2.json",
+      "department": "ed",
+      "area": "resus",
+      "role": "unit-assignment",
+      "selectable": true,
+      "census": 2
+    },
+    {
+      "id": "ed-fasttrack-4",
+      "title": "Emergency — Fast track, 4 patients",
+      "blurb": "Laceration, infection, headache, rash — turn them over safely.",
+      "url": "events/scenarios/ed-fasttrack-4.json",
+      "department": "ed",
+      "area": "fasttrack",
+      "role": "unit-assignment",
+      "selectable": true,
+      "census": 4
+    },
+    {
+      "id": "ed-psych-3",
+      "title": "Emergency — Behavioral health, 3 patients",
+      "blurb": "Safety search, observation, and withdrawal treatment.",
+      "url": "events/scenarios/ed-psych-3.json",
+      "department": "ed",
+      "area": "psych",
+      "role": "unit-assignment",
+      "selectable": true,
+      "census": 3
+    },
+    {
+      "id": "ed-peds-3",
+      "title": "Emergency — Pediatrics, 3 patients",
+      "blurb": "Fever, asthma, and a splinted arm. Weigh before you medicate.",
+      "url": "events/scenarios/ed-peds-3.json",
+      "department": "ed",
+      "area": "peds",
+      "role": "unit-assignment",
+      "selectable": true,
+      "census": 3
     },
     {
       "id": "subacute-5",

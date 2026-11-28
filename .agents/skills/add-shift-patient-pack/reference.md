@@ -9,7 +9,12 @@ Read from [SKILL.md](SKILL.md) only when authoring packs.
 | `game/events/scenarios/tele-4.json` | tele | night-style (default 1900) | 4 |
 | `game/events/scenarios/medsurg-5.json` | medsurg | night-style | 5 |
 | `game/events/scenarios/icu-2.json` | icu | night-style | 2 |
-| `game/events/scenarios/ed-4.json` | ed | night-style | 4 |
+| `game/events/scenarios/ed-4.json` | ed pod | night-style | 4 |
+| `game/events/scenarios/ed-triage-4.json` | ed triage | night-style | 4 |
+| `game/events/scenarios/ed-resus-2.json` | ed resus | night-style | 2 |
+| `game/events/scenarios/ed-fasttrack-4.json` | ed fast track | night-style | 4 |
+| `game/events/scenarios/ed-psych-3.json` | ed behavioral health | night-style | 3 |
+| `game/events/scenarios/ed-peds-3.json` | ed pediatrics | night-style | 3 |
 | `game/events/scenarios/subacute-5.json` | subacute | night-style | 5 |
 | `game/events/scenarios/night-shift-default.json` | medsurg (+ ICU acuity) | night | 6 (includes Lyle) |
 | `game/events/scenarios/day-shift-medsurg.json` | medsurg | day (`shiftStart: 700`) | 6 |

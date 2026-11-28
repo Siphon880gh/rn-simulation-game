@@ -1,0 +1,47 @@
+{
+  "id": "ed-psych-3",
+  "title": "Emergency — Behavioral health, 3 patients",
+  "version": 1,
+  "shiftKind": "night",
+  "department": "ed",
+  "area": "psych",
+  "fictionalOnly": true,
+  "disclaimer": "All patients, orders, and events in this pack are fictional and for educational practice only.",
+  "learningObjectives": [
+    "Search for hazards before the interview",
+    "Keep a one-to-one observation from lapsing",
+    "Treat rising withdrawal instead of waiting for a crisis"
+  ],
+  "patients": ["amira", "colt", "june"],
+  "patientOverrides": {
+    "amira": { "clinicalStatus": "watch", "acuityScore": 2 },
+    "colt": { "clinicalStatus": "watch", "acuityScore": 2 },
+    "june": { "clinicalStatus": "worsening", "acuityScore": 3 }
+  },
+  "scene": {
+    "theme": "ed",
+    "unitBackground": null,
+    "situationStills": { "code-blue": null, "bed-prep": null }
+  },
+  "orderInjections": { "1900": [], "default": [] },
+  "events": [
+    {
+      "id": "ed-psych-june-2045",
+      "at": 2045,
+      "type": "emergency",
+      "message": "Withdrawal score is rising — give the ordered benzodiazepine",
+      "injectTasks": [
+        {
+          "id": "evt-ed-june-ciwa",
+          "type": "med",
+          "name": "Lorazepam for rising withdrawal score",
+          "patientId": "june",
+          "scheduled": 2045,
+          "expire": "+20",
+          "durationMins": 10,
+          "taskClass": "stat"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "ed-resus-2",
+  "title": "Emergency — Resuscitation, 2 patients",
+  "version": 1,
+  "shiftKind": "night",
+  "department": "ed",
+  "area": "resus",
+  "fictionalOnly": true,
+  "disclaimer": "All patients, orders, and events in this pack are fictional and for educational practice only.",
+  "learningObjectives": [
+    "Run a two-patient resuscitation bay",
+    "Finish the primary survey before the paperwork",
+    "Protect the airway when work of breathing is rising"
+  ],
+  "patients": ["ramon", "yvette"],
+  "patientOverrides": {
+    "ramon": { "clinicalStatus": "worsening", "acuityScore": 3 },
+    "yvette": { "clinicalStatus": "worsening", "acuityScore": 3 }
+  },
+  "scene": {
+    "theme": "ed",
+    "unitBackground": null,
+    "situationStills": { "code-blue": null, "bed-prep": null }
+  },
+  "orderInjections": { "1900": [], "default": [] },
+  "events": [
+    {
+      "id": "ed-resus-yvette-2015",
+      "at": 2015,
+      "type": "emergency",
+      "message": "Work of breathing is worse — prepare the airway",
+      "injectTasks": [
+        {
+          "id": "evt-ed-yvette-airway",
+          "type": "assessment",
+          "name": "Airway preparation — worsening respiratory failure",
+          "patientId": "yvette",
+          "scheduled": 2015,
+          "expire": "+20",
+          "durationMins": 15,
+          "taskClass": "stat"
+        }
+      ]
+    }
+  ]
+}

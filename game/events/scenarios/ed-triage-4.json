@@ -1,0 +1,48 @@
+{
+  "id": "ed-triage-4",
+  "title": "Emergency — Triage, 4 arrivals",
+  "version": 1,
+  "shiftKind": "night",
+  "department": "ed",
+  "area": "triage",
+  "fictionalOnly": true,
+  "disclaimer": "All patients, orders, and events in this pack are fictional and for educational practice only.",
+  "learningObjectives": [
+    "Assign acuity and a destination, not a long med pass",
+    "Move chest pain and trouble breathing ahead of a sprain",
+    "Repeat vitals when someone is still in the waiting room"
+  ],
+  "patients": ["esme", "hugo", "nolan", "kimiko"],
+  "patientOverrides": {
+    "esme": { "clinicalStatus": "watch", "acuityScore": 2 },
+    "hugo": { "clinicalStatus": "stable", "acuityScore": 2 },
+    "nolan": { "clinicalStatus": "stable", "acuityScore": 1 },
+    "kimiko": { "clinicalStatus": "worsening", "acuityScore": 3 }
+  },
+  "scene": {
+    "theme": "ed",
+    "unitBackground": null,
+    "situationStills": { "code-blue": null, "bed-prep": null }
+  },
+  "orderInjections": { "1900": [], "default": [] },
+  "events": [
+    {
+      "id": "ed-triage-kimiko-2030",
+      "at": 2030,
+      "type": "emergency",
+      "message": "Waiting-room oxygen saturation is falling — move to resuscitation",
+      "injectTasks": [
+        {
+          "id": "evt-ed-kimiko-desat",
+          "type": "assessment",
+          "name": "Desaturation in triage — move to resuscitation",
+          "patientId": "kimiko",
+          "scheduled": 2030,
+          "expire": "+20",
+          "durationMins": 10,
+          "taskClass": "stat"
+        }
+      ]
+    }
+  ]
+}

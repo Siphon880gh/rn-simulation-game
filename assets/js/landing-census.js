@@ -5,20 +5,23 @@
  */
 (function () {
     const dialog = document.getElementById('census-choice-dialog');
+    const edDialog = document.getElementById('ed-area-dialog');
     const titleEl = document.getElementById('census-choice-title');
     const blurbEl = document.getElementById('census-choice-blurb');
     const btnCancel = document.getElementById('census-choice-cancel');
     const modeButtons = dialog
         ? dialog.querySelectorAll('[data-census]')
         : [];
-    const shiftButtons = dialog
-        ? dialog.querySelectorAll('.census-choice-shift__btn[data-shift]')
+    const shiftButtons = document.querySelectorAll('.census-choice-shift__btn[data-shift]');
+    const areaButtons = edDialog
+        ? edDialog.querySelectorAll('[data-ed-area]')
         : [];
 
     if (!dialog || !modeButtons.length) return;
 
     let pendingHref = '';
     let pendingTile = null;
+    let pendingDialog = dialog;
     let selectedShift = 'night';
 
     const SHIFT_STARTS = { day: '0700', night: '1900' };
@@ -32,6 +35,15 @@
         });
     }
 
+    function showDialog(target) {
+        pendingDialog = target;
+        if (typeof target.showModal === 'function') {
+            target.showModal();
+        } else {
+            target.setAttribute('open', '');
+        }
+    }
+
     function openChoice(tile) {
         const dept = tile.querySelector('.unit-tile__dept')?.textContent?.trim() || 'Unit';
         const base = Number(tile.getAttribute('data-census-full')) || 0;
@@ -39,43 +51,41 @@
         pendingTile = tile;
         pendingHref = tile.getAttribute('data-href') || '';
         setShift('night');
+        if (tile.getAttribute('data-department') === 'ed' && edDialog) {
+            showDialog(edDialog);
+            return;
+        }
         if (titleEl) titleEl.textContent = `${dept} assignment`;
         if (blurbEl) {
             blurbEl.textContent = base
                 ? `Full census is ${base}. Lighter starts use ${startN} patient${startN === 1 ? '' : 's'} until (or unless) an admission arrives.`
                 : 'Choose full census, a lighter start with no admit, or when a new admission should arrive.';
         }
-        if (typeof dialog.showModal === 'function') {
-            dialog.showModal();
+        showDialog(dialog);
+    }
+
+    function closeDialog(target) {
+        if (!target) return;
+        if (typeof target.close === 'function') {
+            target.close();
         } else {
-            dialog.setAttribute('open', '');
+            target.removeAttribute('open');
         }
     }
 
     function closeChoice() {
         pendingHref = '';
         pendingTile = null;
-        if (typeof dialog.close === 'function') {
-            dialog.close();
-        } else {
-            dialog.removeAttribute('open');
-        }
+        closeDialog(dialog);
+        closeDialog(edDialog);
     }
 
     function hideChoice() {
-        if (typeof dialog.close === 'function') {
-            dialog.close();
-        } else {
-            dialog.removeAttribute('open');
-        }
+        closeDialog(pendingDialog);
     }
 
     function showChoiceAgain() {
-        if (typeof dialog.showModal === 'function') {
-            dialog.showModal();
-        } else {
-            dialog.setAttribute('open', '');
-        }
+        showDialog(pendingDialog || dialog);
     }
 
     function scenarioFromHref(href) {
@@ -120,8 +130,17 @@
         }
     }
 
-    function navigateWithCensus(mode) {
-        const href = hrefWithChoices(mode);
+    function areaLabel(btn) {
+        for (const node of btn.childNodes) {
+            if (node.nodeType === Node.TEXT_NODE && node.textContent.trim()) {
+                return node.textContent.trim();
+            }
+        }
+        return 'Emergency area';
+    }
+
+    function openDice(extra) {
+        const href = hrefWithChoices(extra.mode || 'full');
         if (!href) return;
         const dice = window.RNLandingPackDice;
         if (dice && typeof dice.open === 'function') {
@@ -132,11 +151,13 @@
             dice.open({
                 department,
                 departmentLabel,
-                mode,
+                mode: extra.mode || 'full',
+                area: extra.area || '',
+                areaLabel: extra.areaLabel || '',
                 shift: selectedShift,
                 fallbackUrl: scenarioFromHref(pendingHref),
-                fallbackTitle: `${departmentLabel} assignment`,
-                hrefForPack: (scenarioUrl) => hrefWithChoicesForScenario(mode, scenarioUrl),
+                fallbackTitle: extra.fallbackTitle || `${departmentLabel} assignment`,
+                hrefForPack: (scenarioUrl) => hrefWithChoicesForScenario(extra.mode || 'full', scenarioUrl),
                 onBack: () => {
                     dice.close();
                     showChoiceAgain();
@@ -146,6 +167,21 @@
         }
         closeChoice();
         window.location.href = href;
+    }
+
+    function navigateWithCensus(mode) {
+        openDice({ mode });
+    }
+
+    function navigateWithArea(btn) {
+        pendingHref = btn.getAttribute('data-ed-href') || pendingHref;
+        const label = areaLabel(btn);
+        openDice({
+            mode: 'full',
+            area: btn.getAttribute('data-ed-area') || '',
+            areaLabel: label,
+            fallbackTitle: `Emergency — ${label}`
+        });
     }
 
     document.querySelectorAll('.unit-tile[data-href]').forEach((tile) => {
@@ -174,8 +210,17 @@
         });
     });
 
+    areaButtons.forEach((btn) => {
+        btn.addEventListener('click', () => navigateWithArea(btn));
+    });
+
     btnCancel?.addEventListener('click', () => closeChoice());
+    document.getElementById('ed-area-cancel')?.addEventListener('click', () => closeChoice());
     dialog.addEventListener('cancel', () => {
+        pendingHref = '';
+        pendingTile = null;
+    });
+    edDialog?.addEventListener('cancel', () => {
         pendingHref = '';
         pendingTile = null;
     });

@@ -80,6 +80,10 @@ Packs are night-authored. Day shift still remaps times the way Med-Surg already 
 - Node: catalog and scenario JSON parse; every pack patient id exists in `patients.js` and has HTML.
 - Browser: unit tile → census → dice names the pack → countdown or Start opens the game with the same shift and census query as today. Back keeps the chosen shift. Emergency and Subacute boot their own patients and titles. Skill library and Six-patient night skip the dice. Debrief footers contain Play again and New shift.
 
+## Epic E — Emergency areas
+
+The Emergency tile opens an area choice, not the floor census modes. Each area has its own pack: triage, resuscitation, main pod, fast track, behavioral health, and pediatrics. Shift type still applies. The dice then names that area’s pack.
+
 ## Out of scope
 
 - Extra assignment packs only to make the die cycle through many rows.

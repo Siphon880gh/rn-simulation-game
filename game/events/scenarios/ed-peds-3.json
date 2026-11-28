@@ -1,0 +1,47 @@
+{
+  "id": "ed-peds-3",
+  "title": "Emergency — Pediatrics, 3 patients",
+  "version": 1,
+  "shiftKind": "night",
+  "department": "ed",
+  "area": "peds",
+  "fictionalOnly": true,
+  "disclaimer": "All patients, orders, and events in this pack are fictional and for educational practice only.",
+  "learningObjectives": [
+    "Weigh a child before a medication",
+    "Treat pediatric asthma before the work of breathing worsens",
+    "Check circulation past a splinted arm"
+  ],
+  "patients": ["pax", "ruby", "teo"],
+  "patientOverrides": {
+    "pax": { "clinicalStatus": "watch", "acuityScore": 2 },
+    "ruby": { "clinicalStatus": "worsening", "acuityScore": 3 },
+    "teo": { "clinicalStatus": "stable", "acuityScore": 1 }
+  },
+  "scene": {
+    "theme": "ed",
+    "unitBackground": null,
+    "situationStills": { "code-blue": null, "bed-prep": null }
+  },
+  "orderInjections": { "1900": [], "default": [] },
+  "events": [
+    {
+      "id": "ed-peds-ruby-2000",
+      "at": 2000,
+      "type": "emergency",
+      "message": "Pediatric asthma — retractions are increasing",
+      "injectTasks": [
+        {
+          "id": "evt-ed-ruby-wob",
+          "type": "assessment",
+          "name": "Increasing retractions — repeat breathing treatment",
+          "patientId": "ruby",
+          "scheduled": 2000,
+          "expire": "+20",
+          "durationMins": 15,
+          "taskClass": "stat"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "ed-fasttrack-4",
+  "title": "Emergency — Fast track, 4 patients",
+  "version": 1,
+  "shiftKind": "night",
+  "department": "ed",
+  "area": "fasttrack",
+  "fictionalOnly": true,
+  "disclaimer": "All patients, orders, and events in this pack are fictional and for educational practice only.",
+  "learningObjectives": [
+    "Turn over lower-acuity visits without missing a red flag",
+    "Close a laceration, a simple infection, and a headache on one board",
+    "Reassess pain before discharge"
+  ],
+  "patients": ["lila", "otto", "greta", "sid"],
+  "patientOverrides": {
+    "lila": { "clinicalStatus": "stable", "acuityScore": 1 },
+    "otto": { "clinicalStatus": "stable", "acuityScore": 1 },
+    "greta": { "clinicalStatus": "watch", "acuityScore": 2 },
+    "sid": { "clinicalStatus": "stable", "acuityScore": 1 }
+  },
+  "scene": {
+    "theme": "ed",
+    "unitBackground": null,
+    "situationStills": { "code-blue": null, "bed-prep": null }
+  },
+  "orderInjections": { "1900": [], "default": [] },
+  "events": [
+    {
+      "id": "ed-fast-greta-2100",
+      "at": 2100,
+      "type": "urgent",
+      "message": "Migraine pain is still 8/10 — reassess before discharge",
+      "injectTasks": [
+        {
+          "id": "evt-ed-greta-pain",
+          "type": "assessment",
+          "name": "Migraine still severe — reassess before discharge",
+          "patientId": "greta",
+          "scheduled": 2100,
+          "expire": "+30",
+          "durationMins": 10,
+          "taskClass": "stat"
+        }
+      ]
+    }
+  ]
+}

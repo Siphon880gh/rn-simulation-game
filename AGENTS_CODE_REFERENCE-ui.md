@@ -88,7 +88,7 @@ API: `openModal(typeOrConfig)`, `closeModal()`, `modifyModal(title, content, foo
 
 ## Landing challenge games (`index.html`)
 
-Unit tiles (Med-Surg, Tele, ICU, Emergency, Subacute) open the census dialog, then `#pack-dice-dialog` (`landing-pack-dice.js` + `game/events/scenarios/unit-pack-catalog.json`). The die names the pack and counts down 2 seconds; Start shift skips the wait; Back returns to census without resetting the shift. Six-patient night **Start** and skill-library **Start a shift** / **Test skill** skip the dice. Those launches use `speed-factor=16` (~45 min wall for a 12h shift). Test skill stays `speed-factor=48`.
+Unit tiles for Med-Surg, Tele, ICU, and Subacute open the census dialog, then `#pack-dice-dialog`. Emergency opens `#ed-area-dialog` (triage, resuscitation, main pod, fast track, behavioral health, pediatrics) and the dice lists only that area’s packs from `unit-pack-catalog.json`. The die names the pack and counts down 2 seconds; Start shift skips the wait; Back returns to the area or census dialog without resetting the shift. Six-patient night **Start** and skill-library **Start a shift** / **Test skill** skip the dice. Those launches use `speed-factor=16` (~45 min wall for a 12h shift). Test skill stays `speed-factor=48`.
 
 Muted expand under Unit assignment: **I want something more challenging** → `.landing-challenge__games` grid of `.landing-challenge-game` cards (reasons always visible + **Start**). First card: six-patient night → `night-shift-default.json` (Med-Surg + Lyle ICU acuity). Single card spans full width via `:has(:only-child)`.
 

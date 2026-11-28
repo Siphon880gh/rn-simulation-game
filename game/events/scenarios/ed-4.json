@@ -4,6 +4,7 @@
   "version": 1,
   "shiftKind": "night",
   "department": "ed",
+  "area": "pod",
   "fictionalOnly": true,
   "disclaimer": "All patients, orders, and events in this pack are fictional and for educational practice only.",
   "learningObjectives": [

@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/landing.css?v=1.9">
+    <link rel="stylesheet" href="assets/css/landing.css?v=1.10">
 </head>
 <body class="landing">
     <div class="landing-atmosphere" aria-hidden="true"></div>
@@ -26,7 +26,7 @@
         <section class="landing-path landing-path--units" aria-labelledby="landing-units-title">
             <div class="landing-path__intro">
                 <h2 id="landing-units-title" class="landing-path__title">Unit assignment</h2>
-                <p class="landing-path__lede">Run a full shift on a specific unit — pick Med-Surg, Tele, ICU, Emergency, or Subacute, then set your census.</p>
+                <p class="landing-path__lede">Run a full shift on a specific unit. Floor units set a census. Emergency picks an area.</p>
             </div>
             <div class="landing-choices" aria-label="Department assignments">
                 <button type="button"
@@ -68,8 +68,8 @@
                    data-href="game/index.html?speed-factor=16&amp;scenario=events/scenarios/ed-4.json"
                    data-census-full="4">
                     <span class="unit-tile__dept">Emergency</span>
-                    <span class="unit-tile__census">4 patients</span>
-                    <span class="unit-tile__blurb">Pod assignment — triage windows, time-critical treatment, and turnover.</span>
+                    <span class="unit-tile__census">Choose an area</span>
+                    <span class="unit-tile__blurb">Triage, resuscitation, a pod, fast track, behavioral health, or pediatrics.</span>
                     <span class="unit-tile__cta">Start Emergency</span>
                 </button>
 
@@ -179,6 +179,67 @@
                     <span class="census-choice-btn__hint">Start lighter; new admit around mid-shift</span>
                 </button>
                 <button type="submit" id="census-choice-cancel" class="census-choice-btn census-choice-btn--ghost" value="cancel">
+                    Cancel
+                </button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="ed-area-dialog" class="census-choice-dialog ed-area-dialog" aria-labelledby="ed-area-title">
+        <form method="dialog" class="census-choice-card">
+            <div class="census-choice-header">
+                <h2 id="ed-area-title" class="census-choice-title">Emergency assignment</h2>
+                <div class="census-choice-shift" role="group" aria-labelledby="ed-area-shift-label">
+                    <span class="census-choice-shift__label" id="ed-area-shift-label">Shift Type</span>
+                    <button type="button" class="census-choice-shift__btn is-selected"
+                            data-shift="night" aria-pressed="true"
+                            title="Night shift, 1900-0730"
+                            aria-label="Night shift, 1900 to 0730">
+                        <span class="census-choice-shift__icon" aria-hidden="true">☾</span>
+                        <span class="census-choice-shift__hours" aria-hidden="true">1900-0730</span>
+                    </button>
+                    <button type="button" class="census-choice-shift__btn"
+                            data-shift="day" aria-pressed="false"
+                            title="Day shift, 0700-1930"
+                            aria-label="Day shift, 0700 to 1930">
+                        <span class="census-choice-shift__icon" aria-hidden="true">☀</span>
+                        <span class="census-choice-shift__hours" aria-hidden="true">0700-1930</span>
+                    </button>
+                </div>
+            </div>
+            <p class="census-choice-blurb">You are assigned to one area, not the whole department.</p>
+            <div class="census-choice-actions">
+                <button type="button" class="census-choice-btn census-choice-btn--primary" data-ed-area="triage"
+                        data-ed-href="game/index.html?speed-factor=16&amp;scenario=events/scenarios/ed-triage-4.json">
+                    Triage
+                    <span class="census-choice-btn__hint">Sort arrivals and send the sickest back now</span>
+                </button>
+                <button type="button" class="census-choice-btn census-choice-btn--accent" data-ed-area="resus"
+                        data-ed-href="game/index.html?speed-factor=16&amp;scenario=events/scenarios/ed-resus-2.json">
+                    Resuscitation
+                    <span class="census-choice-btn__hint">One or two critical patients — airway, bleeding, shock</span>
+                </button>
+                <button type="button" class="census-choice-btn" data-ed-area="pod"
+                        data-ed-href="game/index.html?speed-factor=16&amp;scenario=events/scenarios/ed-4.json">
+                    Main pod
+                    <span class="census-choice-btn__hint">A four-bed treatment assignment</span>
+                </button>
+                <button type="button" class="census-choice-btn" data-ed-area="fasttrack"
+                        data-ed-href="game/index.html?speed-factor=16&amp;scenario=events/scenarios/ed-fasttrack-4.json">
+                    Fast track
+                    <span class="census-choice-btn__hint">Lower acuity, faster turnover</span>
+                </button>
+                <button type="button" class="census-choice-btn" data-ed-area="psych"
+                        data-ed-href="game/index.html?speed-factor=16&amp;scenario=events/scenarios/ed-psych-3.json">
+                    Behavioral health
+                    <span class="census-choice-btn__hint">Safety, observation, and de-escalation</span>
+                </button>
+                <button type="button" class="census-choice-btn" data-ed-area="peds"
+                        data-ed-href="game/index.html?speed-factor=16&amp;scenario=events/scenarios/ed-peds-3.json">
+                    Pediatrics
+                    <span class="census-choice-btn__hint">Children — weight, fever, breathing, injury</span>
+                </button>
+                <button type="submit" id="ed-area-cancel" class="census-choice-btn census-choice-btn--ghost" value="cancel">
                     Cancel
                 </button>
             </div>
