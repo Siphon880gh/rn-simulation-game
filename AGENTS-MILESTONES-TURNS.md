@@ -82,7 +82,7 @@ Before implementing, read decision material linked from:
 - If `decisions.*` already stamps a choice (e.g. `game_runtime`, `context_menu_library`), follow the stamp — do not re-debate libraries or engines unless the milestone or user explicitly reopens the decision.
 - If **no stamp exists** for the topic, read the decision doc, **pick the best fit**, implement, and **explain why** in the completion report (see [`AGENTS.md`](AGENTS.md) → Technology decisions). Stamp `decisions.<key>` in `state.json` when settled.
 - Read only docs relevant to the **current** milestone; do not load every `AGENTS_POSSIBLE_DECISIONS__*` file every session.
-- Do not violate locked constraints in `decisions.main_constraints` (e.g. no React/Ink/Twine unless user approved). Among allowed options, decide — do not stall for approval.
+- Do not violate locked constraints in `decisions.main_constraints`. New libraries are allowed when they fit. Among fitting options, decide — do not stall for approval.
 - Do not **swap away** from an stamped library or runtime without user approval.
 
 When a decision milestone completes, stamp the outcome in `state.json` → `decisions` and add an entry to `decisions.decision_docs`.

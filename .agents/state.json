@@ -8,7 +8,7 @@
     "app_name": "RN Simulation Game",
     "one_liner": "Compressed 12-hour RN shift: triage tasks, ace clinical mini-games, stay on schedule — or overtime / miss the critical moment.",
     "mvp_scope": "Multi-patient accelerated shift with slots, windows, chart history (past hx), panel swap on patient change, hourly check-doctor-orders (expire end of hour), thin dynamic/urgent spawn + game-time emergencies + thin deterioration, score + final outcome (tasks + satisfaction/status), one scenario pack, thin challenge gate, prioritization debrief, fiction disclaimer — CSS motion first; no auth/chaos/full acuity/class-interaction math",
-    "main_constraints": "Vanilla JS ES6 modules (+ jQuery/signals or light reactive layer); no React/Ink/Twine unless approved; military game clock; panels over floating windows; no auth/friends until Later epic; declarative modular architecture (game-config + game-state actions/subscribe + task-system processors; no liveQuery task activation)",
+    "main_constraints": "Web ES6 modules. The shell is vanilla JS today (+ jQuery/signals or a light reactive layer). New libraries, including npm and CDN packages, are allowed when they fit a feature. Military game clock; panels over floating windows; no auth/friends until Later epic; declarative modular architecture (game-config + game-state actions/subscribe + task-system processors; no liveQuery task activation)",
     "architecture_style": "declarative_modular",
     "architecture_style_doc": "IMPLEMENTATION_STORIES.md#declarative-architecture-locked--all-milestones",
     "architecture_modules": [
@@ -19,7 +19,7 @@
     ],
     "implementation_order": "E0.M3 → E0.M4 → E0.M5 → E1 → E2 → E3.M1–M2 → E3.M6 → E6.M0 → E4.M1 → (E4.M2 ∥ E5.M1) → E5.M2 → E3.M3 → E4.M3 → E3.M5 → E6.M1–M2 → Later: E3.M4, E5.M3, E5.M4, E7, E8 → E10 → E11",
     "game_runtime": "keep_modular_app",
-    "game_runtime_rationale": "Core loop is concurrent clock + clinical panels + slots; custom vanilla ES6 shell already matches locked constraints. Decision doc default (Most likely). Thin in-house layer only if later pain after slots; no Phaser/Pixi/Godot/React shell without explicit approval.",
+    "game_runtime_rationale": "Core loop is concurrent clock + clinical panels + slots; the custom vanilla ES6 shell remains the current runtime. New libraries and engines are allowed when a feature fits them better than more vanilla code.",
     "game_runtime_options": [
       "keep_modular_app",
       "thin_in_house_engine_layer",

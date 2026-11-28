@@ -31,7 +31,7 @@ All epics and milestones serve this loop. Do **not** let art, chaos packs, socia
 | Tier | Contents |
 |------|----------|
 | **MVP** | Accelerated shift clock; patient census + clinical panels (incl. chart history / past hx; panel swap + CSS transitions); task schema with availability/expiry; 3 execution slots + waiting queue (auto-assign); thin dynamic/urgent spawn; game-time emergency drip + thin deterioration; hourly check-doctor-orders task (expires end of hour); at least one perform challenge; scoring (tasks + satisfaction/status) + final outcome/debrief; one playable scenario pack; CSS motion first |
-| **Mandatory** | Fictional names/scenarios disclaimer; military time; panels-first UI; vanilla/light stack (no React unless approved); **declarative modular architecture** (`game-config` / `game-state` / `task-system` — see [`IMPLEMENTATION_STORIES.md`](IMPLEMENTATION_STORIES.md) § Declarative architecture) |
+| **Mandatory** | Fictional names/scenarios disclaimer; military time; panels-first UI; vanilla shell today, new libraries allowed when they fit; **declarative modular architecture** (`game-config` / `game-state` / `task-system` — see [`IMPLEMENTATION_STORIES.md`](IMPLEMENTATION_STORIES.md) § Declarative architecture) |
 | **Later** | Chaos/incident packs, richer art, many shifts/complications, auth/friends, 3D/motion polish |
 
 ---

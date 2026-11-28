@@ -23,7 +23,7 @@ description: >-
 - Adding a perform mini-game or narrative vignette without replacing the shell
 - Mapping a feature to a **game type** + **fit tier** before coding
 
-**Do not** use this pack to quietly adopt React, Ink, Twine, Phaser-as-shell, Unity/Godot WebGL, or 3D ward chrome. Those need explicit user approval (see locked constraints).
+New libraries are allowed when they fit the feature. Record the choice. Do not replace the shift shell with a 3D ward just because a library can draw one.
 
 ---
 
@@ -33,7 +33,7 @@ From `.agents/state.json` → `decisions.main_constraints`:
 
 - Web, ES6 modules, no required build step for MVP
 - Vanilla JS (+ jQuery / signals or light reactive)
-- **No React / Ink / Twine unless approved**
+- New libraries are allowed when they fit the feature
 - Military game clock; **panels-first** clinical UI (not inventory RPG chrome)
 
 Default runtime intent: **`keep_modular_app`** (custom vanilla shell).

@@ -4,7 +4,7 @@
 
 **Repo:** `/Users/wengffung/dev/web/rngame` (vanilla JS, no bundler). Landing scripts are classic IIFEs; in-game code is ES modules.
 
-**Constraint:** Do not add npm/CDN dependencies. Do not bump framework, library, or dependency versions. No React. Reuse landing typography and colors already in `assets/css/landing.css`.
+**Constraint:** New libraries are allowed when they fit this feature. Reuse landing typography and colors already in `assets/css/landing.css`. This pass did not need a new runtime dependency.
 
 **Product intent (Weng):** After the player picks a unit and a census mode (“Full load”, “No admission”, “Admission — start of shift”, “Admission — middle of shift”), show a loading / picker screen with a rolling dice that cycles through packs. The highlighted pack in a list beside the dice follows the roll. The player has time to pause the animation and pick from that list. Once a pack lands (or is chosen), name it clearly, then continue into the game.
 
@@ -377,7 +377,7 @@ Update `AGENTS_CODE_REFERENCE-ui.md` § “Landing challenge games” / landing 
 6. With only one selectable pack (current Med-Surg / Tele / ICU), there is no looping roll; the pack is named and Start is enabled immediately.
 7. `prefers-reduced-motion: reduce` skips the roll, shows the list, and enables Start immediately.
 8. How to play, skill Start/Test, Six-patient night, and direct `?scenario=` URLs are unchanged.
-9. No new runtime dependencies and no version bumps.
+9. A new library is allowed when it fits. This pass did not add one.
 10. A missing or invalid catalog does not soft-lock the landing page (fallback to the tile’s `data-href` pack, one-pack path).
 
 ---
