@@ -40,6 +40,7 @@ export function similarityKey(task) {
 function matchSpec(task, spec) {
     if (!task || !spec || typeof spec !== 'object') return false;
     if (spec.kind != null && taskKind(task) !== String(spec.kind).toLowerCase()) return false;
+    if (spec.notShort === true && task?.metadata?.shortAssessment === true) return false;
     if (spec.type != null && taskTypeKey(task) !== String(spec.type).toLowerCase()) return false;
     if (spec.similarityKey != null) {
         const want = String(spec.similarityKey).toLowerCase();

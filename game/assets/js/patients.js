@@ -2148,6 +2148,42 @@ const PatientsModule = (() => {
         return tasks;
     }
 
+    function isEmergencyPack(pack) {
+        const dept = String(pack?.department || pack?.scene?.theme || '').toLowerCase();
+        return dept === 'ed' || dept === 'er' || dept === 'emergency';
+    }
+
+    /** One visit note. The ED does not run an inpatient shift assessment plus a second chart. */
+    function buildEdNoteTask(patientId, pack) {
+        const cfg = GameConfig.shiftAssessment || {};
+        const area = String(pack?.area || '').toLowerCase();
+        const specs = {
+            triage: ['Triage note', 4],
+            resus: ['Resuscitation note', 6],
+            fasttrack: ['Visit note', 4],
+            psych: ['Safety and psych note', 5],
+            peds: ['Pediatric focused note', 5],
+            pod: ['Focused ED note', 5]
+        };
+        const [name, durationMins] = specs[area] || ['Focused ED note', 5];
+        return {
+            id: `${patientId}-ed-note`,
+            name,
+            type: 'assessment',
+            taskClass: GameConfig.tasks.classes.URGENT,
+            scheduled: shiftStartHhmm(),
+            expire: `+${Number(cfg.assessWithinMins) || 300}`,
+            durationMins,
+            status: GameConfig.tasks.statuses.NOT_YET,
+            metadata: {
+                kind: 'ed-note',
+                shortAssessment: true,
+                icon: 'fas fa-notes-medical',
+                abortable: true
+            }
+        };
+    }
+
     /**
      * Subacute boards and other large or fast-turn assignments cannot spend
      * a full exclusive assessment on every patient.
@@ -2165,6 +2201,8 @@ const PatientsModule = (() => {
     /** Bedside shift assessment + chart assessment (both expire 5h from shift start). */
     function buildShiftAssessmentTasks(patientId) {
         const cfg = GameConfig.shiftAssessment || {};
+        const pack = gameState.getStateSlice('scenarioPack');
+        if (isEmergencyPack(pack)) return [buildEdNoteTask(patientId, pack)];
         const shiftStart = shiftStartHhmm();
         const assessId = `${patientId}-shift-assessment`;
         const chartId = `${patientId}-chart-assessment`;
@@ -2210,7 +2248,8 @@ const PatientsModule = (() => {
                     kind: 'chart-assessment',
                     requiresCompletedTaskId: assessId,
                     icon: 'fas fa-notes-medical',
-                    abortable: true
+                    abortable: true,
+                    shortAssessment: short
                 }
             }
         ];
@@ -2287,14 +2326,22 @@ const PatientsModule = (() => {
             block.className = 'space-y-2 mb-4 shift-assessment-block';
             const heading = document.createElement('h4');
             heading.className = 'font-semibold flex items-center gap-2 cursor-pointer hover:bg-gray-100 task-section-heading';
-            heading.innerHTML = '<i class="fas fa-stethoscope text-xl mr-1 text-sky-700"></i> Shift assessment / charting';
+            const edNote = shiftTasks.some((task) => task.metadata?.kind === 'ed-note');
+            const short = shiftTasks.some((task) => task.metadata?.shortAssessment);
+            heading.innerHTML = edNote
+                ? '<i class="fas fa-notes-medical text-xl mr-1 text-sky-700"></i> Visit charting'
+                : '<i class="fas fa-stethoscope text-xl mr-1 text-sky-700"></i> Shift assessment / charting';
             list = document.createElement('ul');
             list.className = 'shift-assessment-list space-y-3';
             wireSectionToggle(heading, list);
             block.appendChild(heading);
             const note = document.createElement('p');
             note.className = 'text-xs text-gray-600 mb-2';
-            note.textContent = 'Assess within first 5 hours (skill check). Chart unlocks after assess (~15 min).';
+            note.textContent = edNote
+                ? 'One focused note for this visit. It does not lock the whole queue.'
+                : (short
+                    ? 'Short assessment (4 min) for a large assignment. Charting after it is 5 min. Other tasks can keep running.'
+                    : 'Assess within first 5 hours (skill check). Chart unlocks after assess (~15 min).');
             block.appendChild(note);
             block.appendChild(list);
             const patientRoot = panel.querySelector('.patient') || panel;

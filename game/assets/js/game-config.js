@@ -200,13 +200,13 @@ export const GameConfig = {
       {
         id: 'mutex-shift-assessment',
         type: 'mutexSimilar',
-        match: { kind: 'shift-assessment' },
+        match: { kind: 'shift-assessment', notShort: true },
         message: "Can't perform more than one of this same task"
       },
       {
         id: 'exclusive-shift-assessment',
         type: 'requiresEmptySlots',
-        match: { kind: 'shift-assessment' },
+        match: { kind: 'shift-assessment', notShort: true },
         exclusive: true,
         message: 'Clear all queue slots before starting a shift assessment — it needs your full attention',
         exclusiveMessage: 'Shift assessment needs sole use of the queue — finish it before starting other tasks'
@@ -214,13 +214,13 @@ export const GameConfig = {
       {
         id: 'mutex-chart-assessment',
         type: 'mutexSimilar',
-        match: { kind: 'chart-assessment' },
+        match: { kind: 'chart-assessment', notShort: true },
         message: "Can't perform more than one of this same task"
       },
       {
         id: 'exclusive-chart-assessment',
         type: 'requiresEmptySlots',
-        match: { kind: 'chart-assessment' },
+        match: { kind: 'chart-assessment', notShort: true },
         exclusive: true,
         message: 'Clear all queue slots before starting chart assessment — it needs your full attention',
         exclusiveMessage: 'Chart assessment needs sole use of the queue — finish it before starting other tasks'
@@ -228,15 +228,15 @@ export const GameConfig = {
       {
         id: 'chart-blocks-with-shift-assessment',
         type: 'blocksWith',
-        match: { kind: 'chart-assessment' },
-        blocksWhen: { kind: 'shift-assessment' },
+        match: { kind: 'chart-assessment', notShort: true },
+        blocksWhen: { kind: 'shift-assessment', notShort: true },
         message: 'Cannot chart while a shift assessment is in a queue slot'
       },
       {
         id: 'shift-blocks-with-chart-assessment',
         type: 'blocksWith',
-        match: { kind: 'shift-assessment' },
-        blocksWhen: { kind: 'chart-assessment' },
+        match: { kind: 'shift-assessment', notShort: true },
+        blocksWhen: { kind: 'chart-assessment', notShort: true },
         message: 'Cannot start a shift assessment while charting is in a queue slot'
       },
       {
