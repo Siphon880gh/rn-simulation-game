@@ -137,7 +137,8 @@ const DEPARTMENT_BRAND_LABELS = {
     icu: 'ICU',
     medsurg: 'Med-Surge',
     tele: 'Tele',
-    ed: 'ED'
+    ed: 'ED',
+    subacute: 'Subacute'
 };
 
 function resolveDepartmentLabel(pack) {

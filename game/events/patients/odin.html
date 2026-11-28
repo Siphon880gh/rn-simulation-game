@@ -1,0 +1,45 @@
+<div class="patient bg-white p-4 rounded-lg shadow-md" data-care-schedule="sepsis-screen-q4h"
+    data-care-reason="Suspected sepsis — repeat screen with vitals, systems, and lactate">
+    <div class="flex justify-between items-top mb-4">
+        <h3 class="text-lg font-bold">Odin Park</h3>
+        <span class="text-sm bg-gray-100 px-2 py-1 rounded">ED-8</span>
+    </div>
+    <div class="mb-4">
+        <p class="text-sm text-gray-600">Age: 71</p>
+        <p class="text-sm text-gray-600">Sex: Male</p>
+        <p class="text-sm text-gray-600">Diagnosis: Sepsis — urinary source</p>
+        <p class="text-sm text-gray-600">Fever, tachycardia, confusion from baseline. Cultures are not drawn yet.</p>
+    </div>
+    <div class="grid grid-cols-2 gap-2 mb-4 text-sm">
+        <div>HR: 118</div>
+        <div>BP: 92/54</div>
+        <div>Temp: 101.6°F</div>
+        <div>O<sub>2</sub>: 95% RA</div>
+        <div>Pain: 3/10 suprapubic</div>
+        <div>RR: 24</div>
+    </div>
+    <div class="space-y-2 mb-4">
+        <h4 class="font-semibold">Sepsis tasks</h4>
+        <ul class="meds-list space-y-3">
+            <li data-task-type="assessment" data-status="not-yet" data-scheduled="1900" data-expire="2000" data-duration-mins="15" data-task-class="urgent" class="bg-white p-4 rounded-lg shadow flex items-center">
+                <data class="slot-label" value="1"></data>
+                <span class="font-medium text-gray-900">Draw blood cultures before antibiotic</span>
+                <span class="ml-auto text-sm text-gray-500">1900</span>
+            </li>
+            <li data-task-type="assessment" data-status="not-yet" data-scheduled="1930" data-expire="2030" data-duration-mins="10" data-task-class="urgent" class="bg-white p-4 rounded-lg shadow flex items-center">
+                <data class="slot-label" value="1"></data>
+                <span class="font-medium text-gray-900">Review lactate and start fluid bolus</span>
+                <span class="ml-auto text-sm text-gray-500">1930</span>
+            </li>
+            <li data-task-type="med" data-route="ivpb" data-task-kind="med-ivpb" data-challenge="ivpb" data-status="not-yet" data-scheduled="2000" data-expire="2100" data-duration-mins="15" data-task-class="urgent" class="bg-white p-4 rounded-lg shadow flex items-center">
+                <data class="slot-label" value="1"></data>
+                <span class="font-medium text-gray-900">Ceftriaxone IVPB</span>
+                <span class="ml-auto text-sm text-gray-500">2000</span>
+            </li>
+        </ul>
+    </div>
+    <div class="space-y-2 mb-4" data-panel="past-hx">
+        <h4 class="font-semibold past-hx-toggle">Chart history (past hx)</h4>
+        <div class="past-hx-panel hidden"><div class="patient-past-hx-timeline w-full" data-past-hx-mount></div></div>
+    </div>
+</div>

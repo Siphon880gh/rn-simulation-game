@@ -60,6 +60,8 @@ function resolveDepartment(pack) {
     const raw = String(pack?.department || pack?.scene?.theme || '').toLowerCase();
     if (raw === 'icu') return 'icu';
     if (raw === 'tele' || raw === 'telemetry') return 'tele';
+    if (raw === 'ed' || raw === 'er' || raw === 'emergency') return 'ed';
+    if (raw === 'subacute') return 'subacute';
     return 'medsurg';
 }
 
@@ -229,7 +231,7 @@ export function buildDelegationState(opts = {}) {
         return {
             id: `cna-${index + 1}`,
             role: 'cna',
-            roleLabel: floor.roleLabel || 'CNA',
+            roleLabel: department === 'ed' ? 'ED tech' : (floor.roleLabel || 'CNA'),
             name,
             patientIds: bucket,
             hourHalfPlan: null,
@@ -241,7 +243,7 @@ export function buildDelegationState(opts = {}) {
 
     return {
         department,
-        mode: 'floor-cna',
+        mode: department === 'ed' ? 'ed-tech' : 'floor-cna',
         sectionLabel: cfg.sectionLabel || 'Delegate',
         selectedAideId: null,
         aides

@@ -11,12 +11,13 @@ function sceneCfg() {
 
 function resolveUnitBackground() {
     const pack = gameState.getStateSlice('scenarioPack');
-    const fromPack = pack?.scene?.unitBackground;
-    if (fromPack) return { url: fromPack, theme: pack?.scene?.theme || 'medsurg' };
     const cfg = sceneCfg();
+    const fromPack = pack?.scene?.unitBackground;
+    const theme = pack?.scene?.theme || cfg.defaultTheme || 'medsurg';
+    if (fromPack) return { url: fromPack, theme };
     return {
         url: cfg.unitBackground || null,
-        theme: cfg.defaultTheme || 'medsurg'
+        theme
     };
 }
 
@@ -26,7 +27,7 @@ export function applyUnitScene() {
     if (!main) return;
     const { url, theme } = resolveUnitBackground();
     main.classList.add('shell-scene-main');
-    main.classList.remove('scene-theme-medsurg', 'scene-theme-icu', 'scene-theme-ed', 'scene-theme-tele');
+    main.classList.remove('scene-theme-medsurg', 'scene-theme-icu', 'scene-theme-ed', 'scene-theme-tele', 'scene-theme-subacute');
     main.classList.add(`scene-theme-${theme || 'medsurg'}`);
     if (url) {
         main.style.setProperty('--scene-unit-image', `url("${url}")`);

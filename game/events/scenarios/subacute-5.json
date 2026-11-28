@@ -1,0 +1,55 @@
+{
+  "id": "subacute-5",
+  "title": "Subacute — 5 patients",
+  "version": 1,
+  "shiftKind": "night",
+  "department": "subacute",
+  "fictionalOnly": true,
+  "disclaimer": "All patients, orders, and events in this pack are fictional and for educational practice only.",
+  "learningObjectives": [
+    "Run a skilled-rehab assignment with scheduled meds more than sudden crises",
+    "Turn a hip-precaution patient who cannot reposition alone",
+    "Pair wound care with a timed IV antibiotic",
+    "Catch a low blood sugar before a tube feed"
+  ],
+  "patients": ["helen", "marcos", "sylvia", "arthur", "leona"],
+  "patientOverrides": {
+    "helen": { "clinicalStatus": "stable", "acuityScore": 1 },
+    "marcos": { "clinicalStatus": "watch", "acuityScore": 2 },
+    "sylvia": { "clinicalStatus": "stable", "acuityScore": 1 },
+    "arthur": { "clinicalStatus": "watch", "acuityScore": 2 },
+    "leona": { "clinicalStatus": "stable", "acuityScore": 1 }
+  },
+  "scene": {
+    "theme": "subacute",
+    "unitBackground": null,
+    "situationStills": {
+      "code-blue": null,
+      "bed-prep": null
+    }
+  },
+  "orderInjections": {
+    "1900": [],
+    "default": []
+  },
+  "events": [
+    {
+      "id": "subacute-sugar-2030",
+      "at": 2030,
+      "type": "urgent",
+      "message": "Accucheck 62 before the tube feed — treat and recheck",
+      "injectTasks": [
+        {
+          "id": "evt-sub-arthur-sugar",
+          "type": "assessment",
+          "name": "Hypoglycemia — treat and recheck",
+          "patientId": "arthur",
+          "scheduled": 2030,
+          "expire": "+30",
+          "durationMins": 10,
+          "taskClass": "stat"
+        }
+      ]
+    }
+  ]
+}

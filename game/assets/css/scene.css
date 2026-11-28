@@ -37,6 +37,12 @@
         repeating-linear-gradient(90deg, transparent, transparent 47px, rgba(255, 255, 255, 0.04) 47px, rgba(255, 255, 255, 0.04) 48px);
 }
 
+#shell-main.shell-scene-main.scene-theme-subacute {
+    background-image:
+        linear-gradient(165deg, rgba(226, 236, 228, 0.94) 0%, rgba(190, 208, 194, 0.9) 50%, rgba(168, 188, 174, 0.92) 100%),
+        repeating-linear-gradient(90deg, transparent, transparent 47px, rgba(255, 255, 255, 0.05) 47px, rgba(255, 255, 255, 0.05) 48px);
+}
+
 #shell-main.shell-scene-main.has-scene-image {
     background-image:
         linear-gradient(180deg, rgba(243, 244, 246, 0.82) 0%, rgba(229, 231, 235, 0.72) 100%),

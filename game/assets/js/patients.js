@@ -1690,6 +1690,177 @@ const PatientsModule = (() => {
             },
             htmlFile: 'events/patients/maren.html',
             pastHxFile: 'events/patients/maren-past-hx.json'
+        },
+        nia: {
+            id: 'nia',
+            name: 'Nia Brooks',
+            room: 'ED-12',
+            age: 62,
+            sex: 'Female',
+            diagnosis: 'Chest pain — rule out ACS',
+            skills: ['med-identity'],
+            vitals: {
+                hr: 96,
+                bp: '158/92',
+                temp: '98.4°F',
+                o2: '97% RA',
+                pain: '6/10 chest pressure',
+                rr: 20
+            },
+            htmlFile: 'events/patients/nia.html',
+            pastHxFile: 'events/patients/nia-past-hx.json'
+        },
+        odin: {
+            id: 'odin',
+            name: 'Odin Park',
+            room: 'ED-8',
+            age: 71,
+            sex: 'Male',
+            diagnosis: 'Sepsis — urinary source',
+            skills: ['sepsis-recognition', 'ivpb-hang'],
+            careSchedules: ['sepsisScreenQ4h'],
+            careReason: 'Suspected sepsis — repeat screen with vitals, systems, and lactate',
+            vitals: {
+                hr: 118,
+                bp: '92/54',
+                temp: '101.6°F',
+                o2: '95% RA',
+                pain: '3/10 suprapubic',
+                rr: 24
+            },
+            htmlFile: 'events/patients/odin.html',
+            pastHxFile: 'events/patients/odin-past-hx.json'
+        },
+        fern: {
+            id: 'fern',
+            name: 'Fern Alvarez',
+            room: 'ED-4',
+            age: 28,
+            sex: 'Female',
+            diagnosis: 'Asthma exacerbation',
+            vitals: {
+                hr: 112,
+                bp: '138/84',
+                temp: '98.8°F',
+                o2: '93% RA',
+                pain: '2/10 chest tightness',
+                rr: 28
+            },
+            htmlFile: 'events/patients/fern.html',
+            pastHxFile: 'events/patients/fern-past-hx.json'
+        },
+        wade: {
+            id: 'wade',
+            name: 'Wade Chen',
+            room: 'ED-Bay',
+            age: 44,
+            sex: 'Male',
+            diagnosis: 'Ankle fracture — pod arrival',
+            vitals: {
+                hr: 88,
+                bp: '142/86',
+                temp: '98.6°F',
+                o2: '99% RA',
+                pain: '8/10 right ankle',
+                rr: 16
+            },
+            htmlFile: 'events/patients/wade.html',
+            pastHxFile: 'events/patients/wade-past-hx.json'
+        },
+        helen: {
+            id: 'helen',
+            name: 'Helen Cho',
+            room: 'SA-101',
+            age: 79,
+            sex: 'Female',
+            diagnosis: 'Hip repair — rehab, assist to turn',
+            careSchedules: ['turnQ2h'],
+            careReason: 'Posterior hip precautions; needs assist to turn',
+            vitals: {
+                hr: 78,
+                bp: '146/78',
+                temp: '98.2°F',
+                o2: '96% RA',
+                pain: '5/10 right hip',
+                rr: 16
+            },
+            htmlFile: 'events/patients/helen.html',
+            pastHxFile: 'events/patients/helen-past-hx.json'
+        },
+        marcos: {
+            id: 'marcos',
+            name: 'Marcos Diaz',
+            room: 'SA-102',
+            age: 68,
+            sex: 'Male',
+            diagnosis: 'Stage 3 pressure injury — IV antibiotic',
+            skills: ['ivpb-hang'],
+            vitals: {
+                hr: 90,
+                bp: '128/74',
+                temp: '99.4°F',
+                o2: '97% RA',
+                pain: '4/10 sacrum',
+                rr: 18
+            },
+            htmlFile: 'events/patients/marcos.html',
+            pastHxFile: 'events/patients/marcos-past-hx.json'
+        },
+        sylvia: {
+            id: 'sylvia',
+            name: 'Sylvia Grant',
+            room: 'SA-103',
+            age: 84,
+            sex: 'Female',
+            diagnosis: 'Heart failure — stable, daily weight',
+            vitals: {
+                hr: 84,
+                bp: '148/82',
+                temp: '98.0°F',
+                o2: '95% RA',
+                pain: '0/10',
+                rr: 20
+            },
+            htmlFile: 'events/patients/sylvia.html',
+            pastHxFile: 'events/patients/sylvia-past-hx.json'
+        },
+        arthur: {
+            id: 'arthur',
+            name: 'Arthur Nguyen',
+            room: 'SA-104',
+            age: 76,
+            sex: 'Male',
+            diagnosis: 'Type 2 diabetes — tube feeds',
+            skills: ['accucheck'],
+            vitals: {
+                hr: 76,
+                bp: '132/70',
+                temp: '98.4°F',
+                o2: '97% RA',
+                pain: '1/10',
+                rr: 16
+            },
+            htmlFile: 'events/patients/arthur.html',
+            pastHxFile: 'events/patients/arthur-past-hx.json'
+        },
+        leona: {
+            id: 'leona',
+            name: 'Leona Brooks',
+            room: 'SA-105',
+            age: 71,
+            sex: 'Female',
+            diagnosis: 'Skilled admission — cellulitis, IV antibiotic',
+            skills: ['admission', 'ivpb-hang'],
+            vitals: {
+                hr: 86,
+                bp: '136/78',
+                temp: '99.1°F',
+                o2: '98% RA',
+                pain: '3/10 left lower leg',
+                rr: 16
+            },
+            htmlFile: 'events/patients/leona.html',
+            pastHxFile: 'events/patients/leona-past-hx.json'
         }
     };
 

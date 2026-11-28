@@ -1,0 +1,54 @@
+{
+  "id": "ed-4",
+  "title": "Emergency — 4 patients",
+  "version": 1,
+  "shiftKind": "night",
+  "department": "ed",
+  "fictionalOnly": true,
+  "disclaimer": "All patients, orders, and events in this pack are fictional and for educational practice only.",
+  "learningObjectives": [
+    "Work a four-patient emergency pod with different time-critical windows",
+    "Draw cultures before the antibiotic on a sepsis workup",
+    "Reassess chest pain and asthma after the first treatment",
+    "Keep the arrival patient available for mid-shift admission modes"
+  ],
+  "patients": ["nia", "odin", "fern", "wade"],
+  "patientOverrides": {
+    "nia": { "clinicalStatus": "watch", "acuityScore": 2 },
+    "odin": { "clinicalStatus": "worsening", "acuityScore": 3 },
+    "fern": { "clinicalStatus": "watch", "acuityScore": 2 },
+    "wade": { "clinicalStatus": "stable", "acuityScore": 1 }
+  },
+  "scene": {
+    "theme": "ed",
+    "unitBackground": null,
+    "situationStills": {
+      "code-blue": null,
+      "bed-prep": null
+    }
+  },
+  "orderInjections": {
+    "1900": [],
+    "default": []
+  },
+  "events": [
+    {
+      "id": "ed-troponin-2100",
+      "at": 2100,
+      "type": "emergency",
+      "message": "Lab called: troponin elevated — notify the provider",
+      "injectTasks": [
+        {
+          "id": "evt-ed-nia-trop",
+          "type": "assessment",
+          "name": "Elevated troponin — notify provider",
+          "patientId": "nia",
+          "scheduled": 2100,
+          "expire": "+30",
+          "durationMins": 10,
+          "taskClass": "stat"
+        }
+      ]
+    }
+  ]
+}
