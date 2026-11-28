@@ -1,0 +1,77 @@
+{
+  "id": "ltac-wound-5",
+  "title": "LTAC — wounds and prolonged IV therapy, 5 patients",
+  "version": 1,
+  "shiftKind": "night",
+  "department": "ltac",
+  "workload": "wound",
+  "staffing": "cna",
+  "fictionalOnly": true,
+  "disclaimer": "All patients, orders, and events in this pack are fictional and for educational practice only.",
+  "learningObjectives": [
+    "Pair complex wound care with long antibiotic courses",
+    "Premedicate before a dressing that hurts"
+  ],
+  "patients": [
+    "lennox",
+    "marlow",
+    "wknova",
+    "oriole",
+    "penn"
+  ],
+  "patientOverrides": {
+    "lennox": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "marlow": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "wknova": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "oriole": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "penn": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    }
+  },
+  "scene": {
+    "theme": "ltac",
+    "unitBackground": null,
+    "situationStills": {
+      "code-blue": null,
+      "bed-prep": null
+    }
+  },
+  "skipIncidentPack": true,
+  "orderInjections": {
+    "1900": [],
+    "default": []
+  },
+  "events": [
+    {
+      "id": "ltac-wound-5-pressure",
+      "at": 2100,
+      "type": "urgent",
+      "message": "A patient on this heavy board needs you now",
+      "injectTasks": [
+        {
+          "id": "evt-lennox-pressure",
+          "type": "assessment",
+          "name": "Unscheduled need on a heavy census",
+          "patientId": "lennox",
+          "scheduled": 2100,
+          "expire": "+30",
+          "durationMins": 10,
+          "taskClass": "stat"
+        }
+      ]
+    }
+  ]
+}

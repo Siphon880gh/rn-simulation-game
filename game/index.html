@@ -33,7 +33,6 @@
 </head>
 
 <body class="shell-body min-h-screen bg-gray-200">
-    <button type="button" id="how-to-play-launch" class="how-to-play-launch">How to play</button>
     <div id="shell">
         <!-- Top primary: brand + clock/pause (collapsible; clock cluster floats when collapsed) -->
         <header id="shell-top-primary">
@@ -41,6 +40,7 @@
                 <div class="shell-brand-heading">
                     <h1 id="shell-brand-title" class="text-2xl font-bold text-gray-800">RN Shift Simulator</h1>
                     <div id="shell-test-mode" class="shell-test-mode hidden" hidden></div>
+                    <button type="button" id="how-to-play-launch" class="how-to-play-launch">How to play</button>
                 </div>
                 <details id="shell-disclaimers" class="shell-disclaimers mt-1 max-w-xl">
                     <summary class="shell-disclaimers__summary">Disclaimer</summary>
@@ -123,6 +123,7 @@
                         </span>
                     </button>
                 </div>
+                <div id="shell-test-mode-clock" class="shell-test-mode shell-test-mode--clock" hidden></div>
                 <div class="shell-clock-display flex flex-col items-center gap-2 text-xl font-bold bg-white p-3 rounded-lg shadow"
                     style="width:150px; cursor:s-resize;"
                     onclick="document.getElementById('shift-ends').classList.toggle('hidden')">

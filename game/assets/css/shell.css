@@ -67,6 +67,20 @@ body.shell-body {
     display: none !important;
 }
 
+.shell-test-mode--clock {
+    display: none !important;
+}
+
+#shell-top-primary.is-collapsed .shell-test-mode--clock:not([hidden]) {
+    display: flex !important;
+    width: 100%;
+}
+
+#shell-top-primary.is-collapsed .shell-test-mode--clock .shell-test-mode__btn {
+    width: 100%;
+    justify-content: center;
+}
+
 .shell-test-mode__btn {
     display: inline-flex;
     align-items: center;

@@ -1,0 +1,81 @@
+{
+  "id": "ltac-wound-6",
+  "title": "LTAC — wounds and prolonged IV therapy, 6 patients",
+  "version": 1,
+  "shiftKind": "night",
+  "department": "ltac",
+  "workload": "wound",
+  "staffing": "cna",
+  "fictionalOnly": true,
+  "disclaimer": "All patients, orders, and events in this pack are fictional and for educational practice only.",
+  "learningObjectives": [
+    "Keep night dressings and antibiotic times from colliding"
+  ],
+  "patients": [
+    "quill",
+    "rune",
+    "wksage",
+    "true",
+    "urban",
+    "vesper"
+  ],
+  "patientOverrides": {
+    "quill": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "rune": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "wksage": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "true": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "urban": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "vesper": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    }
+  },
+  "scene": {
+    "theme": "ltac",
+    "unitBackground": null,
+    "situationStills": {
+      "code-blue": null,
+      "bed-prep": null
+    }
+  },
+  "skipIncidentPack": true,
+  "orderInjections": {
+    "1900": [],
+    "default": []
+  },
+  "events": [
+    {
+      "id": "ltac-wound-6-pressure",
+      "at": 2100,
+      "type": "urgent",
+      "message": "A patient on this heavy board needs you now",
+      "injectTasks": [
+        {
+          "id": "evt-quill-pressure",
+          "type": "assessment",
+          "name": "Unscheduled need on a heavy census",
+          "patientId": "quill",
+          "scheduled": 2100,
+          "expire": "+30",
+          "durationMins": 10,
+          "taskClass": "stat"
+        }
+      ]
+    }
+  ]
+}

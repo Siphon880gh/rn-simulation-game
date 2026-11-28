@@ -353,15 +353,19 @@
         return catalogPacks;
     }
 
-    function packsForDepartment(department, area) {
-        const wanted = area ? String(area) : '';
+    function packsForDepartment(department, area, workload, shift) {
+        const wantedArea = area ? String(area) : '';
+        const wantedWorkload = workload ? String(workload) : '';
+        const wantedShift = shift ? String(shift) : '';
         return (catalogPacks || []).filter((pack) => (
             pack
             && pack.selectable === true
             && pack.role === 'unit-assignment'
             && pack.department === department
             && pack.url
-            && (!wanted || pack.area === wanted)
+            && (!wantedArea || pack.area === wantedArea)
+            && (!wantedWorkload || pack.workload === wantedWorkload)
+            && (!wantedShift || !pack.shift || pack.shift === wantedShift)
         ));
     }
 
@@ -381,7 +385,7 @@
         let matched = [];
         try {
             await loadCatalog();
-            matched = packsForDepartment(department, opts.area);
+            matched = packsForDepartment(department, opts.area, opts.workload, opts.shift);
         } catch (err) {
             console.warn('Pack catalog unavailable; using the unit tile pack.', err);
             catalogPacks = null;

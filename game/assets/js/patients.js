@@ -1877,7 +1877,105 @@ const PatientsModule = (() => {
         june: { id: 'june', name: 'June Adler', room: 'BH-3', age: 56, sex: 'Female', diagnosis: 'Behavioral health — alcohol withdrawal', vitals: { hr: 112, bp: '156/94', temp: '99.6°F', o2: '97% RA', pain: '2/10', rr: 20 }, htmlFile: 'events/patients/june.html', pastHxFile: 'events/patients/june-past-hx.json' },
         pax: { id: 'pax', name: 'Pax Romero', room: 'Peds-1', age: 0, sex: 'Male', diagnosis: 'Pediatrics — fever at 8 months', vitals: { hr: 160, bp: '—', temp: '102.4°F', o2: '98% RA', pain: 'fussy', rr: 36 }, htmlFile: 'events/patients/pax.html', pastHxFile: 'events/patients/pax-past-hx.json' },
         ruby: { id: 'ruby', name: 'Ruby Chen', room: 'Peds-2', age: 6, sex: 'Female', diagnosis: 'Pediatrics — asthma with retractions', vitals: { hr: 132, bp: '100/64', temp: '98.8°F', o2: '92% RA', pain: '1/10', rr: 36 }, htmlFile: 'events/patients/ruby.html', pastHxFile: 'events/patients/ruby-past-hx.json' },
-        teo: { id: 'teo', name: 'Teo Alvarez', room: 'Peds-3', age: 9, sex: 'Male', diagnosis: 'Pediatrics — forearm injury in a splint', vitals: { hr: 100, bp: '108/68', temp: '98.6°F', o2: '99% RA', pain: '6/10 arm', rr: 20 }, htmlFile: 'events/patients/teo.html', pastHxFile: 'events/patients/teo-past-hx.json' }
+        teo: { id: 'teo', name: 'Teo Alvarez', room: 'Peds-3', age: 9, sex: 'Male', diagnosis: 'Pediatrics — forearm injury in a splint', vitals: { hr: 100, bp: '108/68', temp: '98.6°F', o2: '99% RA', pain: '6/10 arm', rr: 20 }, htmlFile: 'events/patients/teo.html', pastHxFile: 'events/patients/teo-past-hx.json' },
+        bram: { id: 'bram', name: 'Bram Ellison', room: 'SV-1', age: 68, sex: 'Male', diagnosis: 'Chronic vent — COPD', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/bram.html', pastHxFile: 'events/patients/bram-past-hx.json' },
+        cora: { id: 'cora', name: 'Cora Vidal', room: 'SV-2', age: 74, sex: 'Female', diagnosis: 'Trach weaning trial today', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/cora.html', pastHxFile: 'events/patients/cora-past-hx.json' },
+        dmitri: { id: 'dmitri', name: 'Dmitri Sokol', room: 'SV-3', age: 61, sex: 'Male', diagnosis: 'Vent plus stage 4 sacral wound', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/dmitri.html', pastHxFile: 'events/patients/dmitri-past-hx.json' },
+        elsa: { id: 'elsa', name: 'Elsa Marin', room: 'SV-4', age: 79, sex: 'Female', diagnosis: 'Vent plus continuous tube feed', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/elsa.html', pastHxFile: 'events/patients/elsa-past-hx.json' },
+        farid: { id: 'farid', name: 'Farid Nasser', room: 'SV-5', age: 54, sex: 'Male', diagnosis: 'Neuromuscular disease — chronic vent', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/farid.html', pastHxFile: 'events/patients/farid-past-hx.json' },
+        gemma: { id: 'gemma', name: 'Gemma Ortiz', room: 'SV-6', age: 70, sex: 'Female', diagnosis: 'Recovering sepsis, still ventilated', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/gemma.html', pastHxFile: 'events/patients/gemma-past-hx.json' },
+        harun: { id: 'harun', name: 'Harun Blake', room: 'SV-7', age: 66, sex: 'Male', diagnosis: 'New trach, second night', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/harun.html', pastHxFile: 'events/patients/harun-past-hx.json' },
+        ines: { id: 'ines', name: 'Ines Cho', room: 'SV-8', age: 72, sex: 'Female', diagnosis: 'Vent plus sliding-scale insulin', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/ines.html', pastHxFile: 'events/patients/ines-past-hx.json' },
+        jules: { id: 'jules', name: 'Jules Park', room: 'SC-1', age: 81, sex: 'Female', diagnosis: 'Hip repair — CNA assists turns', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/jules.html', pastHxFile: 'events/patients/jules-past-hx.json' },
+        karim: { id: 'karim', name: 'Karim Boyd', room: 'SC-2', age: 77, sex: 'Male', diagnosis: 'Heart failure, daily weight', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/karim.html', pastHxFile: 'events/patients/karim-past-hx.json' },
+        leif: { id: 'leif', name: 'Leif Madsen', room: 'SC-3', age: 69, sex: 'Male', diagnosis: 'Stage 3 pressure injury', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/leif.html', pastHxFile: 'events/patients/leif-past-hx.json' },
+        mirae: { id: 'mirae', name: 'Mirae Santos', room: 'SC-4', age: 84, sex: 'Female', diagnosis: 'Tube feed, diabetes', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/mirae.html', pastHxFile: 'events/patients/mirae-past-hx.json' },
+        nils: { id: 'nils', name: 'Nils Petrov', room: 'SC-5', age: 73, sex: 'Male', diagnosis: 'COPD on oxygen, not ventilated', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/nils.html', pastHxFile: 'events/patients/nils-past-hx.json' },
+        opaline: { id: 'opaline', name: 'Opaline Grant', room: 'SC-6', age: 88, sex: 'Female', diagnosis: 'Urinary tract infection, oral antibiotic', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/opaline.html', pastHxFile: 'events/patients/opaline-past-hx.json' },
+        pascal: { id: 'pascal', name: 'Pascal Ortiz', room: 'SC-7', age: 64, sex: 'Male', diagnosis: 'Cellulitis finishing IV antibiotics', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/pascal.html', pastHxFile: 'events/patients/pascal-past-hx.json' },
+        quiana: { id: 'quiana', name: 'Quiana Brooks', room: 'SC-8', age: 76, sex: 'Female', diagnosis: 'Stroke, assist with meals', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/quiana.html', pastHxFile: 'events/patients/quiana-past-hx.json' },
+        rory: { id: 'rory', name: 'Rory Chen', room: 'SC-9', age: 71, sex: 'Male', diagnosis: 'Atrial fibrillation — rate controlled', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/rory.html', pastHxFile: 'events/patients/rory-past-hx.json' },
+        saskia: { id: 'saskia', name: 'Saskia Nguyen', room: 'SC-10', age: 80, sex: 'Female', diagnosis: 'Dehydration, poor intake', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/saskia.html', pastHxFile: 'events/patients/saskia-past-hx.json' },
+        tomas: { id: 'tomas', name: 'Tomas Iqbal', room: 'SC-11', age: 67, sex: 'Male', diagnosis: 'Gout flare', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/tomas.html', pastHxFile: 'events/patients/tomas-past-hx.json' },
+        ulla: { id: 'ulla', name: 'Ulla Berg', room: 'SC-12', age: 85, sex: 'Female', diagnosis: 'Constipation and opioid use', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/ulla.html', pastHxFile: 'events/patients/ulla-past-hx.json' },
+        veda: { id: 'veda', name: 'Veda Shah', room: 'SN-1', age: 83, sex: 'Female', diagnosis: 'Hip repair — you turn her', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/veda.html', pastHxFile: 'events/patients/veda-past-hx.json' },
+        willem: { id: 'willem', name: 'Willem Crowe', room: 'SN-2', age: 78, sex: 'Male', diagnosis: 'Stroke — you feed him', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/willem.html', pastHxFile: 'events/patients/willem-past-hx.json' },
+        ximena: { id: 'ximena', name: 'Ximena Doyle', room: 'SN-3', age: 86, sex: 'Female', diagnosis: 'Incontinent, high skin risk', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/ximena.html', pastHxFile: 'events/patients/ximena-past-hx.json' },
+        yusuf: { id: 'yusuf', name: 'Yusuf Adler', room: 'SN-4', age: 74, sex: 'Male', diagnosis: 'Tube feed — you give it', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/yusuf.html', pastHxFile: 'events/patients/yusuf-past-hx.json' },
+        zola: { id: 'zola', name: 'Zola Mensah', room: 'SN-5', age: 69, sex: 'Female', diagnosis: 'Wound vac, no aide to help', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/zola.html', pastHxFile: 'events/patients/zola-past-hx.json' },
+        arden: { id: 'arden', name: 'Arden Blake', room: 'SN-6', age: 81, sex: 'Male', diagnosis: 'Heart failure — you weigh him', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/arden.html', pastHxFile: 'events/patients/arden-past-hx.json' },
+        briar: { id: 'briar', name: 'Briar Cole', room: 'SN-7', age: 77, sex: 'Female', diagnosis: 'Diabetes — you do the accucheck', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/briar.html', pastHxFile: 'events/patients/briar-past-hx.json' },
+        callum: { id: 'callum', name: 'Callum Frost', room: 'NV-1', age: 70, sex: 'Male', diagnosis: 'Chronic vent — night check', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/callum.html', pastHxFile: 'events/patients/callum-past-hx.json' },
+        dahlia: { id: 'dahlia', name: 'Dahlia Okonkwo', room: 'NV-2', age: 76, sex: 'Female', diagnosis: 'Trach, humidified oxygen overnight', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/dahlia.html', pastHxFile: 'events/patients/dahlia-past-hx.json' },
+        emile: { id: 'emile', name: 'Emile Navarro', room: 'NV-3', age: 63, sex: 'Male', diagnosis: 'Vent plus pressure injury', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/emile.html', pastHxFile: 'events/patients/emile-past-hx.json' },
+        freya: { id: 'freya', name: 'Freya Lang', room: 'NV-4', age: 81, sex: 'Female', diagnosis: 'Vent weaning paused overnight', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/freya.html', pastHxFile: 'events/patients/freya-past-hx.json' },
+        gideon: { id: 'gideon', name: 'Gideon Park', room: 'NV-5', age: 58, sex: 'Male', diagnosis: 'ALS — chronic vent', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/gideon.html', pastHxFile: 'events/patients/gideon-past-hx.json' },
+        wkhana: { id: 'wkhana', name: 'Hana Brooks', room: 'NV-6', age: 73, sex: 'Female', diagnosis: 'Vent plus IV antibiotic', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/wkhana.html', pastHxFile: 'events/patients/wkhana-past-hx.json' },
+        idris: { id: 'idris', name: 'Idris Hall', room: 'NV-7', age: 67, sex: 'Male', diagnosis: 'New admission still on the vent', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/idris.html', pastHxFile: 'events/patients/idris-past-hx.json' },
+        juno: { id: 'juno', name: 'Juno Feldman', room: 'NV-8', age: 79, sex: 'Female', diagnosis: 'Vent plus tube feed at night', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/juno.html', pastHxFile: 'events/patients/juno-past-hx.json' },
+        kasper: { id: 'kasper', name: 'Kasper Singh', room: 'NV-9', age: 71, sex: 'Male', diagnosis: 'CO2 retainer on the vent', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/kasper.html', pastHxFile: 'events/patients/kasper-past-hx.json' },
+        lumen: { id: 'lumen', name: 'Lumen Abebe', room: 'NV-10', age: 64, sex: 'Female', diagnosis: 'Vent plus fever overnight', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/lumen.html', pastHxFile: 'events/patients/lumen-past-hx.json' },
+        mae: { id: 'mae', name: 'Mae Calder', room: 'NC-1', age: 84, sex: 'Female', diagnosis: 'Stable hip repair', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/mae.html', pastHxFile: 'events/patients/mae-past-hx.json' },
+        nico: { id: 'nico', name: 'Nico Duarte', room: 'NC-2', age: 77, sex: 'Male', diagnosis: 'Heart failure, sleeping', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/nico.html', pastHxFile: 'events/patients/nico-past-hx.json' },
+        orla: { id: 'orla', name: 'Orla Finch', room: 'NC-3', age: 88, sex: 'Female', diagnosis: 'Pressure injury, dressing from days', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/orla.html', pastHxFile: 'events/patients/orla-past-hx.json' },
+        piotr: { id: 'piotr', name: 'Piotr Gomez', room: 'NC-4', age: 73, sex: 'Male', diagnosis: 'Tube feed running', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/piotr.html', pastHxFile: 'events/patients/piotr-past-hx.json' },
+        queen: { id: 'queen', name: 'Queen Harris', room: 'NC-5', age: 80, sex: 'Female', diagnosis: 'COPD, nasal oxygen', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/queen.html', pastHxFile: 'events/patients/queen-past-hx.json' },
+        rafa: { id: 'rafa', name: 'Rafa Ito', room: 'NC-6', age: 69, sex: 'Male', diagnosis: 'Oral antibiotics', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/rafa.html', pastHxFile: 'events/patients/rafa-past-hx.json' },
+        soren: { id: 'soren', name: 'Soren Jakobsen', room: 'NC-7', age: 75, sex: 'Male', diagnosis: 'Cellulitis, IV locked', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/soren.html', pastHxFile: 'events/patients/soren-past-hx.json' },
+        thalia: { id: 'thalia', name: 'Thalia Kim', room: 'NC-8', age: 82, sex: 'Female', diagnosis: 'Stroke, sleeps with the head up', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/thalia.html', pastHxFile: 'events/patients/thalia-past-hx.json' },
+        umar: { id: 'umar', name: 'Umar Lewis', room: 'NC-9', age: 70, sex: 'Male', diagnosis: 'Atrial fibrillation', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/umar.html', pastHxFile: 'events/patients/umar-past-hx.json' },
+        viva: { id: 'viva', name: 'Viva Moss', room: 'NC-10', age: 86, sex: 'Female', diagnosis: 'Poor intake', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/viva.html', pastHxFile: 'events/patients/viva-past-hx.json' },
+        whit: { id: 'whit', name: 'Whit Nolan', room: 'NC-11', age: 68, sex: 'Male', diagnosis: 'Chronic pain', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/whit.html', pastHxFile: 'events/patients/whit-past-hx.json' },
+        wkyara: { id: 'wkyara', name: 'Yara Osman', room: 'NC-12', age: 79, sex: 'Female', diagnosis: 'Constipation', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/wkyara.html', pastHxFile: 'events/patients/wkyara-past-hx.json' },
+        zuri: { id: 'zuri', name: 'Zuri Patel', room: 'NC-13', age: 74, sex: 'Female', diagnosis: 'Diabetes, bedtime coverage', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/zuri.html', pastHxFile: 'events/patients/zuri-past-hx.json' },
+        amos: { id: 'amos', name: 'Amos Quill', room: 'NC-14', age: 83, sex: 'Male', diagnosis: 'Fall risk, bed alarm', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/amos.html', pastHxFile: 'events/patients/amos-past-hx.json' },
+        bex: { id: 'bex', name: 'Bex Rahman', room: 'NH-1', age: 85, sex: 'Female', diagnosis: 'Stable skilled stay', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/bex.html', pastHxFile: 'events/patients/bex-past-hx.json' },
+        cyrus: { id: 'cyrus', name: 'Cyrus Silva', room: 'NH-2', age: 78, sex: 'Male', diagnosis: 'Oxygen at night', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/cyrus.html', pastHxFile: 'events/patients/cyrus-past-hx.json' },
+        dot: { id: 'dot', name: 'Dot Tran', room: 'NH-3', age: 90, sex: 'Female', diagnosis: 'Thin skin, bruise risk', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/dot.html', pastHxFile: 'events/patients/dot-past-hx.json' },
+        edo: { id: 'edo', name: 'Edo Vasquez', room: 'NH-4', age: 72, sex: 'Male', diagnosis: 'Indwelling catheter', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/edo.html', pastHxFile: 'events/patients/edo-past-hx.json' },
+        faye: { id: 'faye', name: 'Faye Walker', room: 'NH-5', age: 81, sex: 'Female', diagnosis: 'Hearing loss', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/faye.html', pastHxFile: 'events/patients/faye-past-hx.json' },
+        gio: { id: 'gio', name: 'Gio Xu', room: 'NH-6', age: 76, sex: 'Male', diagnosis: 'Parkinson nighttime stiffness', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/gio.html', pastHxFile: 'events/patients/gio-past-hx.json' },
+        hope: { id: 'hope', name: 'Hope Young', room: 'NH-7', age: 87, sex: 'Female', diagnosis: 'Dementia, sundowning', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/hope.html', pastHxFile: 'events/patients/hope-past-hx.json' },
+        ivan: { id: 'ivan', name: 'Ivan Zimmerman', room: 'NH-8', age: 74, sex: 'Male', diagnosis: 'Chronic kidney disease', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/ivan.html', pastHxFile: 'events/patients/ivan-past-hx.json' },
+        jin: { id: 'jin', name: 'Jin Alvarez', room: 'NH-9', age: 69, sex: 'Female', diagnosis: 'Anemia, tired', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/jin.html', pastHxFile: 'events/patients/jin-past-hx.json' },
+        wkknox: { id: 'wkknox', name: 'Knox Barrett', room: 'NH-10', age: 80, sex: 'Male', diagnosis: 'Insomnia', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/wkknox.html', pastHxFile: 'events/patients/wkknox-past-hx.json' },
+        lana: { id: 'lana', name: 'Lana Costa', room: 'NH-11', age: 83, sex: 'Female', diagnosis: 'Osteoarthritis', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/lana.html', pastHxFile: 'events/patients/lana-past-hx.json' },
+        moss: { id: 'moss', name: 'Moss Delgado', room: 'NH-12', age: 77, sex: 'Male', diagnosis: 'GERD', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/moss.html', pastHxFile: 'events/patients/moss-past-hx.json' },
+        wknell: { id: 'wknell', name: 'Nell Estrada', room: 'NH-13', age: 86, sex: 'Female', diagnosis: 'Glaucoma drops were days', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/wknell.html', pastHxFile: 'events/patients/wknell-past-hx.json' },
+        wkomar: { id: 'wkomar', name: 'Omar Fuentes', room: 'NH-14', age: 71, sex: 'Male', diagnosis: 'Hypertension', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/wkomar.html', pastHxFile: 'events/patients/wkomar-past-hx.json' },
+        wkpearl: { id: 'wkpearl', name: 'Pearl Grant', room: 'NH-15', age: 84, sex: 'Female', diagnosis: 'Hypothyroid', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/wkpearl.html', pastHxFile: 'events/patients/wkpearl-past-hx.json' },
+        wkquin: { id: 'wkquin', name: 'Quin Hodge', room: 'NH-16', age: 79, sex: 'Male', diagnosis: 'BPH, up at night', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/wkquin.html', pastHxFile: 'events/patients/wkquin-past-hx.json' },
+        ren: { id: 'ren', name: 'Ren Ibarra', room: 'LV-1', age: 62, sex: 'Male', diagnosis: 'Prolonged ventilation — weaning trial', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/ren.html', pastHxFile: 'events/patients/ren-past-hx.json' },
+        wksloane: { id: 'wksloane', name: 'Sloane Judd', room: 'LV-2', age: 58, sex: 'Female', diagnosis: 'ARDS recovery, still ventilated', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/wksloane.html', pastHxFile: 'events/patients/wksloane-past-hx.json' },
+        wktate: { id: 'wktate', name: 'Tate Keita', room: 'LV-3', age: 66, sex: 'Male', diagnosis: 'Trach, speaking valve trial', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/wktate.html', pastHxFile: 'events/patients/wktate-past-hx.json' },
+        wkuma: { id: 'wkuma', name: 'Uma Lang', room: 'LV-4', age: 71, sex: 'Female', diagnosis: 'Vent plus central line', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/wkuma.html', pastHxFile: 'events/patients/wkuma-past-hx.json' },
+        wkvale: { id: 'wkvale', name: 'Vale Okonkwo', room: 'LN-1', age: 64, sex: 'Male', diagnosis: 'Rest settings overnight', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/wkvale.html', pastHxFile: 'events/patients/wkvale-past-hx.json' },
+        wkwynn: { id: 'wkwynn', name: 'Wynn Prasad', room: 'LN-2', age: 59, sex: 'Female', diagnosis: 'Fever on the vent', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/wkwynn.html', pastHxFile: 'events/patients/wkwynn-past-hx.json' },
+        xander: { id: 'xander', name: 'Xander Ruiz', room: 'LN-3', age: 70, sex: 'Male', diagnosis: 'Agitated on the vent', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/xander.html', pastHxFile: 'events/patients/xander-past-hx.json' },
+        yuki: { id: 'yuki', name: 'Yuki Sato', room: 'LN-4', age: 67, sex: 'Female', diagnosis: 'Tube feed plus vent', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/yuki.html', pastHxFile: 'events/patients/yuki-past-hx.json' },
+        wkzane: { id: 'wkzane', name: 'Zane Thomas', room: 'LN-5', age: 73, sex: 'Male', diagnosis: 'Weaning failed on days', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/wkzane.html', pastHxFile: 'events/patients/wkzane-past-hx.json' },
+        anouk: { id: 'anouk', name: 'Anouk Bauer', room: 'LC-1', age: 63, sex: 'Female', diagnosis: 'TPN through a central line', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/anouk.html', pastHxFile: 'events/patients/anouk-past-hx.json' },
+        basil: { id: 'basil', name: 'Basil Costa', room: 'LC-2', age: 70, sex: 'Male', diagnosis: 'Three IV antibiotics', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/basil.html', pastHxFile: 'events/patients/basil-past-hx.json' },
+        cress: { id: 'cress', name: 'Cress Diaz', room: 'LC-3', age: 66, sex: 'Female', diagnosis: 'Heart failure after a long ICU stay', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/cress.html', pastHxFile: 'events/patients/cress-past-hx.json' },
+        wkdex: { id: 'wkdex', name: 'Dex Ellison', room: 'LC-4', age: 58, sex: 'Male', diagnosis: 'Delirium, days and nights mixed', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/wkdex.html', pastHxFile: 'events/patients/wkdex-past-hx.json' },
+        ember: { id: 'ember', name: 'Ember Flores', room: 'LC-5', age: 74, sex: 'Female', diagnosis: 'Kidney injury, strict intake', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/ember.html', pastHxFile: 'events/patients/ember-past-hx.json' },
+        flint: { id: 'flint', name: 'Flint Garcia', room: 'LX-1', age: 69, sex: 'Male', diagnosis: 'TPN overnight', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/flint.html', pastHxFile: 'events/patients/flint-past-hx.json' },
+        goldie: { id: 'goldie', name: 'Goldie Hassan', room: 'LX-2', age: 72, sex: 'Female', diagnosis: 'Antibiotic due at night', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/goldie.html', pastHxFile: 'events/patients/goldie-past-hx.json' },
+        hart: { id: 'hart', name: 'Hart Ivers', room: 'LX-3', age: 65, sex: 'Male', diagnosis: 'Chest pain history, stable tonight', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/hart.html', pastHxFile: 'events/patients/hart-past-hx.json' },
+        isla: { id: 'isla', name: 'Isla Jones', room: 'LX-4', age: 77, sex: 'Female', diagnosis: 'Soft blood pressure', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/isla.html', pastHxFile: 'events/patients/isla-past-hx.json' },
+        wkjoss: { id: 'wkjoss', name: 'Joss Keller', room: 'LX-5', age: 60, sex: 'Male', diagnosis: 'New fever', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/wkjoss.html', pastHxFile: 'events/patients/wkjoss-past-hx.json' },
+        wkkira: { id: 'wkkira', name: 'Kira Lopez', room: 'LX-6', age: 68, sex: 'Female', diagnosis: 'Painful dressing from days', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/wkkira.html', pastHxFile: 'events/patients/wkkira-past-hx.json' },
+        lennox: { id: 'lennox', name: 'Lennox Mora', room: 'LW-1', age: 61, sex: 'Male', diagnosis: 'Wound vac, abdomen', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/lennox.html', pastHxFile: 'events/patients/lennox-past-hx.json' },
+        marlow: { id: 'marlow', name: 'Marlow Nash', room: 'LW-2', age: 67, sex: 'Female', diagnosis: 'Osteomyelitis, six-week antibiotic', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/marlow.html', pastHxFile: 'events/patients/marlow-past-hx.json' },
+        wknova: { id: 'wknova', name: 'Nova Ortega', room: 'LW-3', age: 55, sex: 'Female', diagnosis: 'Flap that must stay off pressure', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/wknova.html', pastHxFile: 'events/patients/wknova-past-hx.json' },
+        oriole: { id: 'oriole', name: 'Oriole Perez', room: 'LW-4', age: 73, sex: 'Male', diagnosis: 'Ostomy plus a slow wound', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/oriole.html', pastHxFile: 'events/patients/oriole-past-hx.json' },
+        penn: { id: 'penn', name: 'Penn Quinn', room: 'LW-5', age: 64, sex: 'Female', diagnosis: 'Burn graft, therapy today', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/penn.html', pastHxFile: 'events/patients/penn-past-hx.json' },
+        quill: { id: 'quill', name: 'Quill Reyes', room: 'LY-1', age: 66, sex: 'Male', diagnosis: 'Wound vac overnight', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/quill.html', pastHxFile: 'events/patients/quill-past-hx.json' },
+        rune: { id: 'rune', name: 'Rune Santos', room: 'LY-2', age: 70, sex: 'Female', diagnosis: 'Antibiotic at 2200', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/rune.html', pastHxFile: 'events/patients/rune-past-hx.json' },
+        wksage: { id: 'wksage', name: 'Sage Turner', room: 'LY-3', age: 59, sex: 'Male', diagnosis: 'Graft, no pressure', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/wksage.html', pastHxFile: 'events/patients/wksage-past-hx.json' },
+        true: { id: 'true', name: 'True Ueda', room: 'LY-4', age: 74, sex: 'Female', diagnosis: 'Ostomy output high', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/true.html', pastHxFile: 'events/patients/true-past-hx.json' },
+        urban: { id: 'urban', name: 'Urban Vale', room: 'LY-5', age: 63, sex: 'Male', diagnosis: 'Dressing due if saturated', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/urban.html', pastHxFile: 'events/patients/urban-past-hx.json' },
+        vesper: { id: 'vesper', name: 'Vesper Walsh', room: 'LY-6', age: 68, sex: 'Female', diagnosis: 'Fever and a wound', vitals: { hr: 88, bp: '128/74', temp: '98.6°F', o2: '96% RA', pain: '2/10', rr: 18 }, htmlFile: 'events/patients/vesper.html', pastHxFile: 'events/patients/vesper-past-hx.json' }
     };
 
     let panelMode = 'patient'; // 'patient' | 'global'
@@ -2050,31 +2148,51 @@ const PatientsModule = (() => {
         return tasks;
     }
 
+    /**
+     * Subacute boards and other large or fast-turn assignments cannot spend
+     * a full exclusive assessment on every patient.
+     */
+    function usesShortShiftAssessment() {
+        const pack = gameState.getStateSlice('scenarioPack');
+        if (!pack) return false;
+        if (pack.shortShiftAssessment === true) return true;
+        const dept = String(pack.department || pack.scene?.theme || '').toLowerCase();
+        const area = String(pack.area || '').toLowerCase();
+        if (dept === 'subacute' || area === 'fasttrack') return true;
+        return Array.isArray(pack.patients) && pack.patients.length >= 8;
+    }
+
     /** Bedside shift assessment + chart assessment (both expire 5h from shift start). */
     function buildShiftAssessmentTasks(patientId) {
         const cfg = GameConfig.shiftAssessment || {};
         const shiftStart = shiftStartHhmm();
         const assessId = `${patientId}-shift-assessment`;
         const chartId = `${patientId}-chart-assessment`;
+        const short = usesShortShiftAssessment();
         const skillPool = Array.isArray(cfg.assessmentSkillIds)
             ? [...cfg.assessmentSkillIds]
             : ['heart-sounds', 'lung-sounds', 'capillary-refill', 'swelling'];
         return [
             {
                 id: assessId,
-                name: cfg.assessTaskName || 'Shift assessment',
+                name: short
+                    ? (cfg.shortAssessTaskName || 'Shift assessment (short)')
+                    : (cfg.assessTaskName || 'Shift assessment'),
                 type: 'assessment',
                 taskClass: GameConfig.tasks.classes.URGENT,
                 scheduled: shiftStart,
                 expire: `+${Number(cfg.assessWithinMins) || 300}`,
-                durationMins: Number(cfg.assessDurationMins) || 12,
+                durationMins: short
+                    ? (Number(cfg.shortAssessDurationMins) || 4)
+                    : (Number(cfg.assessDurationMins) || 12),
                 status: GameConfig.tasks.statuses.NOT_YET,
                 metadata: {
                     kind: 'shift-assessment',
                     challenge: 'skill-mcq',
                     skillPool,
                     icon: 'fas fa-stethoscope',
-                    abortable: true
+                    abortable: true,
+                    shortAssessment: short
                 }
             },
             {
@@ -2084,7 +2202,9 @@ const PatientsModule = (() => {
                 taskClass: GameConfig.tasks.classes.ROUTINE,
                 scheduled: shiftStart,
                 expire: `+${Number(cfg.chartExpireMins) || 300}`,
-                durationMins: Number(cfg.chartDurationMins) || 15,
+                durationMins: short
+                    ? (Number(cfg.shortChartDurationMins) || 5)
+                    : (Number(cfg.chartDurationMins) || 15),
                 status: GameConfig.tasks.statuses.NOT_YET,
                 metadata: {
                     kind: 'chart-assessment',
@@ -3012,9 +3132,10 @@ const PatientsModule = (() => {
             }
 
             const configs = ids.map((id) => patientConfigs[id]);
-            const patients = await Promise.all(
-                configs.map((config) => initializePatient(config))
-            );
+            const patients = [];
+            for (const config of configs) {
+                patients.push(await initializePatient(config));
+            }
 
             const firstId = patients[0]?.id || null;
             if (firstId) {

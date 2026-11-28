@@ -33,6 +33,36 @@
       "replaceWith": "game/assets/media/dept-icu.webp"
     },
     {
+      "id": "dept-ed",
+      "kind": "image",
+      "title": "Emergency unit",
+      "mount": "landing.unit.ed",
+      "w": 1280,
+      "h": 720,
+      "prompt": "Subject: RN shift-sim landing tile for Emergency — corridor with a trauma bay, fast track sign, overhead monitors, and a closed crash cart. Caption text \"Emergency unit\".",
+      "replaceWith": "game/assets/media/dept-ed.webp"
+    },
+    {
+      "id": "dept-subacute",
+      "kind": "image",
+      "title": "Subacute unit",
+      "mount": "landing.unit.subacute",
+      "w": 1280,
+      "h": 720,
+      "prompt": "Subject: RN shift-sim landing tile for Subacute — calmer skilled-nursing hallway, CNA help, a ventilator room, and a wound-care cart. Caption text \"Subacute unit\".",
+      "replaceWith": "game/assets/media/dept-subacute.webp"
+    },
+    {
+      "id": "dept-ltac",
+      "kind": "image",
+      "title": "LTAC unit",
+      "mount": "landing.unit.ltac",
+      "w": 1280,
+      "h": 720,
+      "prompt": "Subject: RN shift-sim landing tile for LTAC — hospital room with a ventilator, trach, IV pumps, a wound vac, and a respiratory therapist. Caption text \"LTAC unit\".",
+      "replaceWith": "game/assets/media/dept-ltac.webp"
+    },
+    {
       "id": "situation-code-blue",
       "kind": "image",
       "title": "Code Blue",

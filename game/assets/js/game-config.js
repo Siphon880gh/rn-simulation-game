@@ -497,6 +497,10 @@ export const GameConfig = {
     assessWithinMins: 300,
     assessDurationMins: 12,
     assessTaskName: 'Shift assessment',
+    /** Focused pass for subacute and other high-census or fast-turn assignments. */
+    shortAssessDurationMins: 4,
+    shortAssessTaskName: 'Shift assessment (short)',
+    shortChartDurationMins: 5,
     chartDurationMins: 15,
     /** Chart due window from shift start (same 5h window as bedside assess). */
     chartExpireMins: 300,

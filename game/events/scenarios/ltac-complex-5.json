@@ -1,0 +1,77 @@
+{
+  "id": "ltac-complex-5",
+  "title": "LTAC — medically complex, 5 patients",
+  "version": 1,
+  "shiftKind": "night",
+  "department": "ltac",
+  "workload": "complex",
+  "staffing": "cna",
+  "fictionalOnly": true,
+  "disclaimer": "All patients, orders, and events in this pack are fictional and for educational practice only.",
+  "learningObjectives": [
+    "Manage hospital-level problems on a long-stay unit",
+    "Protect lines, nutrition, and infection treatment together"
+  ],
+  "patients": [
+    "anouk",
+    "basil",
+    "cress",
+    "wkdex",
+    "ember"
+  ],
+  "patientOverrides": {
+    "anouk": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "basil": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "cress": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "wkdex": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "ember": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    }
+  },
+  "scene": {
+    "theme": "ltac",
+    "unitBackground": null,
+    "situationStills": {
+      "code-blue": null,
+      "bed-prep": null
+    }
+  },
+  "skipIncidentPack": true,
+  "orderInjections": {
+    "1900": [],
+    "default": []
+  },
+  "events": [
+    {
+      "id": "ltac-complex-5-pressure",
+      "at": 2100,
+      "type": "urgent",
+      "message": "A patient on this heavy board needs you now",
+      "injectTasks": [
+        {
+          "id": "evt-anouk-pressure",
+          "type": "assessment",
+          "name": "Unscheduled need on a heavy census",
+          "patientId": "anouk",
+          "scheduled": 2100,
+          "expire": "+30",
+          "durationMins": 10,
+          "taskClass": "stat"
+        }
+      ]
+    }
+  ]
+}

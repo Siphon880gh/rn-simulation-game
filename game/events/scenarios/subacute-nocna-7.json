@@ -1,0 +1,87 @@
+{
+  "id": "subacute-nocna-7",
+  "title": "Subacute — no CNA, 7 patients",
+  "version": 1,
+  "shiftKind": "night",
+  "department": "subacute",
+  "workload": "nocna",
+  "staffing": "nocna",
+  "fictionalOnly": true,
+  "disclaimer": "All patients, orders, and events in this pack are fictional and for educational practice only.",
+  "learningObjectives": [
+    "Carry licensed nursing hours without an aide",
+    "Do hygiene, turns, and feeds yourself along with medications"
+  ],
+  "patients": [
+    "veda",
+    "willem",
+    "ximena",
+    "yusuf",
+    "zola",
+    "arden",
+    "briar"
+  ],
+  "patientOverrides": {
+    "veda": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "willem": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "ximena": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "yusuf": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "zola": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "arden": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "briar": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    }
+  },
+  "scene": {
+    "theme": "subacute",
+    "unitBackground": null,
+    "situationStills": {
+      "code-blue": null,
+      "bed-prep": null
+    }
+  },
+  "skipIncidentPack": true,
+  "orderInjections": {
+    "1900": [],
+    "default": []
+  },
+  "events": [
+    {
+      "id": "subacute-nocna-7-pressure",
+      "at": 2100,
+      "type": "urgent",
+      "message": "A patient on this heavy board needs you now",
+      "injectTasks": [
+        {
+          "id": "evt-veda-pressure",
+          "type": "assessment",
+          "name": "Unscheduled need on a heavy census",
+          "patientId": "veda",
+          "scheduled": 2100,
+          "expire": "+30",
+          "durationMins": 10,
+          "taskClass": "stat"
+        }
+      ]
+    }
+  ]
+}

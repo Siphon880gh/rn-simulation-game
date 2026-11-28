@@ -8,7 +8,10 @@
     const UNIT_ASSETS = {
         tele: 'dept-tele',
         medsurg: 'dept-medsurg',
-        icu: 'dept-icu'
+        icu: 'dept-icu',
+        ed: 'dept-ed',
+        subacute: 'dept-subacute',
+        ltac: 'dept-ltac'
     };
 
     function enabled() {
@@ -132,7 +135,7 @@
     }
 
     if (!enabled()) return;
-    fetch(CATALOG_URL)
+    fetch(CATALOG_URL, { cache: 'no-cache' })
         .then((r) => (r.ok ? r.json() : { assets: [] }))
         .then(inject)
         .catch(() => { /* silent */ });

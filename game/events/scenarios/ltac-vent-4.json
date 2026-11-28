@@ -1,0 +1,72 @@
+{
+  "id": "ltac-vent-4",
+  "title": "LTAC — ventilator weaning, 4 patients",
+  "version": 1,
+  "shiftKind": "night",
+  "department": "ltac",
+  "workload": "vent",
+  "staffing": "rt",
+  "fictionalOnly": true,
+  "disclaimer": "All patients, orders, and events in this pack are fictional and for educational practice only.",
+  "learningObjectives": [
+    "Wean ventilators in a long-term acute hospital, not a nursing facility",
+    "Keep the respiratory therapist on the vents while you run the rest of the care"
+  ],
+  "patients": [
+    "ren",
+    "wksloane",
+    "wktate",
+    "wkuma"
+  ],
+  "patientOverrides": {
+    "ren": {
+      "clinicalStatus": "worsening",
+      "acuityScore": 2
+    },
+    "wksloane": {
+      "clinicalStatus": "worsening",
+      "acuityScore": 2
+    },
+    "wktate": {
+      "clinicalStatus": "watch",
+      "acuityScore": 2
+    },
+    "wkuma": {
+      "clinicalStatus": "watch",
+      "acuityScore": 2
+    }
+  },
+  "scene": {
+    "theme": "ltac",
+    "unitBackground": null,
+    "situationStills": {
+      "code-blue": null,
+      "bed-prep": null
+    }
+  },
+  "skipIncidentPack": true,
+  "orderInjections": {
+    "1900": [],
+    "default": []
+  },
+  "events": [
+    {
+      "id": "ltac-vent-4-pressure",
+      "at": 2100,
+      "type": "emergency",
+      "message": "Ventilator alarm — check the patient before the machine",
+      "injectTasks": [
+        {
+          "id": "evt-ren-pressure",
+          "type": "assessment",
+          "name": "Ventilator alarm — assess the patient",
+          "patientId": "ren",
+          "scheduled": 2100,
+          "expire": "+30",
+          "durationMins": 10,
+          "taskClass": "stat"
+        }
+      ]
+    }
+  ]
+}

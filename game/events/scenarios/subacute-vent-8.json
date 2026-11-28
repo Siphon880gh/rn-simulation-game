@@ -1,0 +1,93 @@
+{
+  "id": "subacute-vent-8",
+  "title": "Subacute — ventilator, 8 patients",
+  "version": 1,
+  "shiftKind": "night",
+  "department": "subacute",
+  "workload": "vent",
+  "staffing": "cna",
+  "fictionalOnly": true,
+  "disclaimer": "All patients, orders, and events in this pack are fictional and for educational practice only.",
+  "learningObjectives": [
+    "Carry a ventilator subacute assignment, not a five-patient floor",
+    "Pair trach care with the rest of a skilled census",
+    "Use CNA help for hygiene while you keep the airway work"
+  ],
+  "patients": [
+    "bram",
+    "cora",
+    "dmitri",
+    "elsa",
+    "farid",
+    "gemma",
+    "harun",
+    "ines"
+  ],
+  "patientOverrides": {
+    "bram": {
+      "clinicalStatus": "worsening",
+      "acuityScore": 2
+    },
+    "cora": {
+      "clinicalStatus": "worsening",
+      "acuityScore": 2
+    },
+    "dmitri": {
+      "clinicalStatus": "watch",
+      "acuityScore": 2
+    },
+    "elsa": {
+      "clinicalStatus": "watch",
+      "acuityScore": 2
+    },
+    "farid": {
+      "clinicalStatus": "watch",
+      "acuityScore": 2
+    },
+    "gemma": {
+      "clinicalStatus": "watch",
+      "acuityScore": 2
+    },
+    "harun": {
+      "clinicalStatus": "watch",
+      "acuityScore": 2
+    },
+    "ines": {
+      "clinicalStatus": "watch",
+      "acuityScore": 2
+    }
+  },
+  "scene": {
+    "theme": "subacute",
+    "unitBackground": null,
+    "situationStills": {
+      "code-blue": null,
+      "bed-prep": null
+    }
+  },
+  "skipIncidentPack": true,
+  "orderInjections": {
+    "1900": [],
+    "default": []
+  },
+  "events": [
+    {
+      "id": "subacute-vent-8-pressure",
+      "at": 2100,
+      "type": "emergency",
+      "message": "Ventilator alarm — check the patient before the machine",
+      "injectTasks": [
+        {
+          "id": "evt-bram-pressure",
+          "type": "assessment",
+          "name": "Ventilator alarm — assess the patient",
+          "patientId": "bram",
+          "scheduled": 2100,
+          "expire": "+30",
+          "durationMins": 10,
+          "taskClass": "stat"
+        }
+      ]
+    }
+  ]
+}

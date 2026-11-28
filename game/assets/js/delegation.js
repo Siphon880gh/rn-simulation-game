@@ -62,6 +62,7 @@ function resolveDepartment(pack) {
     if (raw === 'tele' || raw === 'telemetry') return 'tele';
     if (raw === 'ed' || raw === 'er' || raw === 'emergency') return 'ed';
     if (raw === 'subacute') return 'subacute';
+    if (raw === 'ltac' || raw === 'ltach') return 'ltac';
     return 'medsurg';
 }
 
@@ -210,9 +211,29 @@ export function buildDelegationState(opts = {}) {
         };
     }
 
+    const staffing = String(pack?.staffing || '');
+    if (staffing === 'nocna') {
+        return {
+            department,
+            mode: 'rn-solo',
+            sectionLabel: cfg.sectionLabel || 'Delegate',
+            selectedAideId: null,
+            aides: []
+        };
+    }
+
     const floor = cfg.floor || {};
     const maxCount = Number(floor.maxCount) || 2;
-    const aideCount = Math.min(maxCount, Math.max(1, patientList.length >= 2 ? 2 : 1));
+    let aideCount = Math.min(maxCount, Math.max(1, patientList.length >= 2 ? 2 : 1));
+    let roleLabel = department === 'ed' ? 'ED tech' : (floor.roleLabel || 'CNA');
+    if (staffing === 'cna-strong') {
+        aideCount = patientList.length >= 14 ? 4 : 3;
+    } else if (staffing === 'rt') {
+        aideCount = 1;
+        roleLabel = 'Respiratory therapist';
+    } else if (department === 'ltac') {
+        aideCount = 1;
+    }
     const buckets = splitPatientsEvenly(patientList, aideCount);
     const windows = assignStaggeredThirds(aideCount, shiftStart, shiftMins, random);
     if (pack?.id === 'how-to-play' && windows[0]) {
@@ -231,7 +252,7 @@ export function buildDelegationState(opts = {}) {
         return {
             id: `cna-${index + 1}`,
             role: 'cna',
-            roleLabel: department === 'ed' ? 'ED tech' : (floor.roleLabel || 'CNA'),
+            roleLabel,
             name,
             patientIds: bucket,
             hourHalfPlan: null,
@@ -515,7 +536,9 @@ export function initDelegation() {
     const delegation = buildDelegationState();
     gameState.dispatch('SET_DELEGATION', { delegation });
     gameState.dispatch('APPEND_SHIFT_LOG', {
-        message: delegation.mode === 'icu-cct'
+        message: delegation.mode === 'rn-solo'
+            ? 'No CNA this shift — you carry hygiene, turns, and feeds'
+            : delegation.mode === 'icu-cct'
             ? `Delegate: ${formatAideLabel(delegation.aides[0])} on unit (half-hour windows)`
             : `Delegate: ${delegation.aides.map((a) => `${formatAideLabel(a)} (${formatHHMM(a.availableFrom)}–${formatHHMM(a.availableUntil)})`).join('; ')}`,
         timeLabel: 'boot'

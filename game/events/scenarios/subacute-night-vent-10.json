@@ -1,0 +1,102 @@
+{
+  "id": "subacute-night-vent-10",
+  "title": "Subacute — night ventilator, 10 patients",
+  "version": 1,
+  "shiftKind": "night",
+  "department": "subacute",
+  "workload": "vent",
+  "staffing": "cna",
+  "fictionalOnly": true,
+  "disclaimer": "All patients, orders, and events in this pack are fictional and for educational practice only.",
+  "learningObjectives": [
+    "Take a larger ventilator assignment because nights run higher",
+    "Keep airway checks from slipping behind the med pass"
+  ],
+  "patients": [
+    "callum",
+    "dahlia",
+    "emile",
+    "freya",
+    "gideon",
+    "wkhana",
+    "idris",
+    "juno",
+    "kasper",
+    "lumen"
+  ],
+  "patientOverrides": {
+    "callum": {
+      "clinicalStatus": "worsening",
+      "acuityScore": 2
+    },
+    "dahlia": {
+      "clinicalStatus": "worsening",
+      "acuityScore": 2
+    },
+    "emile": {
+      "clinicalStatus": "watch",
+      "acuityScore": 2
+    },
+    "freya": {
+      "clinicalStatus": "watch",
+      "acuityScore": 2
+    },
+    "gideon": {
+      "clinicalStatus": "watch",
+      "acuityScore": 2
+    },
+    "wkhana": {
+      "clinicalStatus": "watch",
+      "acuityScore": 2
+    },
+    "idris": {
+      "clinicalStatus": "watch",
+      "acuityScore": 2
+    },
+    "juno": {
+      "clinicalStatus": "watch",
+      "acuityScore": 2
+    },
+    "kasper": {
+      "clinicalStatus": "watch",
+      "acuityScore": 2
+    },
+    "lumen": {
+      "clinicalStatus": "watch",
+      "acuityScore": 2
+    }
+  },
+  "scene": {
+    "theme": "subacute",
+    "unitBackground": null,
+    "situationStills": {
+      "code-blue": null,
+      "bed-prep": null
+    }
+  },
+  "skipIncidentPack": true,
+  "orderInjections": {
+    "1900": [],
+    "default": []
+  },
+  "events": [
+    {
+      "id": "subacute-night-vent-10-pressure",
+      "at": 2100,
+      "type": "emergency",
+      "message": "Ventilator alarm — check the patient before the machine",
+      "injectTasks": [
+        {
+          "id": "evt-callum-pressure",
+          "type": "assessment",
+          "name": "Ventilator alarm — assess the patient",
+          "patientId": "callum",
+          "scheduled": 2100,
+          "expire": "+30",
+          "durationMins": 10,
+          "taskClass": "stat"
+        }
+      ]
+    }
+  ]
+}

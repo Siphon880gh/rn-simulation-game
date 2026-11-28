@@ -6,6 +6,8 @@
 (function () {
     const dialog = document.getElementById('census-choice-dialog');
     const edDialog = document.getElementById('ed-area-dialog');
+    const subacuteDialog = document.getElementById('subacute-workload-dialog');
+    const ltacDialog = document.getElementById('ltac-workload-dialog');
     const titleEl = document.getElementById('census-choice-title');
     const blurbEl = document.getElementById('census-choice-blurb');
     const btnCancel = document.getElementById('census-choice-cancel');
@@ -33,6 +35,9 @@
             btn.classList.toggle('is-selected', isOn);
             btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
         });
+        document.querySelectorAll('[data-workload-shift]').forEach((panel) => {
+            panel.hidden = panel.getAttribute('data-workload-shift') !== selectedShift;
+        });
     }
 
     function showDialog(target) {
@@ -51,8 +56,17 @@
         pendingTile = tile;
         pendingHref = tile.getAttribute('data-href') || '';
         setShift('night');
-        if (tile.getAttribute('data-department') === 'ed' && edDialog) {
+        const department = tile.getAttribute('data-department');
+        if (department === 'ed' && edDialog) {
             showDialog(edDialog);
+            return;
+        }
+        if (department === 'subacute' && subacuteDialog) {
+            showDialog(subacuteDialog);
+            return;
+        }
+        if (department === 'ltac' && ltacDialog) {
+            showDialog(ltacDialog);
             return;
         }
         if (titleEl) titleEl.textContent = `${dept} assignment`;
@@ -78,6 +92,8 @@
         pendingTile = null;
         closeDialog(dialog);
         closeDialog(edDialog);
+        closeDialog(subacuteDialog);
+        closeDialog(ltacDialog);
     }
 
     function hideChoice() {
@@ -154,6 +170,7 @@
                 mode: extra.mode || 'full',
                 area: extra.area || '',
                 areaLabel: extra.areaLabel || '',
+                workload: extra.workload || '',
                 shift: selectedShift,
                 fallbackUrl: scenarioFromHref(pendingHref),
                 fallbackTitle: extra.fallbackTitle || `${departmentLabel} assignment`,
@@ -181,6 +198,17 @@
             area: btn.getAttribute('data-ed-area') || '',
             areaLabel: label,
             fallbackTitle: `Emergency — ${label}`
+        });
+    }
+
+    function navigateWithWorkload(btn) {
+        pendingHref = btn.getAttribute('data-workload-href') || pendingHref;
+        const label = areaLabel(btn);
+        openDice({
+            mode: 'full',
+            workload: btn.getAttribute('data-workload') || '',
+            areaLabel: label,
+            fallbackTitle: label
         });
     }
 
@@ -214,8 +242,22 @@
         btn.addEventListener('click', () => navigateWithArea(btn));
     });
 
+    document.querySelectorAll('[data-workload]').forEach((btn) => {
+        btn.addEventListener('click', () => navigateWithWorkload(btn));
+    });
+
     btnCancel?.addEventListener('click', () => closeChoice());
     document.getElementById('ed-area-cancel')?.addEventListener('click', () => closeChoice());
+    document.getElementById('subacute-workload-cancel')?.addEventListener('click', () => closeChoice());
+    document.getElementById('ltac-workload-cancel')?.addEventListener('click', () => closeChoice());
+    subacuteDialog?.addEventListener('cancel', () => {
+        pendingHref = '';
+        pendingTile = null;
+    });
+    ltacDialog?.addEventListener('cancel', () => {
+        pendingHref = '';
+        pendingTile = null;
+    });
     dialog.addEventListener('cancel', () => {
         pendingHref = '';
         pendingTile = null;

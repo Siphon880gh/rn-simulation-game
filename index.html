@@ -7,10 +7,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/landing.css?v=1.10">
+    <link rel="stylesheet" href="assets/css/landing.css?v=1.12">
 </head>
 <body class="landing">
     <div class="landing-atmosphere" aria-hidden="true"></div>
+    <button type="button" id="landing-settings-open" class="landing-settings-open"
+            aria-haspopup="dialog" aria-controls="landing-settings-dialog">
+        Settings
+    </button>
 
     <main class="landing-main">
         <header class="landing-brand">
@@ -26,7 +30,7 @@
         <section class="landing-path landing-path--units" aria-labelledby="landing-units-title">
             <div class="landing-path__intro">
                 <h2 id="landing-units-title" class="landing-path__title">Unit assignment</h2>
-                <p class="landing-path__lede">Run a full shift on a specific unit. Floor units set a census. Emergency picks an area.</p>
+                <p class="landing-path__lede">Run a full shift on a specific unit. Floor units set a census. Emergency picks an area. Subacute and LTAC pick a workload.</p>
             </div>
             <div class="landing-choices" aria-label="Department assignments">
                 <button type="button"
@@ -76,12 +80,23 @@
                 <button type="button"
                    class="unit-tile unit-tile--subacute"
                    data-department="subacute"
-                   data-href="game/index.html?speed-factor=16&amp;scenario=events/scenarios/subacute-5.json"
-                   data-census-full="5">
+                   data-href="game/index.html?speed-factor=16&amp;scenario=events/scenarios/subacute-night-cna-14.json"
+                   data-census-full="14">
                     <span class="unit-tile__dept">Subacute</span>
-                    <span class="unit-tile__census">5 patients</span>
-                    <span class="unit-tile__blurb">Rehab and skilled care — med pass, wounds, and fewer sudden crises.</span>
+                    <span class="unit-tile__census">By workload</span>
+                    <span class="unit-tile__blurb">No fixed ratio. Day 6–14. Night often 10–15+.</span>
                     <span class="unit-tile__cta">Start Subacute</span>
+                </button>
+
+                <button type="button"
+                   class="unit-tile unit-tile--ltac"
+                   data-department="ltac"
+                   data-href="game/index.html?speed-factor=16&amp;scenario=events/scenarios/ltac-vent-5.json"
+                   data-census-full="5">
+                    <span class="unit-tile__dept">LTAC</span>
+                    <span class="unit-tile__census">By workload</span>
+                    <span class="unit-tile__blurb">Long-term acute hospital. Vent weaning, complex medical care, and wounds. Small assignments.</span>
+                    <span class="unit-tile__cta">Start LTAC</span>
                 </button>
             </div>
 
@@ -246,6 +261,114 @@
         </form>
     </dialog>
 
+    <dialog id="subacute-workload-dialog" class="census-choice-dialog ed-area-dialog" aria-labelledby="subacute-workload-title">
+        <form method="dialog" class="census-choice-card">
+            <div class="census-choice-header">
+                <h2 id="subacute-workload-title" class="census-choice-title">Subacute assignment</h2>
+                <div class="census-choice-shift" role="group" aria-labelledby="subacute-shift-label">
+                    <span class="census-choice-shift__label" id="subacute-shift-label">Shift Type</span>
+                    <button type="button" class="census-choice-shift__btn is-selected" data-shift="night" aria-pressed="true" title="Night shift, 1900-0730" aria-label="Night shift, 1900 to 0730">
+                        <span class="census-choice-shift__icon" aria-hidden="true">☾</span>
+                        <span class="census-choice-shift__hours" aria-hidden="true">1900-0730</span>
+                    </button>
+                    <button type="button" class="census-choice-shift__btn" data-shift="day" aria-pressed="false" title="Day shift, 0700-1930" aria-label="Day shift, 0700 to 1930">
+                        <span class="census-choice-shift__icon" aria-hidden="true">☀</span>
+                        <span class="census-choice-shift__hours" aria-hidden="true">0700-1930</span>
+                    </button>
+                </div>
+            </div>
+            <p class="census-choice-blurb">No fixed ratio. Parentheses are the real range. You start one assignment inside that range. At least one RN is on every shift.</p>
+            <div data-workload-shift="day">
+                <p class="census-choice-blurb">Day / PM. Treatments and admissions land here, so the licensed assignment is smaller. With CNAs the floor can staff about 3.8–4.0 licensed hours per patient day. Without CNAs that rises to about 4.8, and you do the aide work too.</p>
+                <div class="census-choice-actions">
+                    <button type="button" class="census-choice-btn census-choice-btn--accent" data-workload="vent" data-workload-href="game/index.html?speed-factor=16&amp;scenario=events/scenarios/subacute-vent-8.json">
+                        Higher acuity / ventilator (6–10 patients)
+                        <span class="census-choice-btn__hint">This shift is 8 patients. Trachs and ventilators, with CNA help for hygiene.</span>
+                    </button>
+                    <button type="button" class="census-choice-btn" data-workload="cna" data-workload-href="game/index.html?speed-factor=16&amp;scenario=events/scenarios/subacute-cna-12.json">
+                        Strong CNA support (10–14 patients)
+                        <span class="census-choice-btn__hint">This shift is 12 patients. CNAs take baths, turns, and feeds.</span>
+                    </button>
+                    <button type="button" class="census-choice-btn" data-workload="nocna" data-workload-href="game/index.html?speed-factor=16&amp;scenario=events/scenarios/subacute-nocna-7.json">
+                        No CNA on the unit (6–8 patients)
+                        <span class="census-choice-btn__hint">This shift is 7 patients. You also do the baths, turns, and feeds.</span>
+                    </button>
+                </div>
+            </div>
+            <div data-workload-shift="night">
+                <p class="census-choice-blurb">Night. Hours are front-loaded onto day and evening, so a licensed nurse often carries 10–15 or more. The RN/LVN split on the floor changes where you land in that range.</p>
+                <div class="census-choice-actions">
+                    <button type="button" class="census-choice-btn census-choice-btn--accent" data-workload="vent" data-workload-href="game/index.html?speed-factor=16&amp;scenario=events/scenarios/subacute-night-vent-10.json">
+                        Higher acuity / ventilator (10–12 patients)
+                        <span class="census-choice-btn__hint">This shift is 10 patients. Higher than a day vent load, still under the open-floor night board.</span>
+                    </button>
+                    <button type="button" class="census-choice-btn" data-workload="cna" data-workload-href="game/index.html?speed-factor=16&amp;scenario=events/scenarios/subacute-night-cna-14.json">
+                        Strong CNA support (12–15 patients)
+                        <span class="census-choice-btn__hint">This shift is 14 patients. CNAs are still on the floor.</span>
+                    </button>
+                    <button type="button" class="census-choice-btn" data-workload="heavy" data-workload-href="game/index.html?speed-factor=16&amp;scenario=events/scenarios/subacute-night-16.json">
+                        Heavy night board (15+ patients)
+                        <span class="census-choice-btn__hint">This shift is 16 patients. The treatment hours already happened on days.</span>
+                    </button>
+                </div>
+            </div>
+            <button type="submit" id="subacute-workload-cancel" class="census-choice-btn census-choice-btn--ghost" value="cancel">Cancel</button>
+        </form>
+    </dialog>
+
+    <dialog id="ltac-workload-dialog" class="census-choice-dialog ed-area-dialog" aria-labelledby="ltac-workload-title">
+        <form method="dialog" class="census-choice-card">
+            <div class="census-choice-header">
+                <h2 id="ltac-workload-title" class="census-choice-title">LTAC assignment</h2>
+                <div class="census-choice-shift" role="group" aria-labelledby="ltac-shift-label">
+                    <span class="census-choice-shift__label" id="ltac-shift-label">Shift Type</span>
+                    <button type="button" class="census-choice-shift__btn is-selected" data-shift="night" aria-pressed="true" title="Night shift, 1900-0730" aria-label="Night shift, 1900 to 0730">
+                        <span class="census-choice-shift__icon" aria-hidden="true">☾</span>
+                        <span class="census-choice-shift__hours" aria-hidden="true">1900-0730</span>
+                    </button>
+                    <button type="button" class="census-choice-shift__btn" data-shift="day" aria-pressed="false" title="Day shift, 0700-1930" aria-label="Day shift, 0700 to 1930">
+                        <span class="census-choice-shift__icon" aria-hidden="true">☀</span>
+                        <span class="census-choice-shift__hours" aria-hidden="true">0700-1930</span>
+                    </button>
+                </div>
+            </div>
+            <p class="census-choice-blurb">Long-term acute care is a hospital. Stays run weeks. The work is ventilator weaning, complex medical recovery, and wounds, so the assignment stays small. Parentheses are the patient count for that shift.</p>
+            <div data-workload-shift="day">
+                <div class="census-choice-actions">
+                    <button type="button" class="census-choice-btn census-choice-btn--accent" data-workload="vent" data-workload-href="game/index.html?speed-factor=16&amp;scenario=events/scenarios/ltac-vent-4.json">
+                        Ventilator weaning (4 patients)
+                        <span class="census-choice-btn__hint">A respiratory therapist is on the vents with you.</span>
+                    </button>
+                    <button type="button" class="census-choice-btn" data-workload="complex" data-workload-href="game/index.html?speed-factor=16&amp;scenario=events/scenarios/ltac-complex-5.json">
+                        Medically complex (5 patients)
+                        <span class="census-choice-btn__hint">Lines, nutrition, infections, and organ recovery after a long ICU stay.</span>
+                    </button>
+                    <button type="button" class="census-choice-btn" data-workload="wound" data-workload-href="game/index.html?speed-factor=16&amp;scenario=events/scenarios/ltac-wound-5.json">
+                        Wounds and prolonged IV therapy (5 patients)
+                        <span class="census-choice-btn__hint">Wound vacs, grafts, and antibiotics measured in weeks.</span>
+                    </button>
+                </div>
+            </div>
+            <div data-workload-shift="night">
+                <div class="census-choice-actions">
+                    <button type="button" class="census-choice-btn census-choice-btn--accent" data-workload="vent" data-workload-href="game/index.html?speed-factor=16&amp;scenario=events/scenarios/ltac-vent-5.json">
+                        Ventilator weaning (5 patients)
+                        <span class="census-choice-btn__hint">One more than days. Rest settings, not a new weaning trial.</span>
+                    </button>
+                    <button type="button" class="census-choice-btn" data-workload="complex" data-workload-href="game/index.html?speed-factor=16&amp;scenario=events/scenarios/ltac-complex-6.json">
+                        Medically complex (6 patients)
+                        <span class="census-choice-btn__hint">One more than days. Lines and night medications.</span>
+                    </button>
+                    <button type="button" class="census-choice-btn" data-workload="wound" data-workload-href="game/index.html?speed-factor=16&amp;scenario=events/scenarios/ltac-wound-6.json">
+                        Wounds and prolonged IV therapy (6 patients)
+                        <span class="census-choice-btn__hint">One more than days. Dressings and antibiotic times.</span>
+                    </button>
+                </div>
+            </div>
+            <button type="submit" id="ltac-workload-cancel" class="census-choice-btn census-choice-btn--ghost" value="cancel">Cancel</button>
+        </form>
+    </dialog>
+
     <dialog id="pack-dice-dialog" class="pack-dice-dialog" aria-labelledby="pack-dice-title">
         <div class="pack-dice-card">
             <h2 id="pack-dice-title" class="pack-dice-title">Choosing a pack</h2>
@@ -311,10 +434,38 @@
         </div>
     </dialog>
 
+    <dialog id="landing-settings-dialog" class="census-choice-dialog" aria-labelledby="landing-settings-title">
+        <div class="census-choice-card">
+            <h2 id="landing-settings-title" class="census-choice-title">Settings</h2>
+            <p id="landing-settings-test-explain" class="census-choice-blurb">
+                Test mode lets you summon emergencies or skills any time while you are inside a shift.
+                The flask Test button sits by the title. When the top bar is collapsed, that same button is on the timer.
+            </p>
+            <p id="landing-settings-test-default" class="landing-settings-note"></p>
+            <div class="landing-settings-row">
+                <span id="landing-settings-test-label">Test mode</span>
+                <button type="button" id="landing-settings-test-toggle" class="landing-settings-toggle"
+                        aria-pressed="false">Off</button>
+            </div>
+            <p id="landing-settings-test-override" class="landing-settings-override" hidden>
+                You're overriding the default.
+            </p>
+            <div class="census-choice-actions">
+                <button type="button" id="landing-settings-use-default" class="census-choice-btn" hidden>
+                    Use the default
+                </button>
+                <button type="button" id="landing-settings-close" class="census-choice-btn census-choice-btn--ghost">
+                    Close
+                </button>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="assets/js/landing-settings.js" defer></script>
     <script src="assets/js/landing-skill.js" defer></script>
     <script src="assets/js/landing-pack-dice.js" defer></script>
     <script src="assets/js/landing-census.js" defer></script>
-    <script src="assets/js/landing-media.js" defer></script>
+    <script src="assets/js/landing-media.js?v=1.11" defer></script>
     <script src="assets/js/landing-game-over-test.js" defer></script>
 </body>
 </html>

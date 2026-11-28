@@ -1,6 +1,7 @@
 /**
- * Test mode — `config/test.json` `{ "testIncidents": true }` shows a brand Test
- * control that opens a modal to insert/spawn incidents. No URL query.
+ * Test mode — default from `config/test.json` `{ "testIncidents": true }`.
+ * Landing Settings can override that default in localStorage (`rngame.testModeOverride`).
+ * The Test control opens a modal to summon emergencies or skills. No URL query.
  */
 import { GameConfig } from './game-config.js';
 import gameState from './game-state.js';
@@ -24,16 +25,32 @@ async function getChallengeGate() {
     return import('./challenge-gate.js');
 }
 
+const TEST_MODE_OVERRIDE_KEY = 'rngame.testModeOverride';
+
 let testIncidentsFromJson = false;
 let jsonLoaded = false;
+let testModeOverride = null;
 
 function testCfg() {
     return GameConfig.testMode || {};
 }
 
-/** True after init when `config/test.json` has `"testIncidents": true`. */
+function readTestModeOverride() {
+    try {
+        const value = localStorage.getItem(TEST_MODE_OVERRIDE_KEY);
+        if (value === 'on' || value === 'off') return value;
+    } catch {
+        /* private mode */
+    }
+    return null;
+}
+
+/** True after init when the file default or a landing Settings override turns test mode on. */
 export function isTestModeEnabled() {
-    return jsonLoaded && testIncidentsFromJson === true;
+    if (!jsonLoaded) return false;
+    if (testModeOverride === 'on') return true;
+    if (testModeOverride === 'off') return false;
+    return testIncidentsFromJson === true;
 }
 
 async function loadTestModeJson() {
@@ -364,45 +381,48 @@ async function openTestModeModal() {
     bindScrollHint(root);
 }
 
-function mountTestControl() {
-    const host = document.querySelector(GameConfig.selectors.testMode || '#shell-test-mode');
-    if (!host) return null;
-
+function fillTestHost(host) {
+    if (!host) return;
     host.hidden = false;
     host.classList.remove('hidden');
     host.innerHTML = `
       <button type="button" class="shell-test-mode__btn" aria-haspopup="dialog"
-              title="Test mode — spawn incidents" aria-label="Open test mode">
+              title="Test mode — summon emergencies or skills" aria-label="Open test mode">
         <i class="fas fa-flask" aria-hidden="true"></i>
         <span>Test</span>
       </button>
     `;
-
-    const btn = host.querySelector('.shell-test-mode__btn');
-    btn.addEventListener('click', (event) => {
+    host.querySelector('.shell-test-mode__btn')?.addEventListener('click', (event) => {
         event.stopPropagation();
         openTestModeModal();
     });
+}
 
+function mountTestControl() {
+    fillTestHost(document.querySelector(GameConfig.selectors.testMode || '#shell-test-mode'));
+    fillTestHost(document.getElementById('shell-test-mode-clock'));
     document.body.classList.add('is-test-mode');
-    return host;
 }
 
 export async function initTestMode() {
     const data = await loadTestModeJson();
     testIncidentsFromJson = data.testIncidents === true;
+    testModeOverride = readTestModeOverride();
     jsonLoaded = true;
 
-    if (!testIncidentsFromJson) return { testIncidents: false };
+    if (!isTestModeEnabled()) return { testIncidents: false, override: testModeOverride };
 
     mountTestControl();
+    const source = testModeOverride
+        ? `override ${testModeOverride} (file default ${testIncidentsFromJson ? 'on' : 'off'})`
+        : 'file default';
     gameState.dispatch('APPEND_SHIFT_LOG', {
-        message: 'TEST MODE on — use flask Test control by the title to spawn incidents',
+        message: `TEST MODE on (${source}) — flask Test by the title, or on the timer when the top bar is collapsed`,
         timeLabel: formatHHMM(
             gameState.getStateSlice('currentTime') ?? GameConfig.timer.defaultShiftStart
         )
     });
-    return { testIncidents: true };
+    return { testIncidents: true, override: testModeOverride };
 }
 
 const TestModeModule = {

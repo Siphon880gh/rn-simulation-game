@@ -508,6 +508,7 @@ body.landing {
 .unit-tile--icu { --tile-accent: var(--icu); --glow: rgba(107, 58, 58, 0.22); }
 .unit-tile--ed { --tile-accent: #8a4b2a; --glow: rgba(138, 75, 42, 0.22); }
 .unit-tile--subacute { --tile-accent: #3d6b4f; --glow: rgba(61, 107, 79, 0.22); }
+.unit-tile--ltac { --tile-accent: #3a4d6b; --glow: rgba(58, 77, 107, 0.22); }
 
 .unit-tile__media-wrap {
     width: 100%;
@@ -1178,4 +1179,65 @@ body.landing {
     .pack-dice-stage.is-settled .pack-die {
         animation: none;
     }
+}
+
+.landing-settings-open {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 5;
+    border: 1px solid rgba(20, 33, 43, 0.16);
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 0.45rem 0.85rem;
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.landing-settings-open:hover,
+.landing-settings-open:focus-visible {
+    border-color: var(--accent);
+    outline: none;
+}
+
+.landing-settings-note,
+.landing-settings-override {
+    margin: 0 0 0.85rem;
+    font-size: 0.88rem;
+    line-height: 1.4;
+}
+
+.landing-settings-override {
+    font-weight: 700;
+    color: #7a3b12;
+}
+
+.landing-settings-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+    font-weight: 700;
+}
+
+.landing-settings-toggle {
+    min-width: 4.5rem;
+    border: 1px solid rgba(20, 33, 43, 0.18);
+    background: #fff;
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 0.4rem 0.85rem;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.landing-settings-toggle.is-on {
+    background: rgba(13, 110, 110, 0.12);
+    border-color: var(--accent);
+    color: var(--accent-deep);
 }

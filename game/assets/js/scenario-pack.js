@@ -32,6 +32,10 @@ export function normalizePack(raw, sourceUrl) {
         title: String(raw.title || 'Scenario pack'),
         version: Number(raw.version) || 1,
         department: typeof raw.department === 'string' ? raw.department : null,
+        area: typeof raw.area === 'string' ? raw.area : null,
+        shortShiftAssessment: raw.shortShiftAssessment === true,
+        staffing: typeof raw.staffing === 'string' ? raw.staffing : null,
+        workload: typeof raw.workload === 'string' ? raw.workload : null,
         fictionalOnly: raw.fictionalOnly !== false,
         disclaimer: typeof raw.disclaimer === 'string' ? raw.disclaimer : '',
         learningObjectives: Array.isArray(raw.learningObjectives)
@@ -138,7 +142,8 @@ const DEPARTMENT_BRAND_LABELS = {
     medsurg: 'Med-Surge',
     tele: 'Tele',
     ed: 'ED',
-    subacute: 'Subacute'
+    subacute: 'Subacute',
+    ltac: 'LTAC'
 };
 
 function resolveDepartmentLabel(pack) {

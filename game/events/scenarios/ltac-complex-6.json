@@ -1,0 +1,81 @@
+{
+  "id": "ltac-complex-6",
+  "title": "LTAC — medically complex, 6 patients",
+  "version": 1,
+  "shiftKind": "night",
+  "department": "ltac",
+  "workload": "complex",
+  "staffing": "cna",
+  "fictionalOnly": true,
+  "disclaimer": "All patients, orders, and events in this pack are fictional and for educational practice only.",
+  "learningObjectives": [
+    "Cover one more complex patient than the day shift"
+  ],
+  "patients": [
+    "flint",
+    "goldie",
+    "hart",
+    "isla",
+    "wkjoss",
+    "wkkira"
+  ],
+  "patientOverrides": {
+    "flint": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "goldie": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "hart": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "isla": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "wkjoss": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "wkkira": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    }
+  },
+  "scene": {
+    "theme": "ltac",
+    "unitBackground": null,
+    "situationStills": {
+      "code-blue": null,
+      "bed-prep": null
+    }
+  },
+  "skipIncidentPack": true,
+  "orderInjections": {
+    "1900": [],
+    "default": []
+  },
+  "events": [
+    {
+      "id": "ltac-complex-6-pressure",
+      "at": 2100,
+      "type": "urgent",
+      "message": "A patient on this heavy board needs you now",
+      "injectTasks": [
+        {
+          "id": "evt-flint-pressure",
+          "type": "assessment",
+          "name": "Unscheduled need on a heavy census",
+          "patientId": "flint",
+          "scheduled": 2100,
+          "expire": "+30",
+          "durationMins": 10,
+          "taskClass": "stat"
+        }
+      ]
+    }
+  ]
+}

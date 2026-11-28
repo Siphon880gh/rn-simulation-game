@@ -1,0 +1,77 @@
+{
+  "id": "ltac-vent-5",
+  "title": "LTAC — ventilator weaning, 5 patients",
+  "version": 1,
+  "shiftKind": "night",
+  "department": "ltac",
+  "workload": "vent",
+  "staffing": "rt",
+  "fictionalOnly": true,
+  "disclaimer": "All patients, orders, and events in this pack are fictional and for educational practice only.",
+  "learningObjectives": [
+    "Cover a slightly larger night ventilator assignment",
+    "Do not push a weaning trial that belongs on days"
+  ],
+  "patients": [
+    "wkvale",
+    "wkwynn",
+    "xander",
+    "yuki",
+    "wkzane"
+  ],
+  "patientOverrides": {
+    "wkvale": {
+      "clinicalStatus": "worsening",
+      "acuityScore": 2
+    },
+    "wkwynn": {
+      "clinicalStatus": "worsening",
+      "acuityScore": 2
+    },
+    "xander": {
+      "clinicalStatus": "watch",
+      "acuityScore": 2
+    },
+    "yuki": {
+      "clinicalStatus": "watch",
+      "acuityScore": 2
+    },
+    "wkzane": {
+      "clinicalStatus": "watch",
+      "acuityScore": 2
+    }
+  },
+  "scene": {
+    "theme": "ltac",
+    "unitBackground": null,
+    "situationStills": {
+      "code-blue": null,
+      "bed-prep": null
+    }
+  },
+  "skipIncidentPack": true,
+  "orderInjections": {
+    "1900": [],
+    "default": []
+  },
+  "events": [
+    {
+      "id": "ltac-vent-5-pressure",
+      "at": 2100,
+      "type": "emergency",
+      "message": "Ventilator alarm — check the patient before the machine",
+      "injectTasks": [
+        {
+          "id": "evt-wkvale-pressure",
+          "type": "assessment",
+          "name": "Ventilator alarm — assess the patient",
+          "patientId": "wkvale",
+          "scheduled": 2100,
+          "expire": "+30",
+          "durationMins": 10,
+          "taskClass": "stat"
+        }
+      ]
+    }
+  ]
+}

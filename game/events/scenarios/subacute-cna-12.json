@@ -1,0 +1,112 @@
+{
+  "id": "subacute-cna-12",
+  "title": "Subacute — CNA support, 12 patients",
+  "version": 1,
+  "shiftKind": "night",
+  "department": "subacute",
+  "workload": "cna",
+  "staffing": "cna-strong",
+  "fictionalOnly": true,
+  "disclaimer": "All patients, orders, and events in this pack are fictional and for educational practice only.",
+  "learningObjectives": [
+    "Run a double-digit skilled census because CNAs carry hygiene and turns",
+    "Keep the licensed work on meds, wounds, and assessments"
+  ],
+  "patients": [
+    "jules",
+    "karim",
+    "leif",
+    "mirae",
+    "nils",
+    "opaline",
+    "pascal",
+    "quiana",
+    "rory",
+    "saskia",
+    "tomas",
+    "ulla"
+  ],
+  "patientOverrides": {
+    "jules": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "karim": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "leif": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "mirae": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "nils": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "opaline": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "pascal": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "quiana": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "rory": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "saskia": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "tomas": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "ulla": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    }
+  },
+  "scene": {
+    "theme": "subacute",
+    "unitBackground": null,
+    "situationStills": {
+      "code-blue": null,
+      "bed-prep": null
+    }
+  },
+  "skipIncidentPack": true,
+  "orderInjections": {
+    "1900": [],
+    "default": []
+  },
+  "events": [
+    {
+      "id": "subacute-cna-12-pressure",
+      "at": 2100,
+      "type": "urgent",
+      "message": "A patient on this heavy board needs you now",
+      "injectTasks": [
+        {
+          "id": "evt-jules-pressure",
+          "type": "assessment",
+          "name": "Unscheduled need on a heavy census",
+          "patientId": "jules",
+          "scheduled": 2100,
+          "expire": "+30",
+          "durationMins": 10,
+          "taskClass": "stat"
+        }
+      ]
+    }
+  ]
+}

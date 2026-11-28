@@ -336,7 +336,10 @@ function injectLandingTiles(catalog) {
     const map = {
         tele: 'dept-tele',
         medsurg: 'dept-medsurg',
-        icu: 'dept-icu'
+        icu: 'dept-icu',
+        ed: 'dept-ed',
+        subacute: 'dept-subacute',
+        ltac: 'dept-ltac'
     };
     Object.entries(map).forEach(([unit, assetId]) => {
         const tile = document.querySelector(`.unit-tile--${unit}`);

@@ -36,6 +36,9 @@ Titled image/video placeholders for the RN Simulation Game. Use this list when s
 | `dept-tele` | image | Telemetry unit | Landing Tele tile | Tele nursing station / central monitor bank for the assignment picker | `game/assets/media/dept-tele.webp` |
 | `dept-medsurg` | image | Med-Surg unit | Landing Med-Surg tile | Floor hallway / nurses station + med cart mood | `game/assets/media/dept-medsurg.webp` |
 | `dept-icu` | image | ICU unit | Landing ICU tile | ICU bay with vents/pumps, higher acuity | `game/assets/media/dept-icu.webp` |
+| `dept-ed` | image | Emergency unit | Landing Emergency tile | ED corridor, trauma bay, fast track, crash cart | `game/assets/media/dept-ed.webp` |
+| `dept-subacute` | image | Subacute unit | Landing Subacute tile | Skilled hallway, CNA help, vent room, wound cart | `game/assets/media/dept-subacute.webp` |
+| `dept-ltac` | image | LTAC unit | Landing LTAC tile | Hospital vent room with trach, pumps, and wound vac | `game/assets/media/dept-ltac.webp` |
 | `situation-code-blue` | image | Code Blue | `assets/media/situation-code-blue.webp`| Crash cart / defibrillator emergency backdrop | `assets/media/situation-code-blue.webp` |
 | `situation-critical-lab` | image | Critical lab | `assets/media/situation-critical-lab.webp`| Lab call urgency at the nurses station | `assets/media/situation-critical-lab.webp` |
 | `situation-bed-prep` | image | Bed prep | `assets/media/situation-bed-prep.webp`| Empty bed being made / wall O2-suction | `assets/media/situation-bed-prep.webp` |

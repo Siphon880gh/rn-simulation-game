@@ -1,0 +1,122 @@
+{
+  "id": "subacute-night-cna-14",
+  "title": "Subacute — night CNA support, 14 patients",
+  "version": 1,
+  "shiftKind": "night",
+  "department": "subacute",
+  "workload": "cna",
+  "staffing": "cna-strong",
+  "fictionalOnly": true,
+  "disclaimer": "All patients, orders, and events in this pack are fictional and for educational practice only.",
+  "learningObjectives": [
+    "Carry a night census in the low teens because aide hours still exist",
+    "Front-loaded treatments already happened on the day shift — protect the night med pass"
+  ],
+  "patients": [
+    "mae",
+    "nico",
+    "orla",
+    "piotr",
+    "queen",
+    "rafa",
+    "soren",
+    "thalia",
+    "umar",
+    "viva",
+    "whit",
+    "wkyara",
+    "zuri",
+    "amos"
+  ],
+  "patientOverrides": {
+    "mae": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "nico": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "orla": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "piotr": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "queen": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "rafa": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "soren": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "thalia": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "umar": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "viva": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "whit": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "wkyara": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "zuri": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    },
+    "amos": {
+      "clinicalStatus": "stable",
+      "acuityScore": 1
+    }
+  },
+  "scene": {
+    "theme": "subacute",
+    "unitBackground": null,
+    "situationStills": {
+      "code-blue": null,
+      "bed-prep": null
+    }
+  },
+  "skipIncidentPack": true,
+  "orderInjections": {
+    "1900": [],
+    "default": []
+  },
+  "events": [
+    {
+      "id": "subacute-night-cna-14-pressure",
+      "at": 2100,
+      "type": "urgent",
+      "message": "A patient on this heavy board needs you now",
+      "injectTasks": [
+        {
+          "id": "evt-mae-pressure",
+          "type": "assessment",
+          "name": "Unscheduled need on a heavy census",
+          "patientId": "mae",
+          "scheduled": 2100,
+          "expire": "+30",
+          "durationMins": 10,
+          "taskClass": "stat"
+        }
+      ]
+    }
+  ]
+}
