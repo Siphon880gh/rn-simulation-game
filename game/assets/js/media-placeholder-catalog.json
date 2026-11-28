@@ -39,8 +39,8 @@
       "mount": "landing.unit.ed",
       "w": 1280,
       "h": 720,
-      "prompt": "Subject: RN shift-sim landing tile for Emergency — corridor with a trauma bay, fast track sign, overhead monitors, and a closed crash cart. Caption text \"Emergency unit\".",
-      "replaceWith": "game/assets/media/dept-ed.webp"
+      "prompt": "Subject: RN shift-sim landing tile for Emergency — a hectic department, busier than telemetry: stretcher in the hall, trauma team, open crash cart, flashing monitor, fast track beyond. Caption text \"Emergency unit\".",
+      "replaceWith": "game/assets/media/dept-ed.webp?v=2"
     },
     {
       "id": "dept-subacute",
