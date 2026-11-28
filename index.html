@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/landing.css?v=1.8">
+    <link rel="stylesheet" href="assets/css/landing.css?v=1.9">
 </head>
 <body class="landing">
     <div class="landing-atmosphere" aria-hidden="true"></div>
@@ -26,11 +26,12 @@
         <section class="landing-path landing-path--units" aria-labelledby="landing-units-title">
             <div class="landing-path__intro">
                 <h2 id="landing-units-title" class="landing-path__title">Unit assignment</h2>
-                <p class="landing-path__lede">Run a full shift on a specific unit — pick Med-Surg, Tele, or ICU, then set your census.</p>
+                <p class="landing-path__lede">Run a full shift on a specific unit — pick Med-Surg, Tele, ICU, Emergency, or Subacute, then set your census.</p>
             </div>
             <div class="landing-choices" aria-label="Department assignments">
                 <button type="button"
                    class="unit-tile unit-tile--medsurg"
+                   data-department="medsurg"
                    data-href="game/index.html?speed-factor=16&amp;scenario=events/scenarios/medsurg-5.json"
                    data-census-full="5">
                     <span class="unit-tile__dept">Med-Surg</span>
@@ -41,6 +42,7 @@
 
                 <button type="button"
                    class="unit-tile unit-tile--tele"
+                   data-department="tele"
                    data-href="game/index.html?speed-factor=16&amp;scenario=events/scenarios/tele-4.json"
                    data-census-full="4">
                     <span class="unit-tile__dept">Telemetry</span>
@@ -51,12 +53,35 @@
 
                 <button type="button"
                    class="unit-tile unit-tile--icu"
+                   data-department="icu"
                    data-href="game/index.html?speed-factor=16&amp;scenario=events/scenarios/icu-2.json"
                    data-census-full="2">
                     <span class="unit-tile__dept">ICU</span>
                     <span class="unit-tile__census">2 patients · higher acuity</span>
                     <span class="unit-tile__blurb">Smaller census, sicker starts — protect critical windows.</span>
                     <span class="unit-tile__cta">Start ICU</span>
+                </button>
+
+                <button type="button"
+                   class="unit-tile unit-tile--ed"
+                   data-department="ed"
+                   data-href="game/index.html?speed-factor=16&amp;scenario=events/scenarios/ed-4.json"
+                   data-census-full="4">
+                    <span class="unit-tile__dept">Emergency</span>
+                    <span class="unit-tile__census">4 patients</span>
+                    <span class="unit-tile__blurb">Pod assignment — triage windows, time-critical treatment, and turnover.</span>
+                    <span class="unit-tile__cta">Start Emergency</span>
+                </button>
+
+                <button type="button"
+                   class="unit-tile unit-tile--subacute"
+                   data-department="subacute"
+                   data-href="game/index.html?speed-factor=16&amp;scenario=events/scenarios/subacute-5.json"
+                   data-census-full="5">
+                    <span class="unit-tile__dept">Subacute</span>
+                    <span class="unit-tile__census">5 patients</span>
+                    <span class="unit-tile__blurb">Rehab and skilled care — med pass, wounds, and fewer sudden crises.</span>
+                    <span class="unit-tile__cta">Start Subacute</span>
                 </button>
             </div>
 
@@ -160,6 +185,32 @@
         </form>
     </dialog>
 
+    <dialog id="pack-dice-dialog" class="pack-dice-dialog" aria-labelledby="pack-dice-title">
+        <div class="pack-dice-card">
+            <h2 id="pack-dice-title" class="pack-dice-title">Choosing a pack</h2>
+            <p id="pack-dice-lede" class="pack-dice-lede"></p>
+            <div class="pack-dice-layout">
+                <div class="pack-dice-stage" id="pack-dice-stage">
+                    <div class="pack-die" id="pack-dice-die" aria-hidden="true">
+                        <div class="pack-die__pips" id="pack-dice-pips"></div>
+                    </div>
+                    <p id="pack-dice-name" class="pack-dice-name"></p>
+                    <p id="pack-dice-status" class="pack-dice-status"></p>
+                </div>
+                <details class="pack-dice-packs" id="pack-dice-packs">
+                    <summary id="pack-dice-packs-summary">All packs</summary>
+                    <div id="pack-dice-list" class="pack-dice-list" role="listbox" aria-label="Choose a pack"></div>
+                </details>
+            </div>
+            <div class="pack-dice-actions">
+                <button type="button" id="pack-dice-pause" class="census-choice-btn">Pause</button>
+                <button type="button" id="pack-dice-start" class="census-choice-btn census-choice-btn--accent" disabled>Start shift</button>
+                <button type="button" id="pack-dice-back" class="census-choice-btn census-choice-btn--ghost">Back</button>
+            </div>
+            <p id="pack-dice-live" class="visually-hidden" aria-live="polite"></p>
+        </div>
+    </dialog>
+
     <dialog id="skill-choice-dialog" class="skill-choice-dialog" aria-labelledby="skill-choice-title">
         <div class="skill-choice-card">
             <h2 id="skill-choice-title" class="skill-choice-title">Skill library</h2>
@@ -200,6 +251,7 @@
     </dialog>
 
     <script src="assets/js/landing-skill.js" defer></script>
+    <script src="assets/js/landing-pack-dice.js" defer></script>
     <script src="assets/js/landing-census.js" defer></script>
     <script src="assets/js/landing-media.js" defer></script>
     <script src="assets/js/landing-game-over-test.js" defer></script>

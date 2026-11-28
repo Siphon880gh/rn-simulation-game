@@ -18,6 +18,7 @@
     if (!dialog || !modeButtons.length) return;
 
     let pendingHref = '';
+    let pendingTile = null;
     let selectedShift = 'night';
 
     const SHIFT_STARTS = { day: '0700', night: '1900' };
@@ -35,6 +36,7 @@
         const dept = tile.querySelector('.unit-tile__dept')?.textContent?.trim() || 'Unit';
         const base = Number(tile.getAttribute('data-census-full')) || 0;
         const startN = Math.max(0, base - 1);
+        pendingTile = tile;
         pendingHref = tile.getAttribute('data-href') || '';
         setShift('night');
         if (titleEl) titleEl.textContent = `${dept} assignment`;
@@ -52,10 +54,35 @@
 
     function closeChoice() {
         pendingHref = '';
+        pendingTile = null;
         if (typeof dialog.close === 'function') {
             dialog.close();
         } else {
             dialog.removeAttribute('open');
+        }
+    }
+
+    function hideChoice() {
+        if (typeof dialog.close === 'function') {
+            dialog.close();
+        } else {
+            dialog.removeAttribute('open');
+        }
+    }
+
+    function showChoiceAgain() {
+        if (typeof dialog.showModal === 'function') {
+            dialog.showModal();
+        } else {
+            dialog.setAttribute('open', '');
+        }
+    }
+
+    function scenarioFromHref(href) {
+        try {
+            return new URL(href, window.location.href).searchParams.get('scenario') || '';
+        } catch {
+            return '';
         }
     }
 
@@ -81,9 +108,42 @@
         }
     }
 
+    function hrefWithChoicesForScenario(mode, scenarioUrl) {
+        const href = hrefWithChoices(mode);
+        if (!href || !scenarioUrl) return href;
+        try {
+            const url = new URL(href, window.location.href);
+            url.searchParams.set('scenario', scenarioUrl);
+            return url.pathname + url.search + url.hash;
+        } catch {
+            return href;
+        }
+    }
+
     function navigateWithCensus(mode) {
         const href = hrefWithChoices(mode);
         if (!href) return;
+        const dice = window.RNLandingPackDice;
+        if (dice && typeof dice.open === 'function') {
+            const tile = pendingTile;
+            const department = tile?.getAttribute('data-department') || '';
+            const departmentLabel = tile?.querySelector('.unit-tile__dept')?.textContent?.trim() || 'Unit';
+            hideChoice();
+            dice.open({
+                department,
+                departmentLabel,
+                mode,
+                shift: selectedShift,
+                fallbackUrl: scenarioFromHref(pendingHref),
+                fallbackTitle: `${departmentLabel} assignment`,
+                hrefForPack: (scenarioUrl) => hrefWithChoicesForScenario(mode, scenarioUrl),
+                onBack: () => {
+                    dice.close();
+                    showChoiceAgain();
+                }
+            });
+            return;
+        }
         closeChoice();
         window.location.href = href;
     }
@@ -117,5 +177,6 @@
     btnCancel?.addEventListener('click', () => closeChoice());
     dialog.addEventListener('cancel', () => {
         pendingHref = '';
+        pendingTile = null;
     });
 })();
