@@ -226,7 +226,7 @@ Out of scope to add new debrief buttons. Document the intended behavior so a lat
 
 ---
 
-## 5. Data changes (no new dependencies)
+## 5. Data changes
 
 Landing cannot import `game-config.js`. Add a small static catalog the landing IIFE can `fetch`.
 

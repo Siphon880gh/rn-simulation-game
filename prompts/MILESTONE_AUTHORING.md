@@ -128,7 +128,7 @@ Every milestone prompt must also include:
 
 ## Constraints
 - Follow standing product/tech decisions in .agents/state.json → decisions
-- No new dependencies unless Goal requires them
+- New libraries are allowed when they fit the goal
 
 ## File Map
 | File | Action | Purpose |

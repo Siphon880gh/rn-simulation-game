@@ -101,5 +101,5 @@ Pass context in (task id, med data); do not read/write slot state from inside th
 
 ## Limitations
 
-- Engine approval gates: see `engine-selection`.
+- Engine fit: see `engine-selection`. New libraries are allowed when they fit.
 - Sprite/tilemap details: see `2d-games` (guest only).

@@ -4,14 +4,14 @@ Agent reference for engine / runtime choices when designing or extending the gam
 
 **Product format (ground truth):** browser **real-time shift simulation** — accelerated military clock, multi-patient clinical panels, timed tasks with availability windows, limited concurrent execution slots, scenario/event drip, optional perform mini-games, scoring/debrief. Not a classic choose-your-own-adventure as the primary loop.
 
-**Locked stack direction** (see [`.agents/state.json`](.agents/state.json) → `decisions.main_constraints`):
+**Stack direction** (see [`.agents/state.json`](.agents/state.json) → `decisions.main_constraints`):
 
-- Web, ES6 modules, no required build step for MVP
-- Vanilla JS (+ jQuery / signals or light reactive layer)
-- **No React / Ink / Twine unless explicitly approved**
+- Web, ES6 modules. A build step is fine when a library needs one.
+- The shell is vanilla JS today (+ jQuery / signals or a light reactive layer).
+- New libraries, including React, Ink, and Twine, are allowed when they fit.
 - Panels-first UI (clinical surfaces, not inventory RPG chrome)
 
-Use this file for ideas and tradeoffs. Do not switch stacks without user approval.
+Use this file for ideas and tradeoffs. Pick the library that fits and record why.
 
 ---
 
@@ -40,7 +40,7 @@ Derived from [`AGENTS_CODE_REFERENCE.md`](AGENTS_CODE_REFERENCE.md), [`EPIC_MAP.
 |------|---------|
 | **Most likely** | Matches current constraints and core loop (clock + panels + slots + content packs) |
 | **Likely (partial)** | Useful for one subsystem (e.g. mini-games, reactivity) without replacing the shell |
-| **Possible (needs approval)** | Viable if product direction changes; conflicts with current “vanilla / no React-Ink-Twine” rule |
+| **Possible** | Viable when the feature fits that library better than more vanilla code |
 | **Poor fit** | Wrong interaction model, heavy toolchain, or fights panels-first clinical UX |
 
 ---
@@ -141,7 +141,7 @@ Derived from [`AGENTS_CODE_REFERENCE.md`](AGENTS_CODE_REFERENCE.md), [`EPIC_MAP.
 
 ---
 
-## Possible (needs approval — includes user-listed narrative options)
+## Possible
 
 ### Ink by Inkle Studios (+ inkjs)
 
@@ -151,7 +151,7 @@ Derived from [`AGENTS_CODE_REFERENCE.md`](AGENTS_CODE_REFERENCE.md), [`EPIC_MAP.
 
 **Status panels:** Ink variables can track health, inventory, or stats for a side panel.
 
-**Fit for RN sim:** Strong for **dialogue-heavy debriefs, patient conversations, or branching case vignettes**. Weak as the **primary** driver of multi-patient concurrent tasks and an accelerated shift clock. Requires approval (listed in stack constraints).
+**Fit for RN sim:** Strong for **dialogue-heavy debriefs, patient conversations, or branching case vignettes**. Weak as the **primary** driver of multi-patient concurrent tasks and an accelerated shift clock. Allowed when that prose slice is the feature.
 
 ---
 
@@ -163,7 +163,7 @@ Derived from [`AGENTS_CODE_REFERENCE.md`](AGENTS_CODE_REFERENCE.md), [`EPIC_MAP.
 
 **Status tracking:** Story variables can surface to host UI (health, inventory, flags).
 
-**Fit for RN sim:** Good for **linear/branching educational scenarios** offline from the clock. Awkward for **simultaneous patients, slot concurrency, and continuous game time**. Requires approval.
+**Fit for RN sim:** Good for **linear/branching educational scenarios** offline from the clock. Awkward for **simultaneous patients, slot concurrency, and continuous game time**. Allowed when that story slice is the feature.
 
 ---
 
@@ -185,7 +185,7 @@ Derived from [`AGENTS_CODE_REFERENCE.md`](AGENTS_CODE_REFERENCE.md), [`EPIC_MAP.
 
 **Status panels:** Health, inventory, census, slots as live React components.
 
-**Fit for RN sim:** Technically capable of the whole product (panels, clock, slots). **Conflicts with current MVP constraint** (vanilla / no React unless approved). Consider only if the project explicitly moves to a SPA toolchain.
+**Fit for RN sim:** Technically capable of the whole product (panels, clock, slots). Allowed when a feature fits a component UI better than more vanilla DOM code. A React shell usually adds a build step.
 
 ---
 
@@ -269,10 +269,10 @@ Purposes scored against: **clock & concurrency**, **clinical panels**, **scenari
 | **Kaplay / Phaser 4 (partial)** | Richer skill checks / motion later | Easy to accidentally canvas-ify the whole product; bundling vs no-build |
 | **PixiJS 8 (partial)** | Strong 2D draw path when art gets heavy | Not a gameplay framework; still a guest |
 | **XState** | Clear shift/slot/challenge states under concurrency | Learning curve; still need custom game rules |
-| **Ink** | Best-in-class branching prose; variables for simple stats | Branch graph ≠ multi-patient workload; approval gate |
+| **Ink** | Best-in-class branching prose; variables for simple stats | Branch graph ≠ multi-patient workload |
 | **Twine family** | Fast narrative prototyping; familiar to educators | Export/host glue; poor real-time concurrent sim |
 | **Adventure Engine** | Low ceremony text flow | Underspecified for slots, windows, urgents |
-| **React custom** | Excellent for dense interactive panels and global state | Violates current MVP stack unless approved; usually implies build step |
+| **React custom** | Excellent for dense interactive panels and global state | Allowed when it fits; usually implies a build step |
 | **Lit** | Components without React brand/stack | Still a framework commitment; less “game engine” than UI kit |
 | **Heavy 3D / big engines** | Spectacle, portfolio punch later | Fights panels-first clinical readability and light web delivery |
 

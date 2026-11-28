@@ -2,7 +2,7 @@
 name: engine-selection
 description: >-
   Chooses runtimes for RN Simulation Game using fit tiers (most likely, likely
-  partial, possible/approval, poor fit). Use when deciding game engines, E0.M3
+  partial, possible, poor fit). Use when deciding game engines, E0.M3
   stamps, comparing Phaser/Kaplay/Pixi/Ink/Twine/React/Godot, or proposing a
   library that might replace the vanilla shift shell.
 ---
@@ -19,7 +19,7 @@ description: >-
 |------|---------|--------|
 | **Most likely** | Matches locked stack + core loop | Default; implement |
 | **Likely (partial)** | Subsystem only (reactivity, guest mini-game, state machine) | OK if sandboxed |
-| **Possible (needs approval)** | Viable if product direction changes | **Stop and ask** before adding |
+| **Possible** | Viable when the library fits the feature | Choose it, record why, and implement |
 | **Poor fit** | Wrong UX/toolchain for panels-first shift sim | Do not use as shell |
 
 ---
@@ -43,15 +43,15 @@ Need a runtime for what?
 │           Raw Canvas/WebGL → Kaplay → Phaser 4 → PixiJS 8
 │
 ├── Branching prose / dialogue
-│   └── Ink / Twine / Adventure Engine → Possible (approval)
+│   └── Ink / Twine / Adventure Engine → Possible when the scene is branching prose
 │       never owns clock or slots
 │
 ├── Dense SPA component model
-│   ├── Lit / Web Components           → Possible (approval)
-│   └── React                          → Possible (approval; stack change)
+│   ├── Lit / Web Components           → Possible when components fit
+│   └── React                          → Possible when a component UI fits
 │
 └── 3D spectacle / big editor engines
-    ├── Three / Babylon guest          → Possible Later (approval)
+    ├── Three / Babylon guest          → Possible when a 3D guest fits
     └── Godot / Unity / Construct shell → Poor fit
 ```
 
@@ -74,7 +74,7 @@ Score candidates on: **clock & slots · clinical panels · scenario packs · min
 | Ink + inkjs | Possible | No — narrative slice |
 | Twine / Twison / TweeJS | Possible | No |
 | Adventure Engine | Possible | No |
-| React custom | Possible | Only if approved stack change |
+| React custom | Possible | Yes, when a component UI fits |
 | Lit / Web Components | Possible | Maybe panels later |
 | PixiJS 8 | Possible / Later | Guest render |
 | Three.js / Babylon.js | Possible / Later | 3D guest only |
@@ -83,16 +83,11 @@ Score candidates on: **clock & slots · clinical panels · scenario packs · min
 
 ---
 
-## Approval gates
+## Library choice
 
-Ask the user before:
+New libraries are allowed when they fit. Pick the best fit, record why, and implement. Update `decisions.game_runtime` when the shell runtime itself changes.
 
-1. Adding **React**, **Ink**, or **Twine** (named in locked constraints)
-2. Making **Phaser / Kaplay / Pixi / Three / Babylon** the app shell
-3. Adopting **Godot / Unity / Construct / GDevelop** for the product
-4. Changing `decisions.game_runtime` away from `keep_modular_app`
-
-When proposing: name **game type**, **tier**, **epic** (E1–E6), and whether it is shell or guest.
+Godot, Unity, Construct, and GDevelop remain a poor fit for this panels-first shift shell.
 
 ---
 

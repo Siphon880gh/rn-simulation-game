@@ -63,7 +63,7 @@ Best fit for Obsidian-like authoring (`[[Note Title]]`, fenced Mermaid, heading 
 - Explicit control over wiki-link rewrite and fence post-processing
 - Mermaid CDN already proven in `context-devbrain/index.php` (`mermaid@10.6.1`)
 - Inline/block math for nursing learning content (mg/kg, drip rates, unit conversions)
-- Aligns with locked stack: ES6 modules + CDN tags; no React
+- Works as ES modules plus CDN tags. A UI library is allowed when a feature fits it better.
 
 **Cons**
 

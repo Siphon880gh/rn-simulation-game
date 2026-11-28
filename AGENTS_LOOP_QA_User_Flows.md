@@ -99,7 +99,7 @@ round for the current failing flow).
 - Source of truth for steps/pass criteria: `QA_User_Flows.md`.
 - Orient with `AGENTS_CODE_REFERENCE.md` (+ companions) before code fixes.
 - Honor locked constraints in `.agents/state.json` → `decisions.*`
-  (vanilla ES modules; declarative architecture; no React/engine swap).
+  (ES modules; declarative architecture; new libraries allowed when they fit).
 - Prefer browser automation (Cursor browser MCP) + DOM/`Runtime.evaluate` assertions.
 - Do not commit/push unless the user explicitly allowed it this session.
 - Do not reintroduce liveQuery/DOM-scraping task activation loops.

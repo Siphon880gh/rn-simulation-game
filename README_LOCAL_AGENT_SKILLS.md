@@ -141,7 +141,7 @@ Do not treat a skill as practice-ready until the ensure-skill-patients audit rep
 @shift-simulation Wire availability windows for this task type.
 ```
 
-Honor `.agents/state.json` → `decisions.main_constraints` and `AGENTS_POSSIBLE_DECISIONS__GAME_ENGINES.md`. No React/Ink/Twine/Phaser-as-shell without explicit approval.
+Honor `.agents/state.json` → `decisions.main_constraints` and `AGENTS_POSSIBLE_DECISIONS__GAME_ENGINES.md`. New libraries are allowed when they fit.
 
 ---
 
