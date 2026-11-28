@@ -432,8 +432,17 @@ export function renderDebriefHtml(report) {
     `;
 }
 
+function replayFooterHtml() {
+    return `
+      <button type="button" class="px-4 py-2 rounded-lg font-medium bg-emerald-600 text-white hover:bg-emerald-700"
+              data-game-over-action="play-again">Play again</button>
+      <button type="button" class="px-4 py-2 rounded-lg font-medium bg-white text-gray-800 border border-gray-300 hover:bg-gray-50"
+              data-game-over-action="new-shift">New shift</button>`;
+}
+
 function shortFooterHtml() {
     return `
+      ${replayFooterHtml()}
       <button type="button" class="px-4 py-2 rounded-lg font-medium bg-indigo-600 text-white hover:bg-indigo-700"
               data-game-over-action="show-debrief">Show debrief</button>
       <button type="button" class="px-4 py-2 rounded-lg font-medium bg-gray-500 text-white hover:bg-gray-600"
@@ -442,6 +451,7 @@ function shortFooterHtml() {
 
 function debriefFooterHtml() {
     return `
+      ${replayFooterHtml()}
       <button type="button" class="px-4 py-2 rounded-lg font-medium bg-gray-200 text-gray-800 hover:bg-gray-300"
               data-game-over-action="show-short">Back</button>
       <button type="button" class="px-4 py-2 rounded-lg font-medium bg-blue-500 text-white hover:bg-blue-600"
@@ -471,9 +481,20 @@ function wireGameOverActions() {
         }
 
         const btn = ev.target.closest?.('[data-game-over-action]');
-        if (!btn || !lastGameOverReport) return;
-        const report = lastGameOverReport;
+        if (!btn) return;
         const action = btn.getAttribute('data-game-over-action');
+        if (action === 'play-again') {
+            ev.preventDefault();
+            window.location.reload();
+            return;
+        }
+        if (action === 'new-shift') {
+            ev.preventDefault();
+            window.location.href = new URL('../index.html', window.location.href).href;
+            return;
+        }
+        if (!lastGameOverReport) return;
+        const report = lastGameOverReport;
         if (action === 'show-debrief') {
             ModalModule.modifyModal(
                 'Shift debrief — practice outcome',
