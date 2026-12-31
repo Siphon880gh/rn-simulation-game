@@ -1721,6 +1721,26 @@ export const GameConfig = {
   // E14.M3: Registered quiz mini games required on first appearance
   firstTimeMiniGames: {},
 
+  // E15.M1: Fictional admitting providers list
+  providers: [
+    { id: 'dr-patel', name: 'Dr. Anita Patel', specialty: 'Hospitalist' },
+    { id: 'dr-chen', name: 'Dr. Marcus Chen', specialty: 'Cardiology' },
+    { id: 'dr-garcia', name: 'Dr. Elena Garcia', specialty: 'Pulmonology' },
+    { id: 'dr-okafor', name: 'Dr. David Okafor', specialty: 'Endocrinology' },
+    { id: 'dr-kim', name: 'Dr. Hannah Kim', specialty: 'Surgery' },
+    { id: 'dr-reed', name: 'Dr. Thomas Reed', specialty: 'Infectious Disease' },
+    { id: 'dr-vance', name: 'Dr. Sarah Vance', specialty: 'Intensivist' }
+  ],
+
+  // E15.M4: Random BP recall config
+  bpRecall: {
+    enabled: true,
+    hideChartAfterMins: 15,
+    firstAskAfterMins: 45,
+    minGapMins: 90,
+    maxPerShift: 2
+  },
+
   // E14.M4: Random wait-event framework
   waitEvents: {
     enabled: true,

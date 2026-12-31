@@ -12,6 +12,7 @@ import { isAtOrAfterInShift, hhmmToMinutes, minutesFromShiftAnchor } from './ava
 import { clockForPlayedShift } from './shift-kind.js';
 import { mountTaskDom, presentSpawnedTask } from './dynamic-tasks.js';
 import { showCriticalLabMedia } from './media-placeholders.js';
+import { updatePatientLabValues } from './lab-panels.js';
 
 const spawnedLabKeys = new Set();
 /**
@@ -285,6 +286,14 @@ function createCallTask(spec) {
         timeLabel: formatHHMM(spec.at)
     });
     statusMessage(`Critical ${lab.shortName} — call doctor`);
+    if (spec.patientId && lab?.id) {
+        const labPatch = {};
+        if (lab.id === 'k-high') labPatch.k = 6.8;
+        else if (lab.id === 'hh-drop') { labPatch.hgb = 5.9; labPatch.hct = 17.8; }
+        else if (lab.id === 'troponin') labPatch.troponin = 4.6;
+        else if (lab.id === 'glucose-critical') labPatch.glucose = 480;
+        if (Object.keys(labPatch).length) updatePatientLabValues(spec.patientId, labPatch, spec.at);
+    }
     showCriticalLabMedia({ labShort: lab.shortName, patientId: spec.patientId });
     return live;
 }

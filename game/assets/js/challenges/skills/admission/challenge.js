@@ -5,6 +5,28 @@ import { GameConfig } from '../../../game-config.js';
 import gameState from '../../../game-state.js';
 import { challengeMediaHtml } from '../../../media-placeholders.js';
 
+export function getAdmittingDoctorForPatient(patientId) {
+    const profile = getAdmissionProfile(patientId);
+    const providers = GameConfig.providers || [];
+    const byId = profile.admittingDoctorId
+        ? providers.find((p) => p.id === profile.admittingDoctorId)
+        : null;
+    if (byId) return byId;
+    const bySpec = providers.find((p) => String(p.specialty).toLowerCase() === String(profile.consult || '').toLowerCase());
+    return bySpec || providers[0] || { id: 'dr-patel', name: 'Dr. Anita Patel', specialty: 'Hospitalist' };
+}
+
+export function evaluateAdmittingDoctorPick(patientId, chosenDoctorId) {
+    const expected = getAdmittingDoctorForPatient(patientId);
+    const correct = String(chosenDoctorId || '') === String(expected.id);
+    return {
+        correct,
+        expectedId: expected.id,
+        expectedName: expected.name,
+        retryDelayMins: correct ? 0 : 10
+    };
+}
+
 export function getAdmissionProfile(patientId) {
     const profiles = GameConfig.admission?.profiles || {};
     const pack = gameState.getStateSlice('scenarioPack');
@@ -150,18 +172,22 @@ export function buildAdmissionQuiz(task) {
                 ],
                 expected: 'Full skin survey for pressure injury / wounds with co-signer documentation'
             };
-        case 'callAdmitting':
+        case 'callAdmitting': {
+            const doc = getAdmittingDoctorForPatient(task.patientId);
+            const others = (GameConfig.providers || []).filter((p) => p.id !== doc.id).slice(0, 3);
+            const docChoices = [
+                choice(`${doc.name} (${doc.specialty}) — Inpatient order, diet, PRNs, home med recon`, true),
+                ...others.map((o) => choice(`${o.name} (${o.specialty}) — Inpatient order, diet, PRNs, home med recon`, false))
+            ];
             return {
-                title: 'Call admitting for orders',
-                prompt: `Review with admitting (consult target: ${consult}). Which set must you cover?`,
-                choices: [
-                    choice('Inpatient order, diet order, PRN medications, and review home meds with the doctor', true),
-                    choice('Only the room number and meal preference', false),
-                    choice('Discharge instructions only', false)
-                ],
-                expected: 'Inpatient order, diet order, PRN medications, and review home meds with the doctor',
+                title: 'Pick admitting doctor & call for orders',
+                prompt: `Select the assigned admitting doctor for this patient (check admission service: ${consult}) to place the orders call:`,
+                choices: docChoices,
+                expected: `${doc.name} (${doc.specialty})`,
+                admittingDoctorId: doc.id,
                 consult
             };
+        }
         default:
             return null;
     }

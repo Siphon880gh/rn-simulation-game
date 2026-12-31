@@ -51,6 +51,10 @@ import { isTourActive, setTourActive } from './tour-mode.js';
 import { setShiftAnchor, setShiftDurationMins } from './availability-windows.js';
 import { initWaitEvents, maybeTriggerWaitEvent } from './wait-events.js';
 import { initShiftFeatures, runShiftReadyHooks } from './shift-features.js';
+import { initLabPanels } from './lab-panels.js';
+import { initReviewLabs } from './challenges/skills/skill-mcq/banks/review-labs.js';
+import { initReviewProgressNotes } from './challenges/skills/skill-mcq/banks/review-progress-notes.js';
+import { initBpRecall } from './bp-recall.js';
 import {
     isAccucheckTask,
     applyFingerStickResult,
@@ -262,6 +266,10 @@ class GameApplication {
         }
         initWaitEvents();
         initShiftFeatures();
+        initLabPanels();
+        initReviewLabs();
+        initReviewProgressNotes();
+        initBpRecall();
 
         // E4.M1: load scenario pack before census so patient order comes from pack
         if (scenario && scenario.init) {
