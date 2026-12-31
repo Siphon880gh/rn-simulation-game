@@ -59,6 +59,15 @@ export const medIdentityPairs = [
   {
     generic: 'lisinopril',
     brands: ['Zestril', 'Prinivil']
+  },
+  {
+    generic: 'piperacillin-tazobactam',
+    brand: 'Zosyn',
+    aliases: ['pip-tazo']
+  },
+  {
+    generic: 'methylprednisolone',
+    brands: ['Solu-Medrol', 'Medrol']
   }
 ];
 

@@ -55,6 +55,8 @@ import { initLabPanels } from './lab-panels.js';
 import { initReviewLabs } from './challenges/skills/skill-mcq/banks/review-labs.js';
 import { initReviewProgressNotes } from './challenges/skills/skill-mcq/banks/review-progress-notes.js';
 import { initBpRecall } from './bp-recall.js';
+import { initMedicationSafety, canHoldTask, holdMedicationTask, unholdMedicationTask, getHoldParametersForTask } from './medication-safety.js';
+import { initNpoProcedures } from './npo-procedures.js';
 import {
     isAccucheckTask,
     applyFingerStickResult,
@@ -270,6 +272,8 @@ class GameApplication {
         initReviewLabs();
         initReviewProgressNotes();
         initBpRecall();
+        initMedicationSafety();
+        initNpoProcedures();
 
         // E4.M1: load scenario pack before census so patient order comes from pack
         if (scenario && scenario.init) {
@@ -419,7 +423,7 @@ class GameApplication {
     // Setup task context menus declaratively
     setupTaskContextMenus() {
         const contextMenuConfig = {
-            selector: '[data-task-type="med"][data-status="active"], [data-task-type="orders"][data-status="active"], [data-task-type="assessment"][data-status="active"], [data-task-type="bedprep"][data-status="active"], [data-task-type="iv"][data-status="active"], [data-task-type="criticallab"][data-status="active"], [data-task-type="admission"][data-status="active"], [data-task-type="procedure"][data-status="active"]',
+            selector: '[data-task-type="med"][data-status="active"], [data-task-type="med"][data-status="held"], [data-task-type="orders"][data-status="active"], [data-task-type="assessment"][data-status="active"], [data-task-type="bedprep"][data-status="active"], [data-task-type="iv"][data-status="active"], [data-task-type="criticallab"][data-status="active"], [data-task-type="admission"][data-status="active"], [data-task-type="procedure"][data-status="active"]',
             trigger: 'left',
             build: (triggerElement, e) => {
                 // Leave Accucheck / orders dice clicks alone (odds popover, not Perform)
@@ -427,7 +431,8 @@ class GameApplication {
                     return false;
                 }
                 const element = e.target.closest('[data-task-type]');
-                if (!element || element.getAttribute('data-status') !== GameConfig.tasks.statuses.ACTIVE) {
+                const domStatus = element?.getAttribute('data-status');
+                if (!element || (domStatus !== GameConfig.tasks.statuses.ACTIVE && domStatus !== GameConfig.tasks.statuses.HELD)) {
                     return false;
                 }
 
@@ -525,6 +530,15 @@ class GameApplication {
                     },
                     details: { name: 'Details', icon: 'question' }
                 };
+                if (task.status === GameConfig.tasks.statuses.HELD) {
+                    items.unholdMed = { name: 'Unhold Medication', icon: 'add' };
+                } else if (canHoldTask(task)) {
+                    const hp = getHoldParametersForTask(task);
+                    items.holdMed = {
+                        name: hp ? `Hold Medication (${hp.label})` : 'Hold Medication',
+                        icon: 'delete'
+                    };
+                }
 
                 // E13: team/solo when an available aide can perform (call lights = floor CNA only).
                 // Solo (instant) still offered when Perform is slot-gated — CNA does not occupy a player slot.
@@ -647,6 +661,12 @@ class GameApplication {
                     return;
                 }
                 this.performDelegatedSolo(task, aide);
+            },
+            holdMed: () => {
+                holdMedicationTask(task.id, 'Held by RN');
+            },
+            unholdMed: () => {
+                unholdMedicationTask(task.id);
             },
             details: () => {
                 const live = gameState.getStateSlice('tasks')?.get(task?.id) || task;

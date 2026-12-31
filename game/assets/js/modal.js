@@ -183,7 +183,7 @@ const ModalModule = (() => {
     }
 
     // Global action handlers for modal buttons
-    window.confirmAction = () => {
+    if (typeof window !== 'undefined') window.confirmAction = () => {
         if (currentModal?.onConfirm) {
             currentModal.onConfirm(true);
         }

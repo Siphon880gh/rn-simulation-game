@@ -262,6 +262,28 @@ export const ecgBasicsSkillBank = {
         'Treat every irregular rhythm as asystole'
       ]
     },
+    {
+      id: 'ecg-axis-quadrants',
+      type: 'match',
+      category: 'ECG Axis',
+      prompt: 'Match lead I and lead aVF QRS polarity to the electrical axis:',
+      pairs: [
+        { left: 'Lead I positive (+), Lead aVF positive (+)', right: 'Normal axis (-30° to +90°)' },
+        { left: 'Lead I positive (+), Lead aVF negative (-)', right: 'Left axis deviation (LAD)' },
+        { left: 'Lead I negative (-), Lead aVF positive (+)', right: 'Right axis deviation (RAD)' }
+      ]
+    },
+    {
+      id: 'ecg-leads-coronary',
+      type: 'match',
+      category: 'ECG Leads & Coronary Regions',
+      prompt: 'Match each 12-lead ECG group to its typical myocardial wall & coronary territory (approximate):',
+      pairs: [
+        { left: 'Leads II, III, aVF', right: 'Inferior wall (commonly RCA)' },
+        { left: 'Leads V1–V4', right: 'Anterior / septal wall (commonly LAD)' },
+        { left: 'Leads I, aVL, V5–V6', right: 'Lateral wall (commonly LCx)' }
+      ]
+    },
     ...RHYTHMS.map(buildStripQuestion)
   ]
 };

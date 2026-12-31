@@ -61,9 +61,17 @@ export function extractIvLinesFromElement(root, patientId) {
             );
         }
         const emptyAtAttr = el.getAttribute('data-iv-empty-at');
+        const polKey = gameState.getStateSlice('scenarioPack')?.tubingPolicy || cfg().defaultTubingPolicy || 'standard';
+        const pol = cfg().tubingPolicies?.[polKey] || { primaryDays: 4, intermittentDays: 1 };
+        const defaultDays = kind === 'ivpb' ? (pol.intermittentDays || 1) : (pol.primaryDays || 4);
+        const tubingDays = Number(el.getAttribute('data-tubing-days')) || defaultDays;
+        const tubingAgeDays = Number(el.getAttribute('data-tubing-age-days')) || 0;
         return {
             id: el.id || el.getAttribute('data-iv-id') || `${patientId}-iv-${index}`,
             kind,
+            tubingIntervalDays: tubingDays,
+            tubingAgeDays,
+            tubingPolicyLabel: pol.label || 'Facility policy varies',
             name: el.getAttribute('data-iv-name') || drugLabel(drug),
             drug: String(drug).toLowerCase(),
             rate: el.getAttribute('data-iv-rate') != null
@@ -143,6 +151,11 @@ export function renderPatientIvPanel(patientId) {
             : (line.rate != null ? String(line.rate) : '—');
         const empty = ['empty', 'run-out', 'runout'].includes(String(line.status || '').toLowerCase());
         const extra = [];
+        const tDays = line.tubingIntervalDays || (line.kind === 'ivpb' ? 1 : 4);
+        const tDue = (line.tubingAgeDays || 0) >= tDays;
+        extra.push(tDue
+            ? `<span class="text-rose-700 font-semibold">Tubing DUE (${tDays}d policy — change now)</span>`
+            : `<span>Tubing: ${tDays}-day change (policy varies)</span>`);
         if (empty) {
             extra.push(line.emptiedAt != null
                 ? `Ran out ${formatHHMM(line.emptiedAt)} — replace needed`

@@ -10,6 +10,7 @@ import { isTourActive } from './tour-mode.js';
 import { mountTaskDom } from './dynamic-tasks.js';
 import { minutesFromShiftAnchor } from './availability-windows.js';
 import { showShellToast } from './critical-labs.js';
+import { ensureNpoQuizForPatient, findProcedureInCatalog } from './npo-procedures.js';
 
 const spawnedHourStarts = new Set();
 const injectionHandled = new Set();
@@ -602,7 +603,12 @@ export function maybeInjectSuddenProcedure(opts = {}) {
         }
     }, { now, hourStart: opts.hourStart ?? now });
 
-    const spawned = { timing, patientId, procedureOrderId, consentId: consent.id, taskIds: [consent.id] };
+    const catalogEntry = findProcedureInCatalog(procName);
+    const requiresNpo = pick.entry.requiresNpo != null
+        ? Boolean(pick.entry.requiresNpo)
+        : (catalogEntry ? Boolean(catalogEntry.requiresNpo) : true);
+    const npoQuizTask = ensureNpoQuizForPatient(patientId, procName, now);
+    const spawned = { timing, patientId, procedureOrderId, consentId: consent.id, requiresNpo, npoQuizTaskId: npoQuizTask?.id || null, taskIds: [consent.id] };
 
     if (timing === 'sameDay') {
         const procAt = opts.procedureScheduled
@@ -628,7 +634,7 @@ export function maybeInjectSuddenProcedure(opts = {}) {
         spawned.procedureScheduled = procAt;
         spawned.procedureTaskId = procTask.id;
         spawned.taskIds.push(procTask.id);
-    } else {
+    } else if (requiresNpo) {
         const midnight = nextMidnightExpire(now, shiftStart, shiftDuration);
         const npoInform = injectOrderSpec({
             id: `${procedureOrderId}-npo-inform`,

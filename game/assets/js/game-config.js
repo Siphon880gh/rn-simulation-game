@@ -1480,6 +1480,21 @@ export const GameConfig = {
    * Patient HTML authors lines via [data-iv-line]; iv-system syncs rates + spawns tasks.
    */
   iv: {
+    tubingPolicies: {
+      standard: {
+        label: 'Standard policy (varies by facility)',
+        primaryDays: 4,
+        intermittentDays: 1,
+        lipidsOrBloodDays: 1
+      },
+      strict: {
+        label: 'Strict 24h secondary / 72h primary (varies by facility)',
+        primaryDays: 3,
+        intermittentDays: 1,
+        lipidsOrBloodDays: 1
+      }
+    },
+    defaultTubingPolicy: 'standard',
     heparinPttIntervalMins: 360,
     heparinAdjustStep: 2, // units/kg/hr practice step
     pressorAdjustStep: 2, // mcg/min practice step
@@ -1731,6 +1746,17 @@ export const GameConfig = {
     { id: 'dr-reed', name: 'Dr. Thomas Reed', specialty: 'Infectious Disease' },
     { id: 'dr-vance', name: 'Dr. Sarah Vance', specialty: 'Intensivist' }
   ],
+
+  // E16.M6: Shared procedure NPO catalog (CT abdomen/pelvis without contrast is NOT NPO)
+  procedures: {
+    catalog: [
+      { id: 'ct-abd-pelvis-no-contrast', name: 'CT abdomen and pelvis without contrast', requiresNpo: false, notes: 'Non-contrast CT imaging does not require NPO.' },
+      { id: 'kub-xray', name: 'KUB abdominal X-ray', requiresNpo: false, notes: 'Plain KUB X-ray does not require NPO.' },
+      { id: 'cardiac-cath', name: 'Cardiac catheterization', requiresNpo: true, notes: 'Requires NPO for sedation/contrast and vascular access.' },
+      { id: 'bronchoscopy', name: 'Bronchoscopy', requiresNpo: true, notes: 'Requires NPO for airway sedation safety.' },
+      { id: 'ercp', name: 'ERCP', requiresNpo: true, notes: 'Requires NPO for endoscopic sedation.' }
+    ]
+  },
 
   // E15.M4: Random BP recall config
   bpRecall: {
