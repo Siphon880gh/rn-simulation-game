@@ -489,3 +489,8 @@ Next up: **Later** backlog (E3.M4, E5.M3, E5.M4, E7, E8) — MVP `implementation
 - [x] Council finalized Option A
 - [x] `.agents/state.json` updated
 - [x] Per-epic milestone IDs assigned
+
+
+## Epics E14–E19 — UpNote Backlog Implementation (2026-12-31)
+
+Implemented all 29 steps from plans/5-upnote-backlog-implementation/upnote-backlog-implementation.md in planned order (E14 -> E15 -> E16 -> E17 -> E18 -> E19). Verified via scripts/verify-e14.mjs through scripts/verify-e19.mjs, existing regression suites, and headless Chrome across all 5 units (medsurg-5.json, tele-4.json, icu-2.json, ed-4.json, subacute-5.json) with 0 console/page errors.

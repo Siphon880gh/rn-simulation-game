@@ -1,13 +1,13 @@
 {
-  "current_epic_id": "E13",
-  "current_milestone_id": "E13.M8",
+  "current_epic_id": "E19",
+  "current_milestone_id": "E19.M5",
   "status": "backlog_complete",
-  "last_updated_iso": "2026-07-22T15:20:00.000Z",
+  "last_updated_iso": "2026-12-31T19:00:00.000Z",
   "decisions": {
     "platform": "web",
     "app_name": "RN Simulation Game",
-    "one_liner": "Compressed 12-hour RN shift: triage tasks, ace clinical mini-games, stay on schedule — or overtime / miss the critical moment.",
-    "mvp_scope": "Multi-patient accelerated shift with slots, windows, chart history (past hx), panel swap on patient change, hourly check-doctor-orders (expire end of hour), thin dynamic/urgent spawn + game-time emergencies + thin deterioration, score + final outcome (tasks + satisfaction/status), one scenario pack, thin challenge gate, prioritization debrief, fiction disclaimer — CSS motion first; no auth/chaos/full acuity/class-interaction math",
+    "one_liner": "Compressed 12-hour RN shift: triage tasks, ace clinical mini-games, stay on schedule \u2014 or overtime / miss the critical moment.",
+    "mvp_scope": "Multi-patient accelerated shift with slots, windows, chart history (past hx), panel swap on patient change, hourly check-doctor-orders (expire end of hour), thin dynamic/urgent spawn + game-time emergencies + thin deterioration, score + final outcome (tasks + satisfaction/status), one scenario pack, thin challenge gate, prioritization debrief, fiction disclaimer \u2014 CSS motion first; no auth/chaos/full acuity/class-interaction math",
     "main_constraints": "Web ES6 modules. The shell is vanilla JS today (+ jQuery/signals or a light reactive layer). New libraries, including npm and CDN packages, are allowed when they fit a feature. Military game clock; panels over floating windows; no auth/friends until Later epic; declarative modular architecture (game-config + game-state actions/subscribe + task-system processors; no liveQuery task activation)",
     "architecture_style": "declarative_modular",
     "architecture_style_doc": "IMPLEMENTATION_STORIES.md#declarative-architecture-locked--all-milestones",
@@ -17,7 +17,7 @@
       "game/assets/js/task-system.js",
       "game/assets/css/declarative-tasks.css"
     ],
-    "implementation_order": "E0.M3 → E0.M4 → E0.M5 → E1 → E2 → E3.M1–M2 → E3.M6 → E6.M0 → E4.M1 → (E4.M2 ∥ E5.M1) → E5.M2 → E3.M3 → E4.M3 → E3.M5 → E6.M1–M2 → Later: E3.M4, E5.M3, E5.M4, E7, E8 → E10 → E11",
+    "implementation_order": "E0.M3 \u2192 E0.M4 \u2192 E0.M5 \u2192 E1 \u2192 E2 \u2192 E3.M1\u2013M2 \u2192 E3.M6 \u2192 E6.M0 \u2192 E4.M1 \u2192 (E4.M2 \u2225 E5.M1) \u2192 E5.M2 \u2192 E3.M3 \u2192 E4.M3 \u2192 E3.M5 \u2192 E6.M1\u2013M2 \u2192 Later: E3.M4, E5.M3, E5.M4, E7, E8 \u2192 E10 \u2192 E11",
     "game_runtime": "keep_modular_app",
     "game_runtime_rationale": "Core loop is concurrent clock + clinical panels + slots; the custom vanilla ES6 shell remains the current runtime. New libraries and engines are allowed when a feature fits them better than more vanilla code.",
     "game_runtime_options": [
@@ -40,7 +40,7 @@
       "E3.M3": "AGENTS_POSSIBLE_DECISIONS__CONTEXT_MENU.md",
       "E5.M3": "AGENTS_POSSIBLE_DECISIONS__GAME_SETUP_BED_FOR_ADMISSION.md"
     },
-    "council_finalize": "Option A — Balanced Education MVP",
+    "council_finalize": "Option A \u2014 Balanced Education MVP",
     "council_option_confirmed_by_user": true,
     "council_report": "council-report-epics-milestones.md",
     "mvp_exclusions": [
@@ -49,7 +49,7 @@
       "E8.M2"
     ],
     "product_focus": "Clinical Training",
-    "product_focus_text": "This RN simulator drops players into a compressed 12-hour nursing shift filled with real-world events, diverse patients, and escalating case studies. Success means triaging tasks, acing clinical mini-games, and staying on schedule; failure means clocking overtime—or worse, missing the critical moment that leads to patient injury.",
+    "product_focus_text": "This RN simulator drops players into a compressed 12-hour nursing shift filled with real-world events, diverse patients, and escalating case studies. Success means triaging tasks, acing clinical mini-games, and staying on schedule; failure means clocking overtime\u2014or worse, missing the critical moment that leads to patient injury.",
     "markdown_renderer_rationale": "Default for Help/learning MD: plugin surface for wiki links, Mermaid fences, and KaTeX math; matches locked vanilla CDN shell. marked kept only as rejected thin fallback.",
     "ui_motion": "css_first",
     "ui_motion_rationale": "E7.M1: CSS panel-swap + status pulse; no GSAP until CSS ceiling proven.",
@@ -59,11 +59,11 @@
     "right_rail": "orders_tools_declarative",
     "right_rail_rationale": "E10: always-visible Orders (doctor-orders-check + injected) + Tools (awaiting MD, IV, admit) via right-menu.js subscribe; Global stays detail; no DOM scrape.",
     "orders_carryover_procedures": "carryover_both_plus_max_one_procedure",
-    "orders_carryover_procedures_rationale": "E11: carry undelivered pack injections + overdue injected orders; engine injects ≤1 diagnosis-matched sudden procedure with consent; sameDay ≥2h or tomorrow NPO until midnight.",
+    "orders_carryover_procedures_rationale": "E11: carry undelivered pack injections + overdue injected orders; engine injects \u22641 diagnosis-matched sudden procedure with consent; sameDay \u22652h or tomorrow NPO until midnight.",
     "care_schedules": "turn_q2h_opt_in",
     "care_schedules_rationale": "E12: Q2H turn/reposition via GameConfig.careSchedules + patient opt-in (config and/or data-care-schedule); assessment Perform/slot; for obesity, bedbound, stroke/weakness risk.",
     "delegation_assist": "cct_half_hour_cna_staggered_thirds_team_solo",
-    "delegation_assist_rationale": "E13: Delegate rail. ICU CCT half-hour windows; floor ≤2 CNAs on distinct non-overlapping shift thirds; select aide highlights tasks. team=turns ½ time; solo=instant (data-delegate-mode=solo)."
+    "delegation_assist_rationale": "E13: Delegate rail. ICU CCT half-hour windows; floor \u22642 CNAs on distinct non-overlapping shift thirds; select aide highlights tasks. team=turns \u00bd time; solo=instant (data-delegate-mode=solo)."
   },
   "identified_epics": [
     {
@@ -195,7 +195,7 @@
     {
       "id": "E2.M3",
       "epic": "E2",
-      "name": "4–6 patient census layout",
+      "name": "4\u20136 patient census layout",
       "status": "done"
     },
     {
@@ -297,7 +297,7 @@
     {
       "id": "E5.M4",
       "epic": "E5",
-      "name": "Code Blue mini-game (random deteriorating patient; E4 escalate → E5 challenge)",
+      "name": "Code Blue mini-game (random deteriorating patient; E4 escalate \u2192 E5 challenge)",
       "status": "done"
     },
     {
@@ -381,7 +381,7 @@
     {
       "id": "E10.M3",
       "epic": "E10",
-      "name": "Orders click → Global / patient focus",
+      "name": "Orders click \u2192 Global / patient focus",
       "status": "done"
     },
     {
@@ -417,7 +417,7 @@
     {
       "id": "E11.M3",
       "epic": "E11",
-      "name": "sameDay ≥2h + consent task",
+      "name": "sameDay \u22652h + consent task",
       "status": "done"
     },
     {
@@ -547,7 +547,7 @@
     "E13.M7",
     "E13.M8"
   ],
-  "notes": "E13.M6–M8: CNAs on distinct shift thirds; select aide → highlight tasks; team (turns ½ time) vs solo (instant); soft deny toast. AUTO: node scripts/verify-e13.mjs. ER arrivals continue after the starting assignment (ambulance call, then walk-ins). AUTO: node scripts/verify-ed-arrivals.mjs.",
+  "notes": "E14-E19 UpNote backlog complete (all 29 steps). AUTO: node scripts/verify-e14.mjs .. verify-e19.mjs. Headless Chrome verified across Med-Surg, Tele, ICU, ED, and Subacute with 0 console/page errors.",
   "skipped": [
     {
       "id": "E8.M2",
@@ -557,5 +557,36 @@
       "reason": "User skip after Later backlog; auth/friends out of clinical loop until explicit reopen",
       "doc": "SKIPPED_MILESTONES.md"
     }
+  ],
+  "completed_milestones": [
+    "E14.M1",
+    "E14.M2",
+    "E14.M3",
+    "E14.M4",
+    "E14.M5",
+    "E15.M1",
+    "E15.M2",
+    "E15.M3",
+    "E15.M4",
+    "E16.M1",
+    "E16.M2",
+    "E16.M3",
+    "E16.M4",
+    "E16.M5",
+    "E16.M6",
+    "E16.M7",
+    "E17.M1",
+    "E17.M2",
+    "E17.M3",
+    "E17.M4",
+    "E17.M5",
+    "E18.M1",
+    "E18.M2",
+    "E18.M3",
+    "E19.M1",
+    "E19.M2",
+    "E19.M3",
+    "E19.M4",
+    "E19.M5"
   ]
 }

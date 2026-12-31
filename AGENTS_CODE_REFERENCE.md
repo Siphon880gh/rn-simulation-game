@@ -196,3 +196,12 @@ gameState.subscribe('currentTime', (t) => taskSystem.processTasks(t));
 **Recent direction (git history themes):** declarative refactor; patient module; timer/utils; task queue UI shell; context menus; med windows; nested in-game docs; generative prompts / planning artifacts.
 
 **Next planned product work** (from `.agents/state.json`): Later order largely complete; **E8.M2** auth/friends only if explicitly re-approved.
+
+
+### E14–E19 Clinical Backlog Modules
+- clinical-records.js, shift-features.js, wait-events.js, challenges/shared/first-time-mini-games.js, challenges/skills/clinical-sequence/ (E14)
+- lab-panels.js, clinical-data/lab-profiles.js, clinical-data/progress-notes.js, bp-recall.js, challenges/skills/skill-mcq/banks/review-labs.js, review-progress-notes.js (E15)
+- medication-safety.js, npo-procedures.js (E16)
+- oral-care.js, duty-tasks.js, chaos-events.js, charting-tracker.js (E17)
+- challenges/skills/gcs/, challenges/skills/pain-control/, challenges/skills/ttm/ (E18)
+- tele-handoff.js, subacute-report.js, er-cases.js, clinical-data/er-chest-pain.js, disposition-system.js, clinical-cases.js, clinical-data/specific-cases.js (E19)
