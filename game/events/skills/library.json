@@ -38,7 +38,8 @@
       ],
       "blurb": "Prioritize neuro assessment findings; practice uses the ICP game until a dedicated challenge exists.",
       "games": [
-        "icp"
+        "icp",
+        "gcs"
       ],
       "status": "active",
       "unitHint": "icu",
@@ -742,7 +743,7 @@
         "medsurg",
         "tele"
       ],
-      "blurb": "Med-surg or tele desat → Ambu/BVM → Code Blue for ETT → Transfer to ICU (floor path; no RSI).",
+      "blurb": "Med-surg or tele desat \u2192 Ambu/BVM \u2192 Code Blue for ETT \u2192 Transfer to ICU (floor path; no RSI).",
       "games": [
         "skill-mcq"
       ],
@@ -779,7 +780,7 @@
         "emergency",
         "icu"
       ],
-      "blurb": "ICU desat → Ambu/BVM → Code Blue for ETT → RSI (etomidate, laryngoscope assist).",
+      "blurb": "ICU desat \u2192 Ambu/BVM \u2192 Code Blue for ETT \u2192 RSI (etomidate, laryngoscope assist).",
       "games": [
         "skill-mcq"
       ],
@@ -961,7 +962,7 @@
         "meds",
         "safety"
       ],
-      "blurb": "Apply medication rights before administer — practice uses med identity until a dedicated challenge exists.",
+      "blurb": "Apply medication rights before administer \u2014 practice uses med identity until a dedicated challenge exists.",
       "games": [
         "med-identity"
       ],
@@ -1228,7 +1229,7 @@
     },
     {
       "id": "alteplase",
-      "label": "Alteplase (Cathflo) — PICC occlusion",
+      "label": "Alteplase (Cathflo) \u2014 PICC occlusion",
       "aliases": [
         "Altepase",
         "Cathflo",
@@ -1241,7 +1242,7 @@
         "meds",
         "procedures"
       ],
-      "blurb": "Assess PICC patency (75% patent / 25% clotted). Patent → Cathflo quiz. Clotted → Call MD for alteplase, dwell 30 min (+120 if needed), aspirate 4–5 mL (≥10 kg) or 3 mL (<10 kg).",
+      "blurb": "Assess PICC patency (75% patent / 25% clotted). Patent \u2192 Cathflo quiz. Clotted \u2192 Call MD for alteplase, dwell 30 min (+120 if needed), aspirate 4\u20135 mL (\u226510 kg) or 3 mL (<10 kg).",
       "games": [
         "alteplase"
       ],
@@ -1525,7 +1526,7 @@
         "meds",
         "gi"
       ],
-      "blurb": "Continuous pantoprazole (Protonix) for upper GI bleed — bolus then 8 mg/hr infusion; clot stability and acid suppression.",
+      "blurb": "Continuous pantoprazole (Protonix) for upper GI bleed \u2014 bolus then 8 mg/hr infusion; clot stability and acid suppression.",
       "games": [
         "skill-mcq"
       ],
@@ -1550,7 +1551,7 @@
         "meds",
         "gi"
       ],
-      "blurb": "Continuous octreotide (Sandostatin) for variceal GI bleed — bolus then 50 mcg/hr; splanchnic vasoconstriction / portal pressure reduction.",
+      "blurb": "Continuous octreotide (Sandostatin) for variceal GI bleed \u2014 bolus then 50 mcg/hr; splanchnic vasoconstriction / portal pressure reduction.",
       "games": [
         "skill-mcq"
       ],
@@ -1577,7 +1578,7 @@
         "cardiac",
         "hf"
       ],
-      "blurb": "Continuous furosemide (Lasix) for ADHF — verify rate, titrate to UOP/volume response, and monitor K, Mag, creatinine, and weight.",
+      "blurb": "Continuous furosemide (Lasix) for ADHF \u2014 verify rate, titrate to UOP/volume response, and monitor K, Mag, creatinine, and weight.",
       "games": [
         "skill-mcq"
       ],
@@ -1775,7 +1776,7 @@
         "labs",
         "assessment"
       ],
-      "blurb": "Interpret ABG values: pH, pCO₂, HCO₃, oxygenation, and compensation states.",
+      "blurb": "Interpret ABG values: pH, pCO\u2082, HCO\u2083, oxygenation, and compensation states.",
       "games": [
         "skill-mcq"
       ],
@@ -1827,7 +1828,7 @@
         "assessment",
         "cardiac"
       ],
-      "blurb": "Auscultate S₁/S₂ and valve landmarks; recognize common murmur patterns.",
+      "blurb": "Auscultate S\u2081/S\u2082 and valve landmarks; recognize common murmur patterns.",
       "games": [
         "skill-mcq"
       ],
@@ -1900,7 +1901,7 @@
         "assessment",
         "skin"
       ],
-      "blurb": "Grade pitting edema (1+–4+) and chart location, symmetry, and skin changes.",
+      "blurb": "Grade pitting edema (1+\u20134+) and chart location, symmetry, and skin changes.",
       "games": [
         "skill-mcq"
       ],
@@ -1974,7 +1975,7 @@
         "meds",
         "vasopressors"
       ],
-      "blurb": "Fixed-rate vasopressin adjunct in septic shock — monitor perfusion and ischemia risk.",
+      "blurb": "Fixed-rate vasopressin adjunct in septic shock \u2014 monitor perfusion and ischemia risk.",
       "games": [
         "skill-mcq"
       ],
@@ -1998,7 +1999,7 @@
         "meds",
         "vasopressors"
       ],
-      "blurb": "Pure α vasoconstrictor — watch reflex bradycardia; second-line pressor use.",
+      "blurb": "Pure \u03b1 vasoconstrictor \u2014 watch reflex bradycardia; second-line pressor use.",
       "games": [
         "skill-mcq"
       ],
@@ -2044,7 +2045,7 @@
         "meds",
         "cardiac"
       ],
-      "blurb": "Inotrope for low-output states — watch tachycardia and possible MAP drop.",
+      "blurb": "Inotrope for low-output states \u2014 watch tachycardia and possible MAP drop.",
       "games": [
         "skill-mcq"
       ],
@@ -2068,7 +2069,7 @@
         "meds",
         "sedatives"
       ],
-      "blurb": "Class overview: propofol, Precedex, fentanyl/morphine with RASS/pain goals — and NMB pairing.",
+      "blurb": "Class overview: propofol, Precedex, fentanyl/morphine with RASS/pain goals \u2014 and NMB pairing.",
       "games": [
         "skill-mcq"
       ],
@@ -2091,7 +2092,7 @@
         "meds",
         "sedatives"
       ],
-      "blurb": "Continuous propofol sedation — RASS goals, hypotension, PRIS cues.",
+      "blurb": "Continuous propofol sedation \u2014 RASS goals, hypotension, PRIS cues.",
       "games": [
         "skill-mcq"
       ],
@@ -2115,7 +2116,7 @@
         "meds",
         "sedatives"
       ],
-      "blurb": "Dexmedetomidine sedation — bradycardia and hypotension watch.",
+      "blurb": "Dexmedetomidine sedation \u2014 bradycardia and hypotension watch.",
       "games": [
         "skill-mcq"
       ],
@@ -2138,7 +2139,7 @@
         "meds",
         "sedatives"
       ],
-      "blurb": "Continuous fentanyl analgesia — CPOT goals and stacking with sedatives.",
+      "blurb": "Continuous fentanyl analgesia \u2014 CPOT goals and stacking with sedatives.",
       "games": [
         "skill-mcq"
       ],
@@ -2161,7 +2162,7 @@
         "meds",
         "sedatives"
       ],
-      "blurb": "Continuous morphine — renal metabolite accumulation and histamine/BP effects.",
+      "blurb": "Continuous morphine \u2014 renal metabolite accumulation and histamine/BP effects.",
       "games": [
         "skill-mcq"
       ],
@@ -2246,6 +2247,71 @@
       "pack": "events/scenarios/skill-peripheral-clot-medsurg.json",
       "patients": [
         "tovah"
+      ]
+    },
+    {
+      "id": "gcs",
+      "label": "Glasgow Coma Scale (GCS)",
+      "aliases": [
+        "GCS",
+        "neuro score",
+        "eye verbal motor"
+      ],
+      "tags": [
+        "neuro",
+        "assessment",
+        "icu",
+        "medsurg"
+      ],
+      "blurb": "Score Eye (1\u20134), Verbal (1\u20135), and Motor (1\u20136) responses and recognize airway-protection thresholds.",
+      "games": [
+        "gcs"
+      ],
+      "status": "active",
+      "unitHint": "icu"
+    },
+    {
+      "id": "pain-control",
+      "label": "Pain control & narcotic safety",
+      "aliases": [
+        "opioids",
+        "2nd nurse waste",
+        "pain reassessment"
+      ],
+      "tags": [
+        "meds",
+        "safety",
+        "medsurg"
+      ],
+      "blurb": "2nd-nurse narcotic count/waste, barcode scan & give, 1-hour reassessment, and frequent-request communication.",
+      "games": [
+        "pain-control"
+      ],
+      "status": "active",
+      "unitHint": "medsurg"
+    },
+    {
+      "id": "ttm",
+      "label": "Targeted temperature management (TTM)",
+      "aliases": [
+        "TTM",
+        "therapeutic hypothermia",
+        "post-ROSC cooling"
+      ],
+      "tags": [
+        "icu",
+        "critical-care",
+        "neuro"
+      ],
+      "blurb": "ICU-only post-arrest temperature management: target range, shivering control, controlled rewarming, and K+ shifts.",
+      "games": [
+        "ttm"
+      ],
+      "status": "active",
+      "unitHint": "icu",
+      "pack": "events/scenarios/skill-ttm-icu.json",
+      "patients": [
+        "helena"
       ]
     }
   ]

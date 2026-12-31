@@ -244,7 +244,7 @@ export function initDutyTasks() {
   registerClinicalQuizRule({
     id: 'e17-hidden-duty-quiz',
     priority: 45,
-    matches: (task) => Boolean(task?.metadata?.hiddenDuty),
+    match: (task) => Boolean(task?.metadata?.hiddenDuty),
     buildSteps: (task) => {
       const def = HIDDEN_DUTY_CATALOG.find((d) => d.id === task?.metadata?.dutyId);
       return def ? def.quiz : [];

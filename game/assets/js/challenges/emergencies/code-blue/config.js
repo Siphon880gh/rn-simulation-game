@@ -20,6 +20,65 @@ export const codeBlueChallengeConfig = {
   ],
   questions: [
     {
+      id: 'next-two-steps-vfib',
+      type: 'choice',
+      previousSteps: [
+        '1. Confirmed unresponsive & no pulse',
+        '2. Called Code Blue & started high-quality CPR',
+        '3. Attached defibrillator pads — rhythm is VF (shockable)'
+      ],
+      prompt: 'Given the previous steps above, what are the next two steps?',
+      choices: [
+        'Deliver 1 shock, then immediately resume CPR for 2 minutes while obtaining IV/IO access',
+        'Stop CPR to check a blood pressure, then wait 5 minutes before shocking',
+        'Give oral aspirin, then obtain a 12-lead ECG before defibrillating',
+        'Turn off the defibrillator and wait for lab results'
+      ],
+      correct: 'Deliver 1 shock, then immediately resume CPR for 2 minutes while obtaining IV/IO access'
+    },
+    {
+      id: 'next-two-steps-pea',
+      type: 'choice',
+      previousSteps: [
+        '1. Code Blue active, CPR in progress, IV access established',
+        '2. Rhythm check shows organized complexes with NO pulse (PEA — non-shockable)'
+      ],
+      prompt: 'Given the previous steps above, what are the next two steps?',
+      choices: [
+        'Resume CPR immediately & give Epinephrine 1 mg IV/IO while searching for H’s and T’s',
+        'Deliver an unsynchronized shock, then stop compressions',
+        'Give Atropine 0.5 mg and watch the monitor without CPR',
+        'Hold all medications until morning rounds'
+      ],
+      correct: 'Resume CPR immediately & give Epinephrine 1 mg IV/IO while searching for H’s and T’s'
+    },
+    {
+      id: 'code-dose-epi-mental',
+      type: 'choice',
+      previousSteps: ['1. Adult cardiac arrest in progress, IV/IO access patent', '2. Epinephrine 1 mg / 10 mL (0.1 mg/mL) prefilled syringe in hand'],
+      prompt: 'Mental dose calculation: Standard adult Code Blue IV/IO Epinephrine dose & volume from a 1 mg/10 mL syringe?',
+      choices: [
+        '1 mg (10 mL) IV/IO every 3–5 minutes',
+        '0.1 mg (1 mL) IV/IO once only',
+        '10 mg (100 mL) IV push',
+        '5 mg IM only'
+      ],
+      correct: '1 mg (10 mL) IV/IO every 3–5 minutes'
+    },
+    {
+      id: 'code-dose-amio-mental',
+      type: 'choice',
+      previousSteps: ['1. Refractory VF/pVT after shock #2 and Epinephrine 1 mg', '2. Amiodarone 150 mg / 3 mL vials available'],
+      prompt: 'Mental dose calculation: First IV/IO bolus dose of Amiodarone in refractory VF/pVT (and how many 150 mg vials)?',
+      choices: [
+        '300 mg IV/IO (two 150 mg vials), with 150 mg (one vial) as optional second dose',
+        '75 mg IV/IO (half a vial)',
+        '900 mg IV push (six vials)',
+        '15 mg PO'
+      ],
+      correct: '300 mg IV/IO (two 150 mg vials), with 150 mg (one vial) as optional second dose'
+    },
+    {
       id: 'unresponsive-first',
       type: 'choice',
       prompt: 'Adult found unresponsive with no pulse. What do you do first?',

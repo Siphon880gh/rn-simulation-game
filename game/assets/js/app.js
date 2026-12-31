@@ -61,6 +61,9 @@ import { initOralCareAndGlucometer } from './oral-care.js';
 import { initDutyTasks } from './duty-tasks.js';
 import { initChaosEvents } from './chaos-events.js';
 import { initChartingTracker } from './charting-tracker.js';
+import { initGcsChallenge } from './challenges/skills/gcs/challenge.js';
+import { initPainControlChallenge } from './challenges/skills/pain-control/challenge.js';
+import { initTtmChallenge } from './challenges/skills/ttm/challenge.js';
 import {
     isAccucheckTask,
     applyFingerStickResult,
@@ -282,6 +285,9 @@ class GameApplication {
         initDutyTasks();
         initChaosEvents();
         initChartingTracker();
+        initGcsChallenge();
+        initPainControlChallenge();
+        initTtmChallenge();
 
         // E4.M1: load scenario pack before census so patient order comes from pack
         if (scenario && scenario.init) {

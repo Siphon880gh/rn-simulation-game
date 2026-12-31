@@ -160,7 +160,7 @@ export function initChaosEvents() {
   registerClinicalQuizRule({
     id: 'e17-chaos-event-quiz',
     priority: 42,
-    matches: (task) => task?.metadata?.kind === 'chaos-event',
+    match: (task) => task?.metadata?.kind === 'chaos-event',
     buildSteps: (task) => {
       const def = CHAOS_EVENT_TYPES.find((e) => e.id === task?.metadata?.chaosEventId);
       return def ? [def.quiz] : [];

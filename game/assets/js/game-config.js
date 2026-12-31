@@ -198,6 +198,7 @@ export const GameConfig = {
    */
   slotConstraints: {
     enabled: true,
+    registry: { gcs: { requiredFirstTime: true }, 'pain-control': { requiredFirstTime: true } },
     rules: [
       {
         id: 'mutex-shift-assessment',

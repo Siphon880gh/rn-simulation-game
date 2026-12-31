@@ -1,0 +1,12 @@
+{
+  "id": "skill-ttm-icu",
+  "name": "Skill Practice — Targeted Temperature Management (ICU)",
+  "department": "icu",
+  "shiftKind": "night",
+  "startTime": 1900,
+  "durationMins": 720,
+  "patients": [
+    "helena"
+  ],
+  "notes": "ICU-only practice pack for Targeted Temperature Management (TTM)."
+}

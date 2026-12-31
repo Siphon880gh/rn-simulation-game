@@ -113,6 +113,27 @@ export const CHALLENGE_REGISTRY = {
     configPath: 'challenges/skills/clinical-sequence/config.js',
     modulePath: 'challenges/skills/clinical-sequence/challenge.js'
   },
+  gcs: {
+    id: 'gcs',
+    category: 'skills',
+    label: 'Glasgow Coma Scale (GCS)',
+    configPath: 'challenges/skills/gcs/config.js',
+    modulePath: 'challenges/skills/gcs/challenge.js'
+  },
+  'pain-control': {
+    id: 'pain-control',
+    category: 'skills',
+    label: 'Pain Control & Narcotic Safety',
+    configPath: 'challenges/skills/pain-control/config.js',
+    modulePath: 'challenges/skills/pain-control/challenge.js'
+  },
+  ttm: {
+    id: 'ttm',
+    category: 'skills',
+    label: 'Targeted Temperature Management (ICU)',
+    configPath: 'challenges/skills/ttm/config.js',
+    modulePath: 'challenges/skills/ttm/challenge.js'
+  },
   'code-blue': {
     id: 'code-blue',
     category: 'emergencies',
