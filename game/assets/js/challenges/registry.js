@@ -106,6 +106,13 @@ export const CHALLENGE_REGISTRY = {
     modulePath: 'challenges/skills/sepsis-recognition/challenge.js',
     testSpawnKind: 'sepsis-screen'
   },
+  'clinical-sequence': {
+    id: 'clinical-sequence',
+    category: 'skills',
+    label: 'Clinical sequence (composable)',
+    configPath: 'challenges/skills/clinical-sequence/config.js',
+    modulePath: 'challenges/skills/clinical-sequence/challenge.js'
+  },
   'code-blue': {
     id: 'code-blue',
     category: 'emergencies',

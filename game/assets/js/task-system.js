@@ -10,7 +10,9 @@ import {
   applyWindowPhaseClass,
   isAtOrAfterInShift,
   isAfterInShift,
-  addMinutesToHhmm
+  addMinutesToHhmm,
+  isProgressUnlocked,
+  resolveUnlockOffsetMins
 } from './availability-windows.js';
 
 class TaskSystem {
@@ -167,7 +169,13 @@ class TaskSystem {
       duration,
       status: taskData.status || GameConfig.tasks.statuses.NOT_YET,
       patientId: taskData.patientId || null,
-      metadata: { ...(taskData.metadata || {}) },
+      metadata: (() => {
+        const m = { ...(taskData.metadata || {}) };
+        if (m.unlockAtProgress != null && m.unlockOffsetMins == null) {
+          m.unlockOffsetMins = resolveUnlockOffsetMins(m.unlockAtProgress);
+        }
+        return m;
+      })(),
       schemaVersion: GameConfig.tasks.schemaVersion
     };
   }
@@ -326,7 +334,14 @@ class TaskSystem {
     const changes = [];
 
     for (const [taskId, task] of tasks) {
-      if (task.status === GameConfig.tasks.statuses.COMPLETED) continue;
+      if (
+        task.status === GameConfig.tasks.statuses.COMPLETED ||
+        task.status === GameConfig.tasks.statuses.HELD ||
+        task.status === GameConfig.tasks.statuses.CLOSED ||
+        task.metadata?.informational
+      ) continue;
+
+      if (!isProgressUnlocked(task, currentTime)) continue;
 
       const processor = this.getTaskProcessor(task.type);
 

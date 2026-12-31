@@ -11,17 +11,24 @@ function classifyTasks(tasksMap) {
         completed: [],
         late: [],
         missed: [],
+        held: [],
+        closed: [],
         inProgress: []
     };
 
     if (!tasksMap) return summary;
 
     tasksMap.forEach((task) => {
+        if (task?.metadata?.informational) return;
         const status = task.status;
         if (status === GameConfig.tasks.statuses.COMPLETED) {
             summary.completed.push(task);
         } else if (status === GameConfig.tasks.statuses.OVERDUE) {
             summary.late.push(task);
+        } else if (status === GameConfig.tasks.statuses.HELD) {
+            summary.held.push(task);
+        } else if (status === GameConfig.tasks.statuses.CLOSED) {
+            summary.closed.push(task);
         } else if (
             status === GameConfig.tasks.statuses.NOT_YET
             || status === GameConfig.tasks.statuses.ACTIVE

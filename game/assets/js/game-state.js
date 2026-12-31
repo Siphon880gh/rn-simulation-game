@@ -38,6 +38,26 @@ class GameState {
       /** Challenge-level boosters: spend to freeze clock or clear busy slots */
       boosters: 0,
       boosterFreeze: null,
+      clinical: {
+        vitalsByPatient: {},
+        medLedger: [],
+        labsByPatient: {},
+        waitEvents: {},
+        firstTimeDone: {},
+        duties: { initialized: false, items: [], revealed: false },
+        bpRecalls: { asked: [], hiddenCharts: false, initialReportShown: false },
+        medErrors: [],
+        erCases: {},
+        dispositions: {},
+        casesApplied: {},
+        reviews: {},
+        chargeNurse: { lastNagRelMins: null, nagCount: 0 },
+        chaos: { firedIds: [], shortStaffedUntilRel: null, reducedAideIds: [] },
+        painRequests: {},
+        teleSbar: {},
+        subacuteReport: { completed: false, items: {} },
+        npoQuizzes: {}
+      },
       score: {
         total: 100,
         taskPoints: 0,
@@ -82,6 +102,26 @@ class GameState {
       delegation: null,
       boosters: 0,
       boosterFreeze: null,
+      clinical: {
+        vitalsByPatient: {},
+        medLedger: [],
+        labsByPatient: {},
+        waitEvents: {},
+        firstTimeDone: {},
+        duties: { initialized: false, items: [], revealed: false },
+        bpRecalls: { asked: [], hiddenCharts: false, initialReportShown: false },
+        medErrors: [],
+        erCases: {},
+        dispositions: {},
+        casesApplied: {},
+        reviews: {},
+        chargeNurse: { lastNagRelMins: null, nagCount: 0 },
+        chaos: { firedIds: [], shortStaffedUntilRel: null, reducedAideIds: [] },
+        painRequests: {},
+        teleSbar: {},
+        subacuteReport: { completed: false, items: {} },
+        npoQuizzes: {}
+      },
       score: {
         total: Number(GameConfig.scoring?.startingTotal) || 100,
         taskPoints: 0,
@@ -171,6 +211,79 @@ class GameState {
         activeTasks: newActiveTasks,
         tasks: newTasks
       };
+    });
+
+    this.actions.set('SET_CLINICAL_STATE', (payload) => ({
+      ...this.state,
+      clinical: {
+        ...(this.state.clinical || {}),
+        ...(payload?.patch || {})
+      }
+    }));
+
+    this.actions.set('HOLD_MEDICATION', (payload) => {
+      const taskId = payload?.taskId;
+      if (!taskId) return this.state;
+      const newActive = new Set(this.state.activeTasks);
+      newActive.delete(taskId);
+      const newTasks = new Map(this.state.tasks);
+      const existing = newTasks.get(taskId);
+      if (existing) {
+        newTasks.set(taskId, {
+          ...existing,
+          status: GameConfig.tasks.statuses.HELD,
+          metadata: {
+            ...(existing.metadata || {}),
+            held: true,
+            holdReason: payload.reason || 'Held per clinical parameters',
+            heldAt: payload.at ?? this.state.currentTime,
+            previousStatus: existing.status
+          }
+        });
+      }
+      return { ...this.state, activeTasks: newActive, tasks: newTasks };
+    });
+
+    this.actions.set('UNHOLD_MEDICATION', (payload) => {
+      const taskId = payload?.taskId;
+      if (!taskId) return this.state;
+      const newTasks = new Map(this.state.tasks);
+      const existing = newTasks.get(taskId);
+      if (existing && existing.status === GameConfig.tasks.statuses.HELD) {
+        const restore = payload.status || existing.metadata?.previousStatus || GameConfig.tasks.statuses.ACTIVE;
+        newTasks.set(taskId, {
+          ...existing,
+          status: restore,
+          metadata: {
+            ...(existing.metadata || {}),
+            held: false,
+            holdReason: null,
+            heldAt: null
+          }
+        });
+      }
+      return { ...this.state, tasks: newTasks };
+    });
+
+    this.actions.set('CLOSE_TASK', (payload) => {
+      const taskId = payload?.taskId;
+      if (!taskId) return this.state;
+      const newActive = new Set(this.state.activeTasks);
+      newActive.delete(taskId);
+      const newTasks = new Map(this.state.tasks);
+      const existing = newTasks.get(taskId);
+      if (existing && existing.status !== GameConfig.tasks.statuses.COMPLETED && existing.status !== GameConfig.tasks.statuses.OVERDUE) {
+        newTasks.set(taskId, {
+          ...existing,
+          status: GameConfig.tasks.statuses.CLOSED,
+          metadata: {
+            ...(existing.metadata || {}),
+            closeReason: payload.reason || 'Closed',
+            closedAt: payload.at ?? this.state.currentTime
+          }
+        });
+      }
+      return { ...this.state, activeTasks: newActive, tasks: newTasks };
     });
 
     this.actions.set('MARK_OVERDUE', (payload) => {

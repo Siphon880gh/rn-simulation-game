@@ -7,6 +7,7 @@
 import { GameConfig } from './game-config.js';
 
 let shiftAnchorHhmm = GameConfig.timer.defaultShiftStart;
+let shiftDurationMins = Number(GameConfig.timer.defaultShiftDuration) || 720;
 
 export function setShiftAnchor(hhmm) {
     const n = Number(hhmm);
@@ -17,6 +18,45 @@ export function setShiftAnchor(hhmm) {
 
 export function getShiftAnchor() {
     return shiftAnchorHhmm;
+}
+
+export function setShiftDurationMins(mins) {
+    const n = Number(mins);
+    if (Number.isFinite(n) && n > 0) {
+        shiftDurationMins = n;
+    }
+}
+
+export function getShiftDurationMins() {
+    return shiftDurationMins;
+}
+
+export function resolveUnlockOffsetMins(unlockAtProgress, durMins = shiftDurationMins) {
+    const p = Number(unlockAtProgress);
+    if (!Number.isFinite(p)) return null;
+    const clamped = Math.max(0, Math.min(1, p));
+    return Math.round(clamped * (Number(durMins) || 720));
+}
+
+export function getShiftProgress(currentHhmm, anchor = shiftAnchorHhmm, durMins = shiftDurationMins) {
+    const elapsed = minutesFromShiftAnchor(currentHhmm, anchor);
+    if (elapsed == null) return 0;
+    const dur = Math.max(1, Number(durMins) || 720);
+    return Math.max(0, Math.min(1, elapsed / dur));
+}
+
+export function isProgressUnlocked(task, currentHhmm, opts = {}) {
+    if (!task) return true;
+    const meta = task.metadata || {};
+    let offset = meta.unlockOffsetMins;
+    if (offset == null && meta.unlockAtProgress != null) {
+        offset = resolveUnlockOffsetMins(meta.unlockAtProgress, opts.shiftDurationMins ?? shiftDurationMins);
+    }
+    if (offset == null || !Number.isFinite(Number(offset))) return true;
+    if (currentHhmm == null) return false;
+    const elapsed = minutesFromShiftAnchor(currentHhmm, opts.anchor ?? shiftAnchorHhmm);
+    if (elapsed == null) return false;
+    return elapsed >= Number(offset);
 }
 
 export function hhmmToMinutes(hhmm) {
@@ -138,10 +178,14 @@ export function getWindowPhase(task, currentTime) {
 /** Perform allowed while status is active and current time is inside the task window. */
 export function isPerformAllowed(task, currentTime) {
     if (!task) return false;
+    if (task.metadata?.informational) return false;
+    if (!isProgressUnlocked(task, currentTime)) return false;
     const status = task.status;
     if (status === GameConfig.tasks.statuses.COMPLETED) return false;
     if (status === GameConfig.tasks.statuses.OVERDUE) return false;
     if (status === GameConfig.tasks.statuses.NOT_YET) return false;
+    if (status === GameConfig.tasks.statuses.HELD) return false;
+    if (status === GameConfig.tasks.statuses.CLOSED) return false;
 
     const { start, expire } = getTaskWindowBounds(task);
     if (start == null || !isAtOrAfterInShift(currentTime, start)) return false;

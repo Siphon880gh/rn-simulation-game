@@ -114,8 +114,8 @@ const ModalModule = (() => {
         return actions.show(config);
     };
 
-    const closeModal = () => {
-        if (currentModal?.persistent) {
+    const closeModal = (opts = {}) => {
+        if (currentModal?.persistent && !opts?.force) {
             console.log("Modal is persistent and cannot be closed");
             return false;
         }

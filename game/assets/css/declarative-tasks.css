@@ -26,6 +26,25 @@
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
 }
 
+.task-status-held {
+  opacity: 0.85 !important;
+  background-color: #fefce8 !important;
+  border-color: #facc15 !important;
+}
+.task-status-closed {
+  opacity: 0.55 !important;
+  text-decoration: line-through;
+}
+.task-informational {
+  opacity: 0.92 !important;
+  background-color: #f0f9ff !important;
+  border-color: #bae6fd !important;
+  cursor: default !important;
+}
+.task-progress-hidden {
+  display: none !important;
+}
+
 .task-status-completed {
     opacity: 0.6;
     background-color: #ecfdf5;

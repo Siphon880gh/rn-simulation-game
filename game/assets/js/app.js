@@ -48,7 +48,9 @@ import SkillFocusModule from './skill-focus.js';
 import BoostersModule from './boosters.js';
 import HowToPlayModule from './how-to-play.js';
 import { isTourActive, setTourActive } from './tour-mode.js';
-import { setShiftAnchor } from './availability-windows.js';
+import { setShiftAnchor, setShiftDurationMins } from './availability-windows.js';
+import { initWaitEvents, maybeTriggerWaitEvent } from './wait-events.js';
+import { initShiftFeatures, runShiftReadyHooks } from './shift-features.js';
 import {
     isAccucheckTask,
     applyFingerStickResult,
@@ -258,6 +260,8 @@ class GameApplication {
         if (sound && sound.init) {
             sound.init();
         }
+        initWaitEvents();
+        initShiftFeatures();
 
         // E4.M1: load scenario pack before census so patient order comes from pack
         if (scenario && scenario.init) {
@@ -567,6 +571,13 @@ class GameApplication {
         const actionHandlers = {
             perform: () => {
                 if (occupiedBlock()) return;
+                if (task?.metadata?.informational) return;
+                if (task?.metadata?.kind !== 'wait-event-resolution') {
+                    const weRes = maybeTriggerWaitEvent(task);
+                    if (weRes?.triggered) {
+                        return;
+                    }
+                }
                 if (isTourActive() && task?.metadata?.fromCriticalLabCallback) {
                     const statusEl = document.querySelector(GameConfig.selectors.statusMessage);
                     if (statusEl) {
@@ -1102,6 +1113,8 @@ class GameApplication {
 
         // Night-shift wrap: task windows compare relative to shift start
         setShiftAnchor(gameConfig.shiftStarts);
+        setShiftDurationMins(gameConfig.shiftDuration);
+        runShiftReadyHooks();
 
         if (pack?.title) {
             gameState.dispatch('APPEND_SHIFT_LOG', {

@@ -162,7 +162,9 @@ export const GameConfig = {
       NOT_YET: 'not-yet',
       ACTIVE: 'active',
       COMPLETED: 'completed',
-      OVERDUE: 'overdue'
+      OVERDUE: 'overdue',
+      HELD: 'held',
+      CLOSED: 'closed'
     },
     /**
      * Availability window phases inside [windowStart, expire] (E3.M3).
@@ -1677,6 +1679,54 @@ export const GameConfig = {
       // Escalate when patient reaches this status (or worse)
       escalateAtStatus: 'critical'
     }
+  },
+
+  // E14–E19: Shared shift-feature toggles & per-shift caps
+  shiftFeatures: {
+    enabled: true,
+    clinicalData: true,
+    progressUnlock: true,
+    firstTimeMiniGames: true,
+    waitEvents: true,
+    labPanels: true,
+    reviewLabs: true,
+    reviewProgressNotes: true,
+    bpRecall: true,
+    medHold: true,
+    accucheckBeforeSoluMedrol: true,
+    zosynQuiz: true,
+    duplexIvpb: true,
+    carpujectQuiz: true,
+    npoQuiz: true,
+    tubingDates: true,
+    ecgAxis: true,
+    feverManagement: true,
+    oralCareQ4h: true,
+    dutyTasks: true,
+    glucometerWaitEvents: true,
+    chaosEvents: true,
+    chargeNurse: true,
+    chartingFrequency: true,
+    separateScores: true,
+    gcsPainMiniGames: true,
+    codeBlueNextTwo: true,
+    icuTtm: true,
+    teleSbar: true,
+    subacuteReport: true,
+    erCases: true,
+    disposition: true,
+    specificCases: true
+  },
+
+  // E14.M3: Registered quiz mini games required on first appearance
+  firstTimeMiniGames: {},
+
+  // E14.M4: Random wait-event framework
+  waitEvents: {
+    enabled: true,
+    maxPerShift: 4,
+    cooldownMins: 30,
+    events: []
   },
 
   // Game states

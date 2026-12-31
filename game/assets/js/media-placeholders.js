@@ -378,7 +378,7 @@ function ensureCornerMediaToastWired(host) {
 
 /** Show critical-lab still in toast / status host when a lab call spawns. */
 export function showCriticalLabMedia(opts = {}) {
-    if (!isEnabled() || !cfg().mounts?.criticalLab) return;
+    if (typeof document === 'undefined' || !isEnabled() || !cfg().mounts?.criticalLab) return;
     const run = (catalog) => {
         const hostSel = cfg().criticalLabHost || '#shell-critical-lab-media';
         let host = document.querySelector(hostSel);

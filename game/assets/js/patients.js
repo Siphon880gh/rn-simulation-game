@@ -5,6 +5,9 @@ import taskSystem from './task-system.js';
 import SlotSystem from './slot-system.js';
 import { isPerformAllowed as isInPerformWindow } from './availability-windows.js';
 import { registerPatientIv } from './iv-system.js';
+import { normalizeVitals, recordPatientVitals } from './clinical-records.js';
+import { runPatientInitHooks } from './shift-features.js';
+import { isProgressUnlocked } from './availability-windows.js';
 import { loadPastHxPack, ensurePastHxTimeline } from './past-hx-timeline.js';
 import { inferMedSlotKind } from './media-placeholders.js';
 import { decorateSepsisScreenDice } from './challenges/skills/sepsis-recognition/challenge.js';
@@ -2657,9 +2660,12 @@ const PatientsModule = (() => {
                 : buildSoloRequestTasks(patientConfig.id, patientIndex);
             const shiftTasks = buildShiftAssessmentTasks(patientConfig.id, { noteAt: options.noteAt });
 
+            const normalizedVitals = normalizeVitals(patientConfig.vitals, html);
+
             // Create patient data model
             const patient = {
                 ...patientConfig,
+                vitals: normalizedVitals,
                 careReason,
                 tasks: skipPackTasks
                     ? [...shiftTasks]
@@ -2724,6 +2730,9 @@ const PatientsModule = (() => {
             if (panelHost) {
                 registerPatientIv(patient.id, panelHost);
             }
+
+            recordPatientVitals(patient.id, normalizedVitals, shiftStartHhmm(), 'initial');
+            runPatientInitHooks(patient, { html, options });
 
             console.log(`Patient ${patient.name} initialized with ${patient.tasks.length} tasks`);
             return patient;
@@ -2890,6 +2899,8 @@ const PatientsModule = (() => {
      */
     function isOpenTaskForTabBadge(task, now) {
         if (!task) return false;
+        if (task.metadata?.informational) return false;
+        if (task.metadata?.hideUntilUnlock && !isProgressUnlocked(task, now)) return false;
         if (task.status !== GameConfig.tasks.statuses.ACTIVE) return false;
         if (GameConfig.tasks.availability?.gatePerform === false) return true;
         return isInPerformWindow(task, now);

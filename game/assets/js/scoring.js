@@ -149,6 +149,8 @@ export function recordChallengeOutcome({ passed, reason, expected, given, prompt
 
 function scoreTaskTransition(taskId, prevStatus, nextStatus, task) {
     if (isTourActive()) return;
+    if (task?.metadata?.informational) return;
+    if (nextStatus === GameConfig.tasks.statuses.HELD || nextStatus === GameConfig.tasks.statuses.CLOSED) return;
     const key = `${taskId}:${prevStatus}->${nextStatus}`;
     if (scoredTaskEvents.has(key)) return;
     scoredTaskEvents.add(key);
@@ -181,6 +183,7 @@ function scoreMissedOpenTasks() {
     const tasks = gameState.getStateSlice('tasks');
     if (!tasks) return;
     tasks.forEach((task) => {
+        if (task.metadata?.informational) return;
         if (
             task.status === GameConfig.tasks.statuses.NOT_YET
             || task.status === GameConfig.tasks.statuses.ACTIVE

@@ -10,6 +10,9 @@
 import { GameConfig } from './game-config.js';
 import gameState from './game-state.js';
 import SlotSystem from './slot-system.js';
+import { isProgressUnlocked } from './availability-windows.js';
+import { taskHasPendingRequiredMiniGame } from './challenges/shared/first-time-mini-games.js';
+import { getActiveWaitBlocker } from './wait-events.js';
 
 let hintTimer = null;
 
@@ -323,6 +326,10 @@ export function formatAideLabel(aide, patientsMap) {
  */
 export function canAidePerformTask(aide, task, now = gameState.getStateSlice('currentTime')) {
     if (!aide || !task) return { ok: false, mode: null, reason: 'missing' };
+    if (task.metadata?.informational) return { ok: false, mode: null, reason: 'informational' };
+    if (!isProgressUnlocked(task, now)) return { ok: false, mode: null, reason: 'locked' };
+    if (taskHasPendingRequiredMiniGame(task)) return { ok: false, mode: null, reason: 'first-time-mini-game' };
+    if (getActiveWaitBlocker(task.id, now)) return { ok: false, mode: null, reason: 'wait-blocked' };
     if (!isAideAvailable(aide, now)) {
         return { ok: false, mode: null, reason: 'aide-unavailable' };
     }

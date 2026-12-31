@@ -53,10 +53,18 @@ function keysMatchTask(taskName, keys) {
         return true;
     }
     const tokens = nameTokens(taskName);
-    return tokens.some((t) => keys.includes(t) || keys.some((k) => k.startsWith(t) || t.startsWith(k)));
+    return tokens.some((t) => keys.includes(t) || (t.length >= 4 && keys.some((k) => k.startsWith(t) || (k.length >= 4 && t.startsWith(k)))));
 }
 
-export function resolveMedPair(taskName) {
+export function resolveMedPair(taskName, drugId = null) {
+    if (drugId) {
+        const normId = normalizeAnswer(String(drugId).replace(/-/g, ' '));
+        for (const pair of MED_PAIRS) {
+            if (pairGenericKeys(pair).includes(normId) || pairBrandKeys(pair).includes(normId)) {
+                return pair;
+            }
+        }
+    }
     const normalized = normalizeAnswer(taskName);
     if (!normalized) return null;
 
@@ -65,6 +73,54 @@ export function resolveMedPair(taskName) {
         if (keysMatchTask(taskName, keys)) return pair;
     }
     return null;
+}
+
+export function collectForbiddenTerms(pair, direction) {
+    if (!pair) return [];
+    if (direction === 'brandToGeneric') {
+        return [...new Set([pair.generic, ...(pair.aliases || [])].filter(Boolean))];
+    }
+    return [...new Set([...pairBrands(pair), ...(pair.brandAliases || [])].filter(Boolean))];
+}
+
+function escapeRegExp(str) {
+    return String(str).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+export function sanitizeMedTaskLabel(taskName, prompt) {
+    if (!prompt) return String(taskName || 'med');
+    const shown = String(prompt.shown || '').trim();
+    const forbidden = collectForbiddenTerms(prompt.pair, prompt.direction);
+    let cleaned = String(taskName || shown);
+    for (const term of forbidden) {
+        const re = new RegExp("\\(?\\b" + escapeRegExp(term) + "[®™]?\\b\\)?", "gi");
+        cleaned = cleaned.replace(re, '');
+    }
+    cleaned = cleaned
+        .replace(/\(\s*\)/g, '')
+        .replace(/\s*[-/]+\s*$/g, '')
+        .replace(/^\s*[-/]+\s*/g, '')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+    const check = validatePromptNoLeak(cleaned, prompt);
+    if (!cleaned || !check.ok) {
+        return shown || 'Medication';
+    }
+    return cleaned;
+}
+
+export function validatePromptNoLeak(renderedText, prompt) {
+    if (!prompt || !renderedText) return { ok: true, leakedTerms: [] };
+    const plain = String(renderedText).replace(/<[^>]+>/g, ' ').replace(/[®™]/g, '');
+    const forbidden = collectForbiddenTerms(prompt.pair, prompt.direction);
+    const leaked = [];
+    for (const term of forbidden) {
+        const cleanTerm = String(term).replace(/[®™]/g, '').trim();
+        if (!cleanTerm) continue;
+        const re = new RegExp(`(?:^|[^a-z0-9])${escapeRegExp(cleanTerm)}(?:$|[^a-z0-9])`, 'i');
+        if (re.test(plain)) leaked.push(term);
+    }
+    return { ok: leaked.length === 0, leakedTerms: leaked };
 }
 
 /**
@@ -118,7 +174,7 @@ export function buildBrandSataChoices(correctBrands, random) {
  * @param {{ direction?: 'brandToGeneric'|'genericToBrand', random?: () => number }} [opts]
  */
 export function buildMedIdentityPrompt(task, opts = {}) {
-    const pair = resolveMedPair(task?.name);
+    const pair = resolveMedPair(task?.name, task?.metadata?.drugId);
     if (!pair) return null;
 
     const brands = pairBrands(pair);
@@ -295,7 +351,7 @@ export function renderMedIdentityHtml(prompt, taskName) {
           Complete this challenge to perform the task.
         </p>
         <p class="text-sm text-gray-800">
-          Medication task: <strong>${escapeHtml(taskName || 'med')}</strong>
+          Medication task: <strong>${escapeHtml(sanitizeMedTaskLabel(taskName, prompt))}</strong>
         </p>
         <p class="text-sm text-gray-800">
           What ${prompt?.mode === 'sata' ? 'are' : 'is'} the <strong>${escapeHtml(prompt?.promptLabel || 'name')}</strong> for

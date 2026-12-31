@@ -111,6 +111,17 @@ import { applySituationStill, clearSituationStill } from '../scene-backdrop.js';
 import { revealChallengeAfterMedia } from '../media-placeholders.js';
 import { recordChallengeOutcome, recordCheatUsed } from '../scoring.js';
 import { applyIvChallengeResult, applyIvReplaceResult, syncIvTaskMetadata } from '../iv-system.js';
+import {
+    buildQuizSequenceForTask,
+    gradeSequenceStep,
+    renderSequenceStepHtml,
+    wireSequenceStepHandlers
+} from './skills/clinical-sequence/challenge.js';
+import {
+    resolveFirstTimeMiniGameForTask,
+    isFirstTimeRequired,
+    markFirstTimeCompleted
+} from './shared/first-time-mini-games.js';
 
 const CHALLENGE = GameConfig.timer.pauseSources.CHALLENGE;
 
@@ -122,7 +133,8 @@ function challengeModalFooter({
     showCheat = true,
     showRandom = false,
     randomHandler = 'codeBlueRandom',
-    randomLabel = 'Random'
+    randomLabel = 'Random',
+    showCancel = true
 } = {}) {
     const randomBtn = showRandom
         ? `<button type="button" class="px-4 py-2 rounded-lg font-medium bg-violet-500 text-white hover:bg-violet-600 mr-2"
@@ -140,8 +152,8 @@ function challengeModalFooter({
       ${cheatBtn}
       ${randomBtn}
       ${submitBtn}
-      <button type="button" class="px-4 py-2 rounded-lg font-medium bg-gray-500 text-white hover:bg-gray-600"
-        onclick="window.challengeGateCancel && window.challengeGateCancel()">Cancel</button>
+      ${showCancel ? `<button type="button" class="px-4 py-2 rounded-lg font-medium bg-gray-500 text-white hover:bg-gray-600"
+        onclick="window.challengeGateCancel && window.challengeGateCancel()">Cancel</button>` : ''}
     `;
 }
 
@@ -204,8 +216,11 @@ function endSession(result) {
     }
     clearChallengeLevelWire();
     clearSituationStill();
+    if (typeof session?.cleanupSeq === 'function') {
+        session.cleanupSeq();
+    }
     gameState.dispatch('SET_PAUSE', { paused: false, source: CHALLENGE });
-    ModalModule.closeModal();
+    ModalModule.closeModal({ force: true });
     if (session?.resolve) {
         session.resolve(result);
     }
@@ -1058,7 +1073,13 @@ function cheatSafetyHighlight() {
 export function cheatChallenge() {
     if (!activeSession || activeSession.closing) return;
 
+    activeSession.cheated = true;
     recordCheatUsed();
+    if (activeSession.seqWire?.applyCheat) {
+        activeSession.seqWire.applyCheat();
+        setChallengeFeedback('Cheat filled/highlighted the answer — press Submit when ready.', { ok: true });
+        return;
+    }
 
     if (activeSession.ivPrompt) {
         applyIvCheat(activeSession.ivPrompt);
@@ -1199,9 +1220,129 @@ export function submitChallengeAnswer() {
  * Open challenge modal; freezes shift clock via pause source `challenge`.
  * @returns {Promise<{passed:boolean, reason:string, expected?:string}>}
  */
-export function runChallengeGate(task) {
+function runClinicalSequenceModal(task, steps, opts = {}) {
+    return new Promise((resolve) => {
+        const requiredFirstTime = Boolean(opts.requiredFirstTime);
+        const firstTimeId = opts.firstTimeId || null;
+        let idx = 0;
+        let stepWire = null;
+
+        const finishSeq = (passed, reason) => {
+            if (stepWire?.cleanup) stepWire.cleanup();
+            stepWire = null;
+            const cheated = Boolean(activeSession?.cheated);
+            if (passed && firstTimeId) {
+                markFirstTimeCompleted(firstTimeId, { cheated });
+            }
+            activeSession = null;
+            gameState.dispatch('SET_PAUSE', { paused: false, source: CHALLENGE });
+            ModalModule.closeModal({ force: true });
+            resolve({ passed, reason, cheated, firstTimeId });
+        };
+
+        const mountStep = () => {
+            if (stepWire?.cleanup) stepWire.cleanup();
+            const step = steps[idx];
+            const isChoice = String(step.type || 'choice').toLowerCase() === 'choice';
+            activeSession = {
+                resolve: (res) => resolve(res),
+                taskId: task?.id || null,
+                taskName: task?.name || null,
+                requiredFirstTime,
+                firstTimeId,
+                cheated: activeSession?.cheated || false,
+                seqStep: step,
+                seqWire: null,
+                cleanupSeq: () => { if (stepWire?.cleanup) stepWire.cleanup(); }
+            };
+            gameState.dispatch('SET_PAUSE', { paused: true, source: CHALLENGE });
+            ModalModule.openModal({
+                title: step.title || task?.name || 'Clinical check',
+                content: renderSequenceStepHtml(step, idx, steps.length, task?.name),
+                footer: challengeModalFooter({
+                    submitLabel: idx === steps.length - 1 ? 'Submit' : 'Next',
+                    submitHandler: 'clinicalSeqSubmit',
+                    showSubmit: !isChoice,
+                    showCheat: true,
+                    showCancel: !requiredFirstTime
+                }),
+                overlay: true,
+                persistent: requiredFirstTime
+            });
+
+            const evaluate = (val) => {
+                const res = gradeSequenceStep(step, val);
+                recordChallengeOutcome({
+                    passed: res.passed,
+                    reason: res.passed ? 'clinical-seq-pass' : 'clinical-seq-fail',
+                    expected: res.expected,
+                    given: Array.isArray(val) ? val.join(', ') : String(val ?? ''),
+                    prompt: step.prompt,
+                    challenge: step.title || task?.name || 'Clinical sequence'
+                });
+                if (!res.passed) {
+                    setChallengeFeedback(
+                        res.rationale
+                            ? `Incorrect — ${res.rationale} Try again.`
+                            : 'Incorrect — review and try again.'
+                    );
+                    return;
+                }
+                if (typeof step.onPass === 'function') {
+                    try { step.onPass({ task, answer: val }); } catch { /* ignore */ }
+                }
+                setChallengeFeedback(res.rationale ? `Correct! ${res.rationale}` : 'Correct!', { ok: true });
+                idx += 1;
+                if (idx >= steps.length) {
+                    setTimeout(() => finishSeq(true, 'clinical-sequence'), 280);
+                } else {
+                    setTimeout(mountStep, 280);
+                }
+            };
+
+            setTimeout(() => {
+                stepWire = wireSequenceStepHandlers(step, {
+                    onSubmit: (choiceVal) => evaluate(choiceVal),
+                    onWrongHotspot: () => {
+                        setChallengeFeedback('Not the inner seal — click the two spots along the inner seal.');
+                    }
+                });
+                if (activeSession) activeSession.seqWire = stepWire;
+                if (typeof window !== 'undefined') {
+                    window.clinicalSeqSubmit = () => {
+                        if (!stepWire) return;
+                        evaluate(stepWire.readAnswer());
+                    };
+                }
+            }, 0);
+        };
+
+        mountStep();
+    });
+}
+
+export async function runChallengeGate(task) {
     if (activeSession) {
-        return Promise.resolve({ passed: false, reason: 'busy' });
+        return { passed: false, reason: 'busy' };
+    }
+    const ftEntry = resolveFirstTimeMiniGameForTask(task);
+    const requiredFirstTime = ftEntry ? isFirstTimeRequired(ftEntry.id, ftEntry) : false;
+    const seqSteps = buildQuizSequenceForTask(task);
+    const isStandaloneSeq = String(task?.metadata?.challenge || '').toLowerCase() === 'clinical-sequence';
+
+    if (seqSteps.length > 0) {
+        const seqRes = await runClinicalSequenceModal(task, seqSteps, {
+            requiredFirstTime: isStandaloneSeq ? requiredFirstTime : false,
+            firstTimeId: isStandaloneSeq ? ftEntry?.id : null
+        });
+        if (!seqRes?.passed) return seqRes;
+        if (isStandaloneSeq) {
+            if (ftEntry?.completion === 'task' && task?.id) {
+                gameState.dispatch('COMPLETE_TASK', { taskId: task.id });
+                return { ...seqRes, completedDirectly: true };
+            }
+            return seqRes;
+        }
     }
 
     return new Promise((resolve) => {
@@ -1589,6 +1730,10 @@ export function runChallengeGate(task) {
 export function cancelChallengeGate() {
     if (!activeSession) {
         ModalModule.closeModal();
+        return;
+    }
+    if (activeSession.requiredFirstTime) {
+        setChallengeFeedback('First-time mini game: complete this challenge to continue.');
         return;
     }
     if (activeSession.codeBluePatientId) {

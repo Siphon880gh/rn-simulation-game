@@ -60,6 +60,16 @@ export function normalizePack(raw, sourceUrl) {
             : null,
         /** Authored day|night; inferred from shiftStart when omitted (default night). */
         shiftKind: resolvePackShiftKind(raw),
+        clinicalFeatures: raw.clinicalFeatures && typeof raw.clinicalFeatures === 'object' ? raw.clinicalFeatures : null,
+        clinicalCases: Array.isArray(raw.clinicalCases) ? raw.clinicalCases : null,
+        subacuteReport: raw.subacuteReport && typeof raw.subacuteReport === 'object' ? raw.subacuteReport : null,
+        teleSbar: raw.teleSbar && typeof raw.teleSbar === 'object' ? raw.teleSbar : null,
+        erCases: raw.erCases && typeof raw.erCases === 'object' ? raw.erCases : null,
+        procedures: Array.isArray(raw.procedures) ? raw.procedures : null,
+        tubingPolicy: typeof raw.tubingPolicy === 'string' ? raw.tubingPolicy : null,
+        oralCare: raw.oralCare && typeof raw.oralCare === 'object' ? raw.oralCare : null,
+        dutyTasks: raw.dutyTasks && typeof raw.dutyTasks === 'object' ? raw.dutyTasks : null,
+        dispositionOrders: Array.isArray(raw.dispositionOrders) ? raw.dispositionOrders : null,
         sourceUrl
     };
 }
