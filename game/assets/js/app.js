@@ -64,6 +64,11 @@ import { initChartingTracker } from './charting-tracker.js';
 import { initGcsChallenge } from './challenges/skills/gcs/challenge.js';
 import { initPainControlChallenge } from './challenges/skills/pain-control/challenge.js';
 import { initTtmChallenge } from './challenges/skills/ttm/challenge.js';
+import { initTeleHandoff } from './tele-handoff.js';
+import { initSubacuteReport } from './subacute-report.js';
+import { initErCases } from './er-cases.js';
+import { initDispositionSystem } from './disposition-system.js';
+import { initClinicalCases } from './clinical-cases.js';
 import {
     isAccucheckTask,
     applyFingerStickResult,
@@ -288,6 +293,11 @@ class GameApplication {
         initGcsChallenge();
         initPainControlChallenge();
         initTtmChallenge();
+        initTeleHandoff();
+        initSubacuteReport();
+        initErCases();
+        initDispositionSystem();
+        initClinicalCases();
 
         // E4.M1: load scenario pack before census so patient order comes from pack
         if (scenario && scenario.init) {
