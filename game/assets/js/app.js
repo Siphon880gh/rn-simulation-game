@@ -57,6 +57,10 @@ import { initReviewProgressNotes } from './challenges/skills/skill-mcq/banks/rev
 import { initBpRecall } from './bp-recall.js';
 import { initMedicationSafety, canHoldTask, holdMedicationTask, unholdMedicationTask, getHoldParametersForTask } from './medication-safety.js';
 import { initNpoProcedures } from './npo-procedures.js';
+import { initOralCareAndGlucometer } from './oral-care.js';
+import { initDutyTasks } from './duty-tasks.js';
+import { initChaosEvents } from './chaos-events.js';
+import { initChartingTracker } from './charting-tracker.js';
 import {
     isAccucheckTask,
     applyFingerStickResult,
@@ -274,6 +278,10 @@ class GameApplication {
         initBpRecall();
         initMedicationSafety();
         initNpoProcedures();
+        initOralCareAndGlucometer();
+        initDutyTasks();
+        initChaosEvents();
+        initChartingTracker();
 
         // E4.M1: load scenario pack before census so patient order comes from pack
         if (scenario && scenario.init) {

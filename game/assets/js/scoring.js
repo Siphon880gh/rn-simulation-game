@@ -3,6 +3,7 @@
  * Practice framing only — not a competency assessment.
  */
 import { GameConfig } from './game-config.js';
+import { computeDualSafetyScores } from './charting-tracker.js';
 import gameState from './game-state.js';
 import { isTourActive } from './tour-mode.js';
 
@@ -30,7 +31,12 @@ function emptyScore() {
 }
 
 export function getScore() {
-    return gameState.getStateSlice('score') || emptyScore();
+    const base = gameState.getStateSlice('score') || emptyScore();
+    const dual = computeDualSafetyScores(
+        gameState.getStateSlice('tasks'),
+        gameState.getStateSlice('clinical')
+    );
+    return { ...base, patientSafety: dual.patientSafety, jobSafety: dual.jobSafety, dualSafety: dual };
 }
 
 export function recordCheatUsed() {
