@@ -3,9 +3,9 @@
  */
 import gameState from './game-state.js';
 import taskSystem from './task-system.js';
-import { addMinutesToMilitaryTime } from './time-utils.js';
+import { addMinutesToHhmm as addMinutesToMilitaryTime } from './availability-windows.js';
 import { registerPatientInitHook, createIdempotentTask } from './shift-features.js';
-import { registerWaitEvent } from './wait-events.js';
+import { registerWaitEventDef } from './wait-events.js';
 
 let initialized = false;
 
@@ -63,25 +63,25 @@ export function seedOralCareTasksForPatient(patient) {
  * E17.M3: Glucometer random wait events.
  */
 export function registerGlucometerWaitEvents() {
-  registerWaitEvent({
+  registerWaitEventDef({
     id: 'glucometer-looking',
     label: 'Looking for glucometers',
-    extraMins: 10,
+    durationMins: 10,
     chance: 0.25,
     mode: 'either',
     toastMessage: 'Delay (+10 min): Looking for an available glucometer on the unit.',
     taskTitle: 'Looking for glucometers',
-    matches: (task) => /accucheck|bloods*glucose|glucometer/i.test(String(task?.name || ''))
+    match: (task) => /accucheck|bloods*glucose|glucometer/i.test(String(task?.name || ''))
   });
-  registerWaitEvent({
+  registerWaitEventDef({
     id: 'glucometer-qa-due',
     label: 'QA due glucometers',
-    extraMins: 5,
+    durationMins: 5,
     chance: 0.2,
     mode: 'either',
     toastMessage: 'Delay (+5 min): Glucometer QC/QA control test is due before scanning.',
     taskTitle: 'QA due glucometers',
-    matches: (task) => /accucheck|bloods*glucose|glucometer/i.test(String(task?.name || ''))
+    match: (task) => /accucheck|bloods*glucose|glucometer/i.test(String(task?.name || ''))
   });
 }
 

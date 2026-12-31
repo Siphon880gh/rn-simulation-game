@@ -3,9 +3,9 @@
  * screaming patient, unresponsive doctors with escalation, abnormal daily weights).
  */
 import gameState from './game-state.js';
-import { addMinutesToMilitaryTime } from './time-utils.js';
+import { addMinutesToHhmm as addMinutesToMilitaryTime } from './availability-windows.js';
 import { registerShiftReadyHook, registerTimeHook, createIdempotentTask } from './shift-features.js';
-import { registerClinicalQuizRule } from './challenges/skills/clinical-sequence/challenge.js';
+import { registerClinicalQuizRule } from './challenges/skills/clinical-sequence/config.js';
 import { getClinicalState, patchClinicalState } from './clinical-records.js';
 import { showShellToast } from './critical-labs.js';
 

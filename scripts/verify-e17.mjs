@@ -12,7 +12,7 @@ import { setShiftAnchor } from '../game/assets/js/availability-windows.js';
 import { recordMedError } from '../game/assets/js/clinical-records.js';
 import { seedOralCareTasksForPatient, RT_ORAL_CARE_NOTE, registerGlucometerWaitEvents } from '../game/assets/js/oral-care.js';
 import { seedHiddenDutiesForShift, revealHiddenDutiesWithCheat, checkMissedHiddenDuties } from '../game/assets/js/duty-tasks.js';
-import { listRegisteredWaitEvents, rollWaitEventForTask } from '../game/assets/js/wait-events.js';
+import { maybeTriggerWaitEvent } from '../game/assets/js/wait-events.js';
 import { CHAOS_EVENT_TYPES, triggerChaosEvent } from '../game/assets/js/chaos-events.js';
 import { getChartingFrequencyHours, seedChartingTasks, getOutstandingChartingTasks } from '../game/assets/js/charting-tracker.js';
 import { getScore, resetScoring } from '../game/assets/js/scoring.js';
@@ -21,7 +21,7 @@ const failures = [];
 const assert = (cond, msg) => { if (!cond) failures.push(msg); };
 
 gameState.dispatch('INITIALIZE_GAME', { startTime: 1900, shiftKind: 'night' });
-gameState.dispatch('SET_SCENARIO_PACK', { scenarioPack: { id: 'icu-test', department: 'icu' } });
+gameState.dispatch('SET_SCENARIO_PACK', { pack: { id: 'icu-test', department: 'icu' } });
 resetScoring();
 setShiftAnchor(1900);
 
@@ -48,11 +48,9 @@ assert(missedAgain === 0, 'Missed hidden duty penalized only once');
 
 // E17.M3: Glucometer wait events
 registerGlucometerWaitEvents();
-const we = listRegisteredWaitEvents();
-assert(we.some((e) => e.id === 'glucometer-looking' && e.extraMins === 10), 'Looking for glucometers (10m) registered');
-assert(we.some((e) => e.id === 'glucometer-qa-due' && e.extraMins === 5), 'QA due glucometers (5m) registered');
-const rolled = rollWaitEventForTask({ id: 'ac-1', name: 'Accucheck', type: 'assessment' }, () => 0.01);
-assert(Boolean(rolled && rolled.event), 'Glucometer wait event triggers on Accucheck task');
+const acTask = taskSystem.createTask({ id: 'ac-1', name: 'Accucheck', type: 'assessment', patientId: 'p1', scheduled: 1900, expire: 2000, durationMins: 3, status: 'active' });
+const rolled = maybeTriggerWaitEvent(acTask, { random: () => 0.01, now: 1910 });
+assert(Boolean(rolled && rolled.triggered && /glucometer/i.test(rolled.blocker?.label || rolled.event?.label || rolled.blocker?.title || rolled.blocker?.eventId || '')), 'Glucometer wait event triggers on Accucheck task');
 
 // E17.M4: Chaos events
 assert(CHAOS_EVENT_TYPES.length === 6, 'All 6 chaos event types defined');

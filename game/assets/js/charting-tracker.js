@@ -3,7 +3,7 @@
  * outstanding charting tracker in right rail, and separate patientSafety vs jobSafety scoring helpers.
  */
 import gameState from './game-state.js';
-import { addMinutesToMilitaryTime } from './time-utils.js';
+import { addMinutesToHhmm as addMinutesToMilitaryTime } from './availability-windows.js';
 import { registerShiftReadyHook, registerTimeHook, createIdempotentTask } from './shift-features.js';
 import { getClinicalState, patchClinicalState } from './clinical-records.js';
 import { showShellToast } from './critical-labs.js';

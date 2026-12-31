@@ -5,10 +5,10 @@
  */
 import gameState from './game-state.js';
 import taskSystem from './task-system.js';
-import { addMinutesToMilitaryTime, calculateTimeDifference } from './time-utils.js';
+import { addMinutesToHhmm as addMinutesToMilitaryTime, minutesFromShiftAnchor } from './availability-windows.js';
 import { registerShiftReadyHook, registerTimeHook, createIdempotentTask } from './shift-features.js';
-import { registerClinicalQuizRule } from './challenges/skills/clinical-sequence/challenge.js';
-import { recordCheatUsed } from './cheats.js';
+import { registerClinicalQuizRule } from './challenges/skills/clinical-sequence/config.js';
+import { recordCheatUsed } from './scoring.js';
 import { getClinicalState, patchClinicalState } from './clinical-records.js';
 import { showShellToast } from './critical-labs.js';
 
@@ -164,7 +164,7 @@ export function checkMissedHiddenDuties(currentTime) {
     if (d.penalized) return d;
     const t = tasks?.get(d.taskId);
     if (!t || t.status === 'completed' || t.status === 'closed') return d;
-    const past = calculateTimeDifference(d.expire, currentTime);
+    const past = minutesFromShiftAnchor(currentTime) - minutesFromShiftAnchor(d.expire);
     if (past > 0 && past < 720) {
       newlyMissed += 1;
       return { ...d, penalized: true };
