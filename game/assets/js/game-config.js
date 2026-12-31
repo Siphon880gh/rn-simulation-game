@@ -961,6 +961,26 @@ export const GameConfig = {
   },
 
   /**
+   * ER arrivals. Floor units stop new admits once the assignment count is met.
+   * The ED keeps that starting board, then ambulance calls and walk-ins continue.
+   * catalogUrl is relative to game/index.html.
+   */
+  edArrivals: {
+    catalogUrl: 'events/ed-arrivals.json',
+    firstArrivalPct: 0.08,
+    lastArrivalPct: 0.90,
+    ambulanceWarnMins: { min: 8, max: 15 },
+    areas: {
+      pod: { perShift: 5, ambulanceWeight: 0.5 },
+      triage: { perShift: 5, ambulanceWeight: 0.4 },
+      resus: { perShift: 3, ambulanceWeight: 0.75 },
+      fasttrack: { perShift: 5, ambulanceWeight: 0.25 },
+      psych: { perShift: 4, ambulanceWeight: 0.5 },
+      peds: { perShift: 4, ambulanceWeight: 0.45 }
+    }
+  },
+
+  /**
    * Dev / QA test mode — brand Test control opens a spawn-incident modal.
    * On/off is loaded from `configUrl` JSON (`testIncidents: true|false`). No URL query.
    * `testGameOver: true` in the same JSON enables secret `?game-over=<preset>`

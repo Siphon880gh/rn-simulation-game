@@ -32,6 +32,7 @@ import GameOverTestModule from './game-over-test.js';
 import SoundModule from './sound.js';
 import NurseAlertsModule from './nurse-alerts.js';
 import AdmissionSystemModule from './admission-system.js';
+import EdArrivalsModule from './ed-arrivals.js';
 import RightMenuModule from './right-menu.js';
 import DelegationModule, {
     findAvailableAideForPatient,
@@ -86,6 +87,7 @@ const AppConfig = {
         sound: SoundModule,
         nurseAlerts: NurseAlertsModule,
         admission: AdmissionSystemModule,
+        edArrivals: EdArrivalsModule,
         rightMenu: RightMenuModule,
         delegation: DelegationModule,
         skillFocus: SkillFocusModule,
@@ -1150,6 +1152,14 @@ class GameApplication {
         const admission = this.modules.get('admission');
         if (admission && admission.init) {
             admission.init({
+                patients: this.modules.get('patients'),
+                shiftConfig: gameConfig
+            });
+        }
+
+        const edArrivals = this.modules.get('edArrivals');
+        if (edArrivals && edArrivals.init) {
+            edArrivals.init({
                 patients: this.modules.get('patients'),
                 shiftConfig: gameConfig
             });

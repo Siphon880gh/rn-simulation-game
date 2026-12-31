@@ -28,7 +28,7 @@ Landing tiles (`index.html`) open a pack dice for medsurg-5 / tele-4 / icu-2 / e
 | Telemetry | `tele` | `tele` | 4 | Rhythm alarms; cardiac-leaning diagnoses |
 | Med-Surg | `medsurg` | `medsurg` | 5 | Floor meds + assessments; last id often admit-hold |
 | ICU | `icu` | `icu` | 2 | Use `patientOverrides` acuity; denser emergencies |
-| Emergency | `ed` | `ed` | 4 | Pod assignment; last id is the arrival held for lighter census modes. Delegation label is ED tech |
+| Emergency | `ed` | `ed` | 4 | Starting count stays on the board. Ambulance calls and walk-ins continue after that. Delegation label is ED tech |
 | Subacute | `subacute` | `subacute` | 5 | Skilled / rehab. Last id is the skilled admission. Floor CNAs |
 
 ## Shift timing

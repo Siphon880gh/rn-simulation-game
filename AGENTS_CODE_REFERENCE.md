@@ -109,6 +109,7 @@ rngame/
 │   │   │                              # thin re-exports → challenges/ (deprecated import paths)
 │   │   ├── alteplase-system.js        # PICC alteplase/Cathflo: dice → clot incident → MD callback → dwell/aspirate
 │   │   ├── admission-system.js        # E9 open-to-admit schedule + checklist / MD callback
+│   │   ├── ed-arrivals.js             # ER only: ambulance calls + walk-ins after the starting count
 │   │   ├── task-class-interactions.js # E3.M4 batch/context-switch duration
 │   │   ├── scene-backdrop.js          # E7.M1 unit theme + situation still hooks
 │   │   ├── availability-windows.js    # E3.M3 window phases + Perform gate
@@ -131,6 +132,7 @@ rngame/
 │   ├── assets/media/                  # final stills/clips (dept-*.webp when replaced)
 │   └── events/
 │       ├── scenarios/*.json           # night + day packs + how-to-play.json (census, scene, incidentPackUrl)
+│       ├── ed-arrivals.json           # ER arrival templates (ambulance + walk-in), not the floor admit hold
 │       ├── scenarios/unit-pack-catalog.json # selectable unit tiles for the landing dice
 │       ├── incidents/*.json           # E7.M2 chaos templates + events (merged into pack)
 │       └── patients/*.html            # six census packs (+ optional *-past-hx.json)
@@ -154,10 +156,10 @@ Line counts are approximate totals to help decide whether to load a whole file.
 
 1. **Boot** — Landing unit tiles open census, then the pack dice (`landing-pack-dice.js`); Start or the 2s countdown sets `?scenario=`. `app.js` constructs `GameApplication` and runs `initialize()` on DOM ready. A game URL with no `scenario` redirects to the landing page. Skill library and Six-patient night skip the dice.
 2. **Scenario pack** — `ScenarioPackModule.init()` loads JSON (`?scenario=` or default), merges an explicit `incidentPackUrl`. The med-surg chaos default applies only when the pack omits that field and the department is med-surg or unset; explicit `null` and other units do not inherit it. Stores `scenarioPack`, applies landing `?shift=` via `shift-kind.js`. Patient HTML stays night-authored; `patientChartOffsetMins` moves those times onto the shift being played. Paints pack title/objectives (shell `#shell-disclaimers` stays collapsed default copy). `scene-backdrop` applies unit theme.
-3. **Patients** — `PatientsModule.init()` loads census from pack `patients[]` (fallback: all configs). With `?census=minus1|openAdmit`, holds last pack patient (`admitHold`) and boots N−1. Parses `[data-task-type]`, registers into state/DOM.
+3. **Patients** — `PatientsModule.init()` loads census from pack `patients[]` (fallback: all configs). With `?census=minus1|openAdmit`, holds last pack patient (`admitHold`) and boots N−1. ED packs skip that hold and keep the starting assignment. Parses `[data-task-type]`, registers into state/DOM.
 4. **Subscriptions** — `currentTime` → `taskSystem.processTasks()`; also patients refresh DOM status classes.
-5. **Start** — URL params (or pack `shiftStart`) → `INITIALIZE_GAME` → pack log line → `admission.init` (schedules open-to-admit HHMM) → `GameTimerModule.start(...)`.
-6. **Tick** — timer interval (scaled by speed factor) updates `#clock`, `UPDATE_TIME`, reveals scheduled tasks at 15-min poll marks (CSS + `data-status="active"`). `event-drip` fires pack events (patient-bound injects defer while target is open-admit held; `minus1` held targets are dropped); `doctor-orders` spawns a per-hour check (5 min; complete injects pack + carryover + ≤1 sudden procedure); `admission-system` may spawn held patient + checklist; overdue work bumps `clinicalStatus` / `acuityScore` and may open Code Blue via `codeBlueHook` subscribe.
+5. **Start** — URL params (or pack `shiftStart`) → `INITIALIZE_GAME` → pack log line → `admission.init` (schedules open-to-admit HHMM) → `ed-arrivals.init` on ED packs (ambulance calls + walk-ins past the starting count) → `GameTimerModule.start(...)`.
+6. **Tick** — timer interval (scaled by speed factor) updates `#clock`, `UPDATE_TIME`, reveals scheduled tasks at 15-min poll marks (CSS + `data-status="active"`). `event-drip` fires pack events (patient-bound injects defer while target is open-admit held; `minus1` held targets are dropped); `doctor-orders` spawns a per-hour check (5 min; complete injects pack + carryover + ≤1 sudden procedure); `admission-system` may spawn one held floor patient + checklist; on ED, `ed-arrivals` warns for an ambulance then registers that patient, and registers walk-ins with no warning; overdue work bumps `clinicalStatus` / `acuityScore` and may open Code Blue via `codeBlueHook` subscribe.
 7. **Interact** — contextMenu Perform → `challenge-gate` (pause `challenge`; med quiz / IVPB hang sequence / bed-prep gather / admission quizzes / safety; bed-prep + admission steps must win to `completeTask`) → pass → slot (most types) or complete (bed-prep / admission). Find-nurse + admitting call/callback follow critical-lab-style recall.
 8. **End** — timer seconds exhausted → `GAME_OVER` → finalize score → short **Won/Lost** performance meter (Off pace / Getting by / Steady charge / Sharp shift; average-or-below = lost) with score + too-late / cheated counts → **Play again** reloads the same URL, **New shift** returns to the landing page, optional **Show debrief** (by-patient notes + challenge fails + ethics framing) + dimmed shell.
 9. **How to play** — blue launch button or Documentation → How to play. `how-to-play.js` saves the live shift, swaps in `events/scenarios/how-to-play.json` (Sam Ellis / `tour-sam.html`), and steps a draggable popover (undo icon + “Reset position” after a drag). `tour-mode.js` makes scoring, drip, and shift-end no-ops while the tour is active. Skip or finish restores the saved shift. Opening that scenario directly has nothing to restore.

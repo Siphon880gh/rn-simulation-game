@@ -2154,7 +2154,7 @@ const PatientsModule = (() => {
     }
 
     /** One visit note. The ED does not run an inpatient shift assessment plus a second chart. */
-    function buildEdNoteTask(patientId, pack) {
+    function buildEdNoteTask(patientId, pack, noteAt) {
         const cfg = GameConfig.shiftAssessment || {};
         const area = String(pack?.area || '').toLowerCase();
         const specs = {
@@ -2166,12 +2166,13 @@ const PatientsModule = (() => {
             pod: ['Focused ED note', 5]
         };
         const [name, durationMins] = specs[area] || ['Focused ED note', 5];
+        const scheduled = noteAt != null && noteAt !== '' ? Number(noteAt) : shiftStartHhmm();
         return {
             id: `${patientId}-ed-note`,
             name,
             type: 'assessment',
             taskClass: GameConfig.tasks.classes.URGENT,
-            scheduled: shiftStartHhmm(),
+            scheduled,
             expire: `+${Number(cfg.assessWithinMins) || 300}`,
             durationMins,
             status: GameConfig.tasks.statuses.NOT_YET,
@@ -2199,10 +2200,10 @@ const PatientsModule = (() => {
     }
 
     /** Bedside shift assessment + chart assessment (both expire 5h from shift start). */
-    function buildShiftAssessmentTasks(patientId) {
+    function buildShiftAssessmentTasks(patientId, opts = {}) {
         const cfg = GameConfig.shiftAssessment || {};
         const pack = gameState.getStateSlice('scenarioPack');
-        if (isEmergencyPack(pack)) return [buildEdNoteTask(patientId, pack)];
+        if (isEmergencyPack(pack)) return [buildEdNoteTask(patientId, pack, opts.noteAt)];
         const shiftStart = shiftStartHhmm();
         const assessId = `${patientId}-shift-assessment`;
         const chartId = `${patientId}-chart-assessment`;
@@ -2604,13 +2605,18 @@ const PatientsModule = (() => {
     // options.admissionPhase — 'admitting' | 'admitted' | null
     const initializePatient = async (patientConfig, options = {}) => {
         try {
-            // Load patient HTML template
-            const response = await fetch(patientConfig.htmlFile);
-            let html = await response.text();
-            const packForTimes = gameState.getStateSlice('scenarioPack');
-            const timeOffset = patientChartOffsetMins(packForTimes);
-            if (timeOffset) {
-                html = convertPatientHtmlTimes(html, timeOffset);
+            let html = typeof options.html === 'string' ? options.html : '';
+            if (!html) {
+                if (!patientConfig.htmlFile) {
+                    throw new Error(`No chart for patient ${patientConfig.id}`);
+                }
+                const response = await fetch(patientConfig.htmlFile);
+                html = await response.text();
+                const packForTimes = gameState.getStateSlice('scenarioPack');
+                const timeOffset = patientChartOffsetMins(packForTimes);
+                if (timeOffset) {
+                    html = convertPatientHtmlTimes(html, timeOffset);
+                }
             }
             
             let pastHxPack = { displayName: patientConfig.name, pastHx: [] };
@@ -2628,10 +2634,11 @@ const PatientsModule = (() => {
             // Pack may raise starting acuity (e.g. ICU assignment)
             const pack = gameState.getStateSlice('scenarioPack');
             const overrides = pack?.patientOverrides?.[patientConfig.id] || {};
-            const clinicalStatus = overrides.clinicalStatus || 'stable';
-            const acuityScore = Number.isFinite(Number(overrides.acuityScore))
-                ? Number(overrides.acuityScore)
-                : 0;
+            const clinicalStatus = options.clinicalStatus || overrides.clinicalStatus || 'stable';
+            const acuityFromOptions = Number(options.acuityScore);
+            const acuityScore = Number.isFinite(acuityFromOptions)
+                ? acuityFromOptions
+                : (Number.isFinite(Number(overrides.acuityScore)) ? Number(overrides.acuityScore) : 0);
 
             const skipPackTasks = Boolean(options.skipPackTasks);
             const packTasks = extractTasksFromHTML(html, patientConfig.id)
@@ -2648,7 +2655,7 @@ const PatientsModule = (() => {
             const soloTasks = skipSolo
                 ? []
                 : buildSoloRequestTasks(patientConfig.id, patientIndex);
-            const shiftTasks = buildShiftAssessmentTasks(patientConfig.id);
+            const shiftTasks = buildShiftAssessmentTasks(patientConfig.id, { noteAt: options.noteAt });
 
             // Create patient data model
             const patient = {
@@ -2661,10 +2668,12 @@ const PatientsModule = (() => {
                 pastHxPack,
                 status: 'active',
                 clinicalStatus,
-                clinicalStatusReason: overrides.clinicalStatusReason
+                clinicalStatusReason: options.clinicalStatusReason
+                    || overrides.clinicalStatusReason
                     || (options.admissionPhase === 'admitting' ? 'New admission' : null),
                 acuityScore,
                 admissionPhase: options.admissionPhase || null,
+                arrivalChannel: options.arrivalChannel || patientConfig.arrivalChannel || null,
                 loadedAt: new Date().toISOString()
             };
 
@@ -2994,13 +3003,21 @@ const PatientsModule = (() => {
             btn.dataset.patientId = patient.id;
             if (patient.admissionPhase === 'admitting') {
                 btn.classList.add('is-admitting');
+            } else if (patient.arrivalChannel === 'ambulance') {
+                btn.classList.add('is-ems');
+            } else if (patient.arrivalChannel === 'walkin') {
+                btn.classList.add('is-walkin');
             }
             const room = (patient.room || '').replace(/^Room\s+/i, '');
             const abbrev = abbreviatePatientName(patient.name, patient.room || room);
             const openCount = countOpenTasksForPatient(patient.id, now);
             const admitBadge = patient.admissionPhase === 'admitting'
                 ? '<span class="patient-tab-admit">Admitting</span>'
-                : '';
+                : patient.arrivalChannel === 'ambulance'
+                    ? '<span class="patient-tab-admit patient-tab-arrival patient-tab-arrival--ems">EMS</span>'
+                    : patient.arrivalChannel === 'walkin'
+                        ? '<span class="patient-tab-admit patient-tab-arrival patient-tab-arrival--walk">Walk-in</span>'
+                        : '';
             const taskLabel = `${openCount} open task${openCount === 1 ? '' : 's'}`;
             btn.title = `${room} ${patient.name}${openCount ? ` · ${taskLabel}` : ''}`.trim();
             btn.setAttribute('aria-label', `${room} ${patient.name}${openCount ? `, ${taskLabel}` : ''}`.trim());
@@ -3158,7 +3175,7 @@ const PatientsModule = (() => {
                 })
                 : Object.keys(patientConfigs);
 
-            const censusMode = resolveCensusMode();
+            const censusMode = isEmergencyPack(pack) ? null : resolveCensusMode();
             let heldPatientId = null;
             if (censusMode && ids.length > 1) {
                 heldPatientId = ids[ids.length - 1];

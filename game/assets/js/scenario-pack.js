@@ -202,7 +202,11 @@ function applyPackChrome(pack) {
         const modeNote = resolveCensusModeSubtitle();
         const kind = pack.requestedShiftKind || pack.shiftKind;
         const kindNote = kind === 'day' ? 'day shift' : kind === 'night' ? 'night shift' : null;
-        const extras = [kindNote, modeNote].filter(Boolean);
+        const dept = String(pack?.department || pack?.scene?.theme || '').toLowerCase();
+        const arrivalNote = (dept === 'ed' || dept === 'er' || dept === 'emergency')
+            ? 'ambulance calls and walk-ins continue'
+            : null;
+        const extras = [kindNote, modeNote, arrivalNote].filter(Boolean);
         titleEl.textContent = extras.length
             ? `${pack.title} · ${extras.join(' · ')}`
             : pack.title;

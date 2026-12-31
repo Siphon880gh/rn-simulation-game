@@ -11,7 +11,7 @@
     "Work a four-patient emergency pod with different time-critical windows",
     "Draw cultures before the antibiotic on a sepsis workup",
     "Reassess chest pain and asthma after the first treatment",
-    "Keep the arrival patient available for mid-shift admission modes"
+    "Take later arrivals: an ambulance call warns you first, and walk-ins are already at the door"
   ],
   "patients": ["nia", "odin", "fern", "wade"],
   "patientOverrides": {

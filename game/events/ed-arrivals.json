@@ -1,0 +1,509 @@
+{
+  "version": 1,
+  "templates": [
+    {
+      "id": "ems-chest",
+      "channel": "ambulance",
+      "areas": ["pod", "triage", "resus"],
+      "name": "Ivo Lang",
+      "age": 58,
+      "sex": "Male",
+      "diagnosis": "Chest pressure — ambulance",
+      "call": "chest pressure, sweaty",
+      "clinicalStatus": "watch",
+      "acuityScore": 3,
+      "note": "Pressure started at rest. EMS says he is still sweaty.",
+      "vitals": { "hr": 108, "bp": "168/98", "temp": "98.4°F", "o2": "95% RA", "pain": "8/10 pressure", "rr": 22 },
+      "tasks": [
+        { "id": "report", "name": "Take EMS report and repeat vitals", "type": "assessment", "taskClass": "stat", "offsetMins": 0, "expireMins": 15, "durationMins": 6 },
+        { "id": "ecg", "name": "12-lead ECG on arrival", "type": "assessment", "taskClass": "stat", "offsetMins": 0, "expireMins": 15, "durationMins": 8 }
+      ]
+    },
+    {
+      "id": "ems-sob",
+      "channel": "ambulance",
+      "areas": ["pod", "triage", "resus"],
+      "name": "Petra Quinn",
+      "age": 74,
+      "sex": "Female",
+      "diagnosis": "Hypoxia — ambulance",
+      "call": "short of breath, oxygen in place",
+      "clinicalStatus": "worsening",
+      "acuityScore": 3,
+      "note": "Speaking in short phrases. Non-rebreather is already on.",
+      "vitals": { "hr": 118, "bp": "156/88", "temp": "98.8°F", "o2": "89% NRB", "pain": "2/10 tightness", "rr": 30 },
+      "tasks": [
+        { "id": "report", "name": "Take EMS report and listen to lungs", "type": "assessment", "taskClass": "stat", "offsetMins": 0, "expireMins": 15, "durationMins": 6 },
+        { "id": "o2", "name": "Reassess oxygen and work of breathing", "type": "assessment", "taskClass": "stat", "offsetMins": 5, "expireMins": 20, "durationMins": 8 }
+      ]
+    },
+    {
+      "id": "ems-trauma",
+      "channel": "ambulance",
+      "areas": ["resus", "pod"],
+      "name": "Cruz Hale",
+      "age": 29,
+      "sex": "Male",
+      "diagnosis": "High-speed crash — ambulance",
+      "call": "high-speed crash, pelvic pain",
+      "clinicalStatus": "worsening",
+      "acuityScore": 3,
+      "note": "EMS reports a high-speed crash. Pelvis is painful and blood pressure is soft.",
+      "vitals": { "hr": 124, "bp": "88/54", "temp": "97.6°F", "o2": "96% NRB", "pain": "9/10 pelvis", "rr": 24 },
+      "tasks": [
+        { "id": "report", "name": "Take EMS report and primary survey", "type": "assessment", "taskClass": "stat", "offsetMins": 0, "expireMins": 10, "durationMins": 8 },
+        { "id": "pelvis", "name": "Pelvis and bleeding check", "type": "assessment", "taskClass": "stat", "offsetMins": 0, "expireMins": 15, "durationMins": 8 }
+      ]
+    },
+    {
+      "id": "ems-stroke",
+      "channel": "ambulance",
+      "areas": ["pod", "triage", "resus"],
+      "name": "Naomi Peck",
+      "age": 66,
+      "sex": "Female",
+      "diagnosis": "Facial droop — ambulance",
+      "call": "facial droop and slurred speech",
+      "clinicalStatus": "watch",
+      "acuityScore": 3,
+      "note": "Last known well was about an hour ago, per the family on scene.",
+      "vitals": { "hr": 92, "bp": "178/96", "temp": "98.2°F", "o2": "97% RA", "pain": "0/10", "rr": 18 },
+      "tasks": [
+        { "id": "report", "name": "Take EMS report and last-known-well", "type": "assessment", "taskClass": "stat", "offsetMins": 0, "expireMins": 15, "durationMins": 6 },
+        { "id": "screen", "name": "Stroke screen on arrival", "type": "assessment", "taskClass": "stat", "offsetMins": 0, "expireMins": 15, "durationMins": 8 }
+      ]
+    },
+    {
+      "id": "ems-bleed",
+      "channel": "ambulance",
+      "areas": ["pod", "resus"],
+      "name": "Omar Voss",
+      "age": 71,
+      "sex": "Male",
+      "diagnosis": "GI bleed — ambulance",
+      "call": "black stool and dizziness",
+      "clinicalStatus": "worsening",
+      "acuityScore": 3,
+      "note": "EMS says the blood pressure dropped when he sat up.",
+      "vitals": { "hr": 116, "bp": "90/58", "temp": "98.0°F", "o2": "96% RA", "pain": "3/10 cramp", "rr": 22 },
+      "tasks": [
+        { "id": "report", "name": "Take EMS report and repeat vitals", "type": "assessment", "taskClass": "stat", "offsetMins": 0, "expireMins": 15, "durationMins": 6 },
+        { "id": "access", "name": "Large-bore access and bleeding check", "type": "assessment", "taskClass": "stat", "offsetMins": 0, "expireMins": 20, "durationMins": 10 }
+      ]
+    },
+    {
+      "id": "ems-peds-wheeze",
+      "channel": "ambulance",
+      "areas": ["peds"],
+      "name": "Pip Nguyen",
+      "age": 4,
+      "sex": "Male",
+      "diagnosis": "Wheeze — ambulance",
+      "call": "wheezing child, nebulizer given",
+      "clinicalStatus": "watch",
+      "acuityScore": 3,
+      "note": "One nebulizer on scene. Still retracting.",
+      "vitals": { "hr": 140, "bp": "96/60", "temp": "98.8°F", "o2": "92% RA", "pain": "1/10", "rr": 36 },
+      "tasks": [
+        { "id": "report", "name": "Take EMS report and weigh before more medicine", "type": "assessment", "taskClass": "stat", "offsetMins": 0, "expireMins": 15, "durationMins": 6 },
+        { "id": "breath", "name": "Reassess work of breathing", "type": "assessment", "taskClass": "stat", "offsetMins": 5, "expireMins": 20, "durationMins": 8 }
+      ]
+    },
+    {
+      "id": "ems-peds-seizure",
+      "channel": "ambulance",
+      "areas": ["peds"],
+      "name": "Bodhi Shah",
+      "age": 2,
+      "sex": "Male",
+      "diagnosis": "Seizure — ambulance",
+      "call": "seizure, now post-ictal",
+      "clinicalStatus": "worsening",
+      "acuityScore": 3,
+      "note": "The seizure stopped before arrival. He is sleepy and warm.",
+      "vitals": { "hr": 150, "bp": "—", "temp": "102.2°F", "o2": "96% RA", "pain": "post-ictal", "rr": 28 },
+      "tasks": [
+        { "id": "report", "name": "Take EMS report and blood sugar", "type": "assessment", "taskClass": "stat", "offsetMins": 0, "expireMins": 10, "durationMins": 6 },
+        { "id": "airway", "name": "Airway and neuro check", "type": "assessment", "taskClass": "stat", "offsetMins": 0, "expireMins": 15, "durationMins": 8 }
+      ]
+    },
+    {
+      "id": "ems-croup",
+      "channel": "ambulance",
+      "areas": ["peds"],
+      "name": "Sio Alvarez",
+      "age": 3,
+      "sex": "Female",
+      "diagnosis": "Barky cough — ambulance",
+      "call": "barky cough and stridor",
+      "clinicalStatus": "watch",
+      "acuityScore": 2,
+      "note": "Stridor at rest. Keep her with a parent and calm.",
+      "vitals": { "hr": 136, "bp": "94/58", "temp": "100.4°F", "o2": "95% RA", "pain": "0/10", "rr": 32 },
+      "tasks": [
+        { "id": "report", "name": "Take EMS report without agitating her", "type": "assessment", "taskClass": "urgent", "offsetMins": 0, "expireMins": 15, "durationMins": 6 },
+        { "id": "stridor", "name": "Reassess stridor and oxygen", "type": "assessment", "taskClass": "stat", "offsetMins": 5, "expireMins": 20, "durationMins": 6 }
+      ]
+    },
+    {
+      "id": "ems-od",
+      "channel": "ambulance",
+      "areas": ["psych", "pod", "resus"],
+      "name": "Rhee Calder",
+      "age": 33,
+      "sex": "Female",
+      "diagnosis": "Opioid overdose — ambulance",
+      "call": "overdose, naloxone given",
+      "clinicalStatus": "worsening",
+      "acuityScore": 3,
+      "note": "Naloxone on scene. Breathing is better and she is waking up angry.",
+      "vitals": { "hr": 108, "bp": "138/84", "temp": "98.0°F", "o2": "94% NC", "pain": "0/10", "rr": 14 },
+      "tasks": [
+        { "id": "report", "name": "Take EMS report and watch respirations", "type": "assessment", "taskClass": "stat", "offsetMins": 0, "expireMins": 15, "durationMins": 6 },
+        { "id": "redo", "name": "Reassess sedation — naloxone can wear off", "type": "assessment", "taskClass": "stat", "offsetMins": 10, "expireMins": 25, "durationMins": 6 }
+      ]
+    },
+    {
+      "id": "ems-withdrawal",
+      "channel": "ambulance",
+      "areas": ["psych"],
+      "name": "Hank Ivers",
+      "age": 52,
+      "sex": "Male",
+      "diagnosis": "Severe withdrawal — ambulance",
+      "call": "tremors and confusion",
+      "clinicalStatus": "watch",
+      "acuityScore": 3,
+      "note": "Shaking, sweaty, and not sure what day it is.",
+      "vitals": { "hr": 122, "bp": "168/98", "temp": "100.2°F", "o2": "97% RA", "pain": "2/10", "rr": 22 },
+      "tasks": [
+        { "id": "report", "name": "Take EMS report and withdrawal screen", "type": "assessment", "taskClass": "stat", "offsetMins": 0, "expireMins": 15, "durationMins": 8 },
+        { "id": "safety", "name": "Safety check and sitters line of sight", "type": "assessment", "taskClass": "urgent", "offsetMins": 0, "expireMins": 20, "durationMins": 6 }
+      ]
+    },
+    {
+      "id": "ems-agitation",
+      "channel": "ambulance",
+      "areas": ["psych", "pod"],
+      "name": "Dell Okonkwo",
+      "age": 41,
+      "sex": "Male",
+      "diagnosis": "Agitation — ambulance",
+      "call": "agitated, redirected on scene",
+      "clinicalStatus": "watch",
+      "acuityScore": 2,
+      "note": "Loud and pacing. No weapons reported. He is still redirectable.",
+      "vitals": { "hr": 112, "bp": "148/90", "temp": "98.6°F", "o2": "98% RA", "pain": "0/10", "rr": 20 },
+      "tasks": [
+        { "id": "report", "name": "Take EMS report from a safe distance", "type": "assessment", "taskClass": "urgent", "offsetMins": 0, "expireMins": 15, "durationMins": 6 },
+        { "id": "search", "name": "Safety search with a second person", "type": "assessment", "taskClass": "stat", "offsetMins": 0, "expireMins": 20, "durationMins": 8 }
+      ]
+    },
+    {
+      "id": "ems-allergy",
+      "channel": "ambulance",
+      "areas": ["fasttrack", "pod", "triage"],
+      "name": "Sable Ortiz",
+      "age": 27,
+      "sex": "Female",
+      "diagnosis": "Allergic reaction — ambulance",
+      "call": "hives and throat tightness",
+      "clinicalStatus": "worsening",
+      "acuityScore": 3,
+      "note": "Epinephrine given on scene. Voice is still tight.",
+      "vitals": { "hr": 118, "bp": "92/60", "temp": "98.6°F", "o2": "95% RA", "pain": "3/10 throat", "rr": 24 },
+      "tasks": [
+        { "id": "report", "name": "Take EMS report and airway check", "type": "assessment", "taskClass": "stat", "offsetMins": 0, "expireMins": 10, "durationMins": 6 },
+        { "id": "reassess", "name": "Reassess rash, voice, and blood pressure", "type": "assessment", "taskClass": "stat", "offsetMins": 5, "expireMins": 20, "durationMins": 6 }
+      ]
+    },
+    {
+      "id": "ems-lac-bleed",
+      "channel": "ambulance",
+      "areas": ["fasttrack", "triage"],
+      "name": "Mack Ruiz",
+      "age": 36,
+      "sex": "Male",
+      "diagnosis": "Bleeding laceration — ambulance",
+      "call": "arm laceration still bleeding",
+      "clinicalStatus": "watch",
+      "acuityScore": 2,
+      "note": "Pressure dressing is soaked. He is awake and talking.",
+      "vitals": { "hr": 104, "bp": "128/76", "temp": "98.4°F", "o2": "99% RA", "pain": "6/10 arm", "rr": 18 },
+      "tasks": [
+        { "id": "report", "name": "Take EMS report and reinforce pressure", "type": "assessment", "taskClass": "stat", "offsetMins": 0, "expireMins": 15, "durationMins": 6 },
+        { "id": "csm", "name": "Circulation past the dressing", "type": "assessment", "taskClass": "urgent", "offsetMins": 0, "expireMins": 20, "durationMins": 6 }
+      ]
+    },
+    {
+      "id": "ems-sugar",
+      "channel": "ambulance",
+      "areas": ["fasttrack", "pod"],
+      "name": "Hana Iqbal",
+      "age": 57,
+      "sex": "Female",
+      "diagnosis": "Low glucose — ambulance",
+      "call": "glucose 42, confused",
+      "clinicalStatus": "worsening",
+      "acuityScore": 3,
+      "note": "Oral glucose on scene. Still confused.",
+      "vitals": { "hr": 98, "bp": "146/82", "temp": "98.2°F", "o2": "98% RA", "pain": "0/10", "rr": 16 },
+      "tasks": [
+        { "id": "report", "name": "Take EMS report and repeat glucose", "type": "assessment", "taskClass": "stat", "offsetMins": 0, "expireMins": 10, "durationMins": 6 },
+        { "id": "neuro", "name": "Recheck orientation after treatment", "type": "assessment", "taskClass": "urgent", "offsetMins": 10, "expireMins": 25, "durationMins": 6 }
+      ]
+    },
+    {
+      "id": "walk-ankle",
+      "channel": "walkin",
+      "areas": ["fasttrack", "triage", "pod"],
+      "name": "Bea Moss",
+      "age": 23,
+      "sex": "Female",
+      "diagnosis": "Twisted ankle — walk-in",
+      "call": "twisted ankle, still walking",
+      "clinicalStatus": "stable",
+      "acuityScore": 1,
+      "note": "Walked in from the parking lot. Swollen ankle, pulses present.",
+      "vitals": { "hr": 82, "bp": "122/74", "temp": "98.4°F", "o2": "99% RA", "pain": "6/10 ankle", "rr": 16 },
+      "tasks": [
+        { "id": "vitals", "name": "First vitals and pain score", "type": "assessment", "taskClass": "routine", "offsetMins": 0, "expireMins": 30, "durationMins": 5 },
+        { "id": "csm", "name": "Circulation, sensation, and motion", "type": "assessment", "taskClass": "urgent", "offsetMins": 0, "expireMins": 30, "durationMins": 6 }
+      ]
+    },
+    {
+      "id": "walk-lac",
+      "channel": "walkin",
+      "areas": ["fasttrack", "triage"],
+      "name": "Kit Romero",
+      "age": 31,
+      "sex": "Male",
+      "diagnosis": "Laceration — walk-in",
+      "call": "forearm laceration, bleeding slowed",
+      "clinicalStatus": "stable",
+      "acuityScore": 1,
+      "note": "Kitchen cut. Bleeding has slowed. Last tetanus unknown.",
+      "vitals": { "hr": 86, "bp": "124/76", "temp": "98.6°F", "o2": "99% RA", "pain": "4/10", "rr": 16 },
+      "tasks": [
+        { "id": "vitals", "name": "First vitals and wound look", "type": "assessment", "taskClass": "routine", "offsetMins": 0, "expireMins": 30, "durationMins": 6 },
+        { "id": "tetanus", "name": "Ask tetanus history", "type": "assessment", "taskClass": "routine", "offsetMins": 0, "expireMins": 40, "durationMins": 4 }
+      ]
+    },
+    {
+      "id": "walk-abd",
+      "channel": "walkin",
+      "areas": ["pod", "triage"],
+      "name": "Noor Ellis",
+      "age": 46,
+      "sex": "Female",
+      "diagnosis": "Abdominal pain — walk-in",
+      "call": "right-sided abdominal pain",
+      "clinicalStatus": "watch",
+      "acuityScore": 2,
+      "note": "Pain started this morning. She walked in and is guarding.",
+      "vitals": { "hr": 98, "bp": "136/82", "temp": "99.6°F", "o2": "98% RA", "pain": "7/10 RLQ", "rr": 18 },
+      "tasks": [
+        { "id": "vitals", "name": "First vitals and pain location", "type": "assessment", "taskClass": "urgent", "offsetMins": 0, "expireMins": 25, "durationMins": 6 },
+        { "id": "preg", "name": "Pregnancy status before imaging", "type": "assessment", "taskClass": "urgent", "offsetMins": 0, "expireMins": 30, "durationMins": 4 }
+      ]
+    },
+    {
+      "id": "walk-fever",
+      "channel": "walkin",
+      "areas": ["peds"],
+      "name": "Asha Patel",
+      "age": 3,
+      "sex": "Female",
+      "diagnosis": "Fever — walk-in",
+      "call": "fever, still drinking",
+      "clinicalStatus": "watch",
+      "acuityScore": 2,
+      "note": "Parent carried her in. She is drinking and making tears.",
+      "vitals": { "hr": 142, "bp": "—", "temp": "102.6°F", "o2": "98% RA", "pain": "fussy", "rr": 28 },
+      "tasks": [
+        { "id": "weight", "name": "Weight before any dose", "type": "assessment", "taskClass": "stat", "offsetMins": 0, "expireMins": 20, "durationMins": 5 },
+        { "id": "vitals", "name": "Fever, hydration, and work of breathing", "type": "assessment", "taskClass": "urgent", "offsetMins": 0, "expireMins": 25, "durationMins": 6 }
+      ]
+    },
+    {
+      "id": "walk-migraine",
+      "channel": "walkin",
+      "areas": ["fasttrack"],
+      "name": "Eden Brooks",
+      "age": 34,
+      "sex": "Female",
+      "diagnosis": "Migraine — walk-in",
+      "call": "severe headache, usual migraine",
+      "clinicalStatus": "stable",
+      "acuityScore": 1,
+      "note": "Lights hurt. No new weakness. She walked in with a friend.",
+      "vitals": { "hr": 84, "bp": "132/84", "temp": "98.4°F", "o2": "99% RA", "pain": "8/10 head", "rr": 16 },
+      "tasks": [
+        { "id": "neuro", "name": "Neuro check — new deficits or usual migraine", "type": "assessment", "taskClass": "urgent", "offsetMins": 0, "expireMins": 25, "durationMins": 6 },
+        { "id": "pain", "name": "Pain score and nausea", "type": "assessment", "taskClass": "routine", "offsetMins": 0, "expireMins": 30, "durationMins": 4 }
+      ]
+    },
+    {
+      "id": "walk-uti",
+      "channel": "walkin",
+      "areas": ["fasttrack", "pod"],
+      "name": "Gil Santos",
+      "age": 61,
+      "sex": "Male",
+      "diagnosis": "Painful urination — walk-in",
+      "call": "burning urine, no fever",
+      "clinicalStatus": "stable",
+      "acuityScore": 1,
+      "note": "Walked in. Dysuria since yesterday. No flank pain.",
+      "vitals": { "hr": 78, "bp": "138/80", "temp": "98.6°F", "o2": "98% RA", "pain": "3/10", "rr": 16 },
+      "tasks": [
+        { "id": "vitals", "name": "First vitals and fever check", "type": "assessment", "taskClass": "routine", "offsetMins": 0, "expireMins": 40, "durationMins": 5 },
+        { "id": "urine", "name": "Urine sample", "type": "assessment", "taskClass": "routine", "offsetMins": 0, "expireMins": 45, "durationMins": 6 }
+      ]
+    },
+    {
+      "id": "walk-si",
+      "channel": "walkin",
+      "areas": ["psych"],
+      "name": "Willa Grant",
+      "age": 19,
+      "sex": "Female",
+      "diagnosis": "Suicidal ideation — walk-in",
+      "call": "suicidal ideation, walked in alone",
+      "clinicalStatus": "watch",
+      "acuityScore": 2,
+      "note": "Walked in alone and asked for help. She is calm and still.",
+      "vitals": { "hr": 96, "bp": "118/72", "temp": "98.4°F", "o2": "99% RA", "pain": "0/10", "rr": 16 },
+      "tasks": [
+        { "id": "safety", "name": "Safety search and line of sight", "type": "assessment", "taskClass": "stat", "offsetMins": 0, "expireMins": 15, "durationMins": 8 },
+        { "id": "ask", "name": "Ask about a plan and means", "type": "assessment", "taskClass": "urgent", "offsetMins": 0, "expireMins": 25, "durationMins": 8 }
+      ]
+    },
+    {
+      "id": "walk-rash",
+      "channel": "walkin",
+      "areas": ["fasttrack"],
+      "name": "Theo Marsh",
+      "age": 16,
+      "sex": "Male",
+      "diagnosis": "Itchy rash — walk-in",
+      "call": "itchy rash after a new medicine",
+      "clinicalStatus": "stable",
+      "acuityScore": 1,
+      "note": "Itch only. No lip swelling and no trouble breathing.",
+      "vitals": { "hr": 88, "bp": "116/70", "temp": "98.6°F", "o2": "99% RA", "pain": "1/10 itch", "rr": 16 },
+      "tasks": [
+        { "id": "airway", "name": "Airway and swelling check", "type": "assessment", "taskClass": "urgent", "offsetMins": 0, "expireMins": 20, "durationMins": 5 },
+        { "id": "med", "name": "Which medicine was new", "type": "assessment", "taskClass": "routine", "offsetMins": 0, "expireMins": 40, "durationMins": 5 }
+      ]
+    },
+    {
+      "id": "walk-asthma",
+      "channel": "walkin",
+      "areas": ["peds", "pod", "triage"],
+      "name": "Nim Chen",
+      "age": 8,
+      "sex": "Female",
+      "diagnosis": "Asthma — walk-in",
+      "call": "asthma, still walking and talking",
+      "clinicalStatus": "watch",
+      "acuityScore": 2,
+      "note": "Used her inhaler at home once. Mild retractions. She walked in.",
+      "vitals": { "hr": 118, "bp": "104/66", "temp": "98.6°F", "o2": "94% RA", "pain": "1/10", "rr": 28 },
+      "tasks": [
+        { "id": "breath", "name": "Work of breathing and oxygen", "type": "assessment", "taskClass": "urgent", "offsetMins": 0, "expireMins": 20, "durationMins": 6 },
+        { "id": "weight", "name": "Weight before a dose", "type": "assessment", "taskClass": "urgent", "offsetMins": 0, "expireMins": 25, "durationMins": 5 }
+      ]
+    },
+    {
+      "id": "walk-fall",
+      "channel": "walkin",
+      "areas": ["pod", "triage"],
+      "name": "Ada Pell",
+      "age": 82,
+      "sex": "Female",
+      "diagnosis": "Fall — walk-in",
+      "call": "ground-level fall, still walking",
+      "clinicalStatus": "watch",
+      "acuityScore": 2,
+      "note": "Tripped at home and walked in with her son. On a blood thinner.",
+      "vitals": { "hr": 88, "bp": "152/78", "temp": "98.2°F", "o2": "96% RA", "pain": "5/10 hip", "rr": 18 },
+      "tasks": [
+        { "id": "neuro", "name": "Head strike and neuro check", "type": "assessment", "taskClass": "urgent", "offsetMins": 0, "expireMins": 20, "durationMins": 6 },
+        { "id": "thinner", "name": "Blood thinner and hip pain check", "type": "assessment", "taskClass": "urgent", "offsetMins": 0, "expireMins": 25, "durationMins": 6 }
+      ]
+    },
+    {
+      "id": "walk-panic",
+      "channel": "walkin",
+      "areas": ["psych", "fasttrack"],
+      "name": "Rex Holm",
+      "age": 40,
+      "sex": "Male",
+      "diagnosis": "Panic — walk-in",
+      "call": "chest tightness and panic",
+      "clinicalStatus": "stable",
+      "acuityScore": 1,
+      "note": "Tingling hands, usual panic. He walked in. Chest tightness still needs a look.",
+      "vitals": { "hr": 110, "bp": "142/86", "temp": "98.6°F", "o2": "99% RA", "pain": "4/10 tight", "rr": 22 },
+      "tasks": [
+        { "id": "vitals", "name": "Vitals and cardiac symptoms", "type": "assessment", "taskClass": "urgent", "offsetMins": 0, "expireMins": 20, "durationMins": 6 },
+        { "id": "calm", "name": "Stay with him until the breathing slows", "type": "assessment", "taskClass": "routine", "offsetMins": 0, "expireMins": 30, "durationMins": 8 }
+      ]
+    },
+    {
+      "id": "walk-intox",
+      "channel": "walkin",
+      "areas": ["psych"],
+      "name": "Lark Nguyen",
+      "age": 28,
+      "sex": "Male",
+      "diagnosis": "Intoxicated — walk-in",
+      "call": "intoxicated, still talking",
+      "clinicalStatus": "watch",
+      "acuityScore": 2,
+      "note": "Walked in unsteady. Answers questions. Smell of alcohol.",
+      "vitals": { "hr": 96, "bp": "128/78", "temp": "98.2°F", "o2": "97% RA", "pain": "0/10", "rr": 16 },
+      "tasks": [
+        { "id": "safety", "name": "Safety search and fall risk", "type": "assessment", "taskClass": "urgent", "offsetMins": 0, "expireMins": 20, "durationMins": 8 },
+        { "id": "sugar", "name": "Glucose and orientation", "type": "assessment", "taskClass": "urgent", "offsetMins": 0, "expireMins": 25, "durationMins": 6 }
+      ]
+    },
+    {
+      "id": "walk-ear",
+      "channel": "walkin",
+      "areas": ["peds"],
+      "name": "Remy Cho",
+      "age": 5,
+      "sex": "Male",
+      "diagnosis": "Ear pain — walk-in",
+      "call": "ear pain, playful",
+      "clinicalStatus": "stable",
+      "acuityScore": 1,
+      "note": "Tugging one ear. Playing with a toy in the lobby.",
+      "vitals": { "hr": 108, "bp": "98/62", "temp": "99.4°F", "o2": "99% RA", "pain": "4/10 ear", "rr": 22 },
+      "tasks": [
+        { "id": "weight", "name": "Weight before a dose", "type": "assessment", "taskClass": "urgent", "offsetMins": 0, "expireMins": 30, "durationMins": 5 },
+        { "id": "pain", "name": "Pain score and which ear", "type": "assessment", "taskClass": "routine", "offsetMins": 0, "expireMins": 40, "durationMins": 4 }
+      ]
+    },
+    {
+      "id": "walk-collapse",
+      "channel": "walkin",
+      "areas": ["resus", "triage"],
+      "name": "Cleo Dunn",
+      "age": 63,
+      "sex": "Female",
+      "diagnosis": "Collapsed in the car — walk-in",
+      "call": "collapsed in the car, family drove",
+      "clinicalStatus": "worsening",
+      "acuityScore": 3,
+      "note": "No ambulance. Her son drove her after she slumped in the passenger seat. She is awake now and pale.",
+      "vitals": { "hr": 48, "bp": "86/50", "temp": "98.0°F", "o2": "94% RA", "pain": "2/10 chest", "rr": 18 },
+      "tasks": [
+        { "id": "vitals", "name": "Immediate vitals and pulse check", "type": "assessment", "taskClass": "stat", "offsetMins": 0, "expireMins": 10, "durationMins": 5 },
+        { "id": "story", "name": "What happened in the car", "type": "assessment", "taskClass": "stat", "offsetMins": 0, "expireMins": 15, "durationMins": 6 }
+      ]
+    }
+  ]
+}

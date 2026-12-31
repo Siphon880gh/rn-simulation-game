@@ -547,7 +547,7 @@
     "E13.M7",
     "E13.M8"
   ],
-  "notes": "E13.M6–M8: CNAs on distinct shift thirds; select aide → highlight tasks; team (turns ½ time) vs solo (instant); soft deny toast. AUTO: node scripts/verify-e13.mjs.",
+  "notes": "E13.M6–M8: CNAs on distinct shift thirds; select aide → highlight tasks; team (turns ½ time) vs solo (instant); soft deny toast. AUTO: node scripts/verify-e13.mjs. ER arrivals continue after the starting assignment (ambulance call, then walk-ins). AUTO: node scripts/verify-ed-arrivals.mjs.",
   "skipped": [
     {
       "id": "E8.M2",

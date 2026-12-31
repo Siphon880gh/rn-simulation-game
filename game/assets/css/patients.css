@@ -138,8 +138,28 @@
     padding: 0.05rem 0.35rem;
 }
 
+.patient-tab-arrival--ems {
+    color: #9f1239;
+    background: #ffe4e6;
+    border-color: #fda4af;
+}
+
+.patient-tab-arrival--walk {
+    color: #9a3412;
+    background: #ffedd5;
+    border-color: #fdba74;
+}
+
 .patient-tab.is-admitting {
     border-color: #5eead4;
+}
+
+.patient-tab.is-ems {
+    border-color: #fda4af;
+}
+
+.patient-tab.is-walkin {
+    border-color: #fdba74;
 }
 
 .patient-tab.is-active {
