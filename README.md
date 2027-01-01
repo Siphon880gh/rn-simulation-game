@@ -1,3 +1,6 @@
+> **Status: Development moved to closed source.**
+> Active development of the RN Simulation Game has moved to a private, closed-source repository. This repository is frozen as it exists right now and is the **Community Edition**. It will not receive further updates.
+
 # RN Simulation Game
 
 By Weng (Weng Fei Fung)
